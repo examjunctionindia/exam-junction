@@ -81,3 +81,10 @@
 .ejyt-embed-note{font-size:11px;color:#aeb4c5;margin-bottom:8px;text-align:center}
 .ejyt-embed-actions .ejyt-control-row{justify-content:flex-end;gap:12px}
 .ejyt-embed-actions .ejyt-control{width:38px;height:38px}
+
+/* Full-screen mobile player view even when browser Fullscreen API is denied. */
+.media-fullscreen.ej-player-overlay{position:fixed!important;inset:0!important;z-index:2147483647!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#000!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;overflow:hidden!important}
+.media-fullscreen.ej-player-overlay>.media-loading{position:absolute!important;left:50%!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%);z-index:20!important;margin:0!important}
+.media-fullscreen.ej-player-overlay>.ejvp-shell,.media-fullscreen.ej-player-overlay>.ejyt-shell{width:100%!important;height:100%!important;height:100dvh!important;max-height:none!important;min-height:0!important;aspect-ratio:auto!important;flex:1 1 auto!important;border-radius:0!important}
+.media-fullscreen.ej-player-overlay .ejvp-stage,.media-fullscreen.ej-player-overlay .ejyt-stage{flex:1 1 auto!important;min-height:0!important}
+.media-fullscreen.ej-player-overlay .ejyt-embed-stage{flex:1 1 auto!important;min-height:0!important}
