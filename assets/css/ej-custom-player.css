@@ -70,6 +70,7 @@
 .ejyt-control-row{display:flex;align-items:center;justify-content:space-between;gap:5px}
 .ejyt-control{position:relative;display:grid;place-items:center;width:42px;height:42px;border:1px solid #272c40;border-radius:50%;background:#111729;color:#fff;font-size:20px}
 .ejyt-control small{position:absolute;bottom:5px;right:8px;font-size:9px}
+.ejyt-quality-btn{font-size:13px;font-weight:900;letter-spacing:-.4px;border-color:#343b55;color:#e5e7eb}
 .ejyt-pop{position:absolute;z-index:12;right:12px;top:74px;width:min(260px,calc(100% - 24px));padding:14px;border:1px solid #292e42;border-radius:16px;background:#0b0f1c;color:#fff;box-shadow:0 12px 36px #000a;font-size:14px}
 .ejyt-pop[hidden]{display:none!important}.ejyt-pop strong{display:block;margin-bottom:12px}
 .ejyt-pop button{display:block;width:100%;padding:12px;border:0;border-radius:8px;background:transparent;color:#f5f6fa;text-align:left;font-size:14px}
