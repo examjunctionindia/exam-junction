@@ -271,7 +271,7 @@ async function loadChapterContent(chapterIndex){
     const failedShell=wrap.querySelector(".ejvp-shell");
     if(failedShell)failedShell.remove();
     if(player&&player.isConnected)player.remove();
-    alternateFrame=document.createElement("iframe");alternateFrame.className="viewer";alternateFrame.title=lecture.title||"Lecture";alternateFrame.allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";alternateFrame.allowFullscreen=true;alternateFrame.referrerPolicy="no-referrer";
+    alternateFrame=document.createElement("iframe");alternateFrame.className="viewer";alternateFrame.title=lecture.title||"Lecture";alternateFrame.allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";alternateFrame.allowFullscreen=true;alternateFrame.referrerPolicy="strict-origin-when-cross-origin";
     alternateFrame.addEventListener("load",()=>{if(timer){clearTimeout(timer);timer=null}loading.classList.add("hidden");fallback.classList.add("hidden");notePlaybackIssue("alternate-frame-load","Native source player loaded; cross-origin playback state cannot be inspected")});
     alternateFrame.addEventListener("error",()=>{notePlaybackIssue("alternate-frame-error","Alternate iframe error event");showPlaybackError()});
     wrap.insertBefore(alternateFrame,fallback);
@@ -288,7 +288,7 @@ async function loadChapterContent(chapterIndex){
       return;
     }
     alternateFrame.src=raw;
-    timer=setTimeout(()=>{notePlaybackIssue("alternate-timeout","External video page did not load before timeout");showPlaybackError()},12000);
+    timer=setTimeout(()=>{timer=null;notePlaybackIssue("alternate-timeout","No iframe load event yet; keeping the native MP4 frame mounted");loading.classList.add("hidden");fallback.classList.remove("hidden")},25000);
    }
    wrap.append(fallback);body.append(wrap);
    if(directVideo){
