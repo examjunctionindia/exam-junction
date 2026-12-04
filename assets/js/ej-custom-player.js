@@ -121,9 +121,6 @@
       <div class="ejyt-pop ejyt-menu" hidden><button data-yt-action="reload">↻ Reload Stream</button></div>
       <div class="ejyt-pop ejyt-settings-pop" hidden><strong>Player Settings</strong><label>Playback speed<select class="ejyt-rate"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="1.75">1.75x</option><option value="2">2x</option></select></label></div><div class="ejyt-pop ejyt-quality-pop" hidden><strong>Video Quality</strong><div class="ejyt-quality-options"></div></div>`;
     const parent=iframe.parentNode;parent.insertBefore(shell,iframe);shell.querySelector(".ejyt-video-slot").append(iframe);
-    // Block taps on the cross-origin YouTube surface so the video/branding cannot
-    // open YouTube. Playback remains controlled by our custom buttons/API.
-    const tapShield=document.createElement("div");tapShield.className="ejyt-tap-shield";tapShield.setAttribute("aria-hidden","true");shell.querySelector(".ejyt-stage").append(tapShield);iframe.setAttribute("tabindex","-1");
     iframe.classList.add("ejyt-iframe");iframe.setAttribute("title",options.title||"YouTube video");
     iframe.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(options.videoId)+"?controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin="+encodeURIComponent(location.origin);
     const $=s=>shell.querySelector(s),play=$(".ejyt-play"),seek=$(".ejyt-seek"),current=$(".ejyt-current"),duration=$(".ejyt-duration"),loading=$(".ejyt-loading"),rate=$(".ejyt-rate");
