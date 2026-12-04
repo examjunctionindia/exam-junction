@@ -121,11 +121,9 @@
 }
 
 /* YouTube video title/channel card directly below the EJ player header. */
-.ejyt-video-info{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;padding:16px 24px;background:#000;color:#fff;flex:0 0 auto;min-width:0}
-.ejyt-info-avatar{width:56px;height:56px;flex:0 0 56px;border-radius:50%;object-fit:cover;background:#111827}
-.ejyt-info-text{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
-.ejyt-info-title{font-size:clamp(16px,3.2vw,24px);line-height:1.22;font-weight:800;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.ejyt-info-channel{font-size:clamp(13px,2.5vw,18px);line-height:1.25;color:#f0f0f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:420px){.ejyt-video-info{gap:12px;padding:14px 16px}.ejyt-info-avatar{width:54px;height:54px;flex-basis:54px}.ejyt-info-title{font-size:19px}.ejyt-info-channel{font-size:15px}}
 
 
+
+/* Hide YouTube's native title/channel overlay in the black letterbox area on portrait phones. */
+.ejyt-yt-overlay-mask{display:none;position:absolute;top:0;left:0;right:0;height:132px;background:#000;z-index:4;pointer-events:none}
+@media(max-width:600px) and (orientation:portrait){.ejyt-yt-overlay-mask{display:block;height:clamp(110px,18vh,150px)}}
