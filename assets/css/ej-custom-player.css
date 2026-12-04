@@ -94,6 +94,14 @@
 .media-fullscreen.ej-player-overlay>.ejvp-shell,.media-fullscreen.ej-player-overlay>.ejyt-shell{width:100%!important;height:100%!important;height:100dvh!important;max-height:none!important;min-height:0!important;aspect-ratio:auto!important;flex:1 1 auto!important;border-radius:0!important}
 .media-fullscreen.ej-player-overlay .ejvp-stage,.media-fullscreen.ej-player-overlay .ejyt-stage{flex:1 1 auto!important;min-height:0!important}
 .media-fullscreen.ej-player-overlay .ejyt-embed-stage{flex:1 1 auto!important;min-height:0!important}
+/* YouTube iframe must stay 16:9 inside the tall mobile fullscreen stage.
+   Otherwise its internal video is clipped by the top/bottom masks. */
+.media-fullscreen.ej-player-overlay .ejyt-stage .ejyt-iframe{
+  width:100%!important;height:auto!important;max-height:100%!important;
+  aspect-ratio:16/9!important;position:absolute!important;
+  top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+  inset:auto!important;transform:translate(-50%,-50%)!important;
+}
 
 /* Native MP4 fallback: keep the iframe viewport at the actual 16:9 video
    size. The parent fullscreen rule previously stretched the iframe to 100vh,
