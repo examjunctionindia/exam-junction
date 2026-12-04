@@ -124,12 +124,12 @@
     iframe.classList.add("ejyt-iframe");iframe.setAttribute("title",options.title||"YouTube video");
     iframe.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(options.videoId)+"?controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin="+encodeURIComponent(location.origin);
     const $=s=>shell.querySelector(s),play=$(".ejyt-play"),seek=$(".ejyt-seek"),current=$(".ejyt-current"),duration=$(".ejyt-duration"),loading=$(".ejyt-loading"),rate=$(".ejyt-rate");
-    let yt=null,ready=false,playing=false,muted=false,timer=null;
+    let yt=null,ready=false,playing=false,muted=false,timer=null,centerHideTimer=null;
     const format=t=>{t=Math.max(0,Math.floor(Number(t)||0));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h?String(h)+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"):String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")};
     const popClose=()=>shell.querySelectorAll(".ejyt-pop").forEach(p=>p.hidden=true);
-    const setPlaying=value=>{playing=value;play.textContent=value?"Ⅱ":"▶";customPlay.hidden=value;loading.hidden=true;};
-    const refresh=()=>{if(!yt||!ready)return;try{const t=yt.getCurrentTime()||0,d=yt.getDuration()||0;current.textContent=format(t);duration.textContent=format(d);if(d>0)seek.value=String(Math.round(t/d*1000));const state=yt.getPlayerState();if(state===1)setPlaying(true);else if(state===2||state===0)setPlaying(false);}catch(_){}};
-    const doPlay=()=>{if(!yt||!ready){loading.hidden=false;return;}if(playing){loading.hidden=true;yt.pauseVideo();return;}customPlay.hidden=true;try{yt.playVideo();}catch(_){loading.hidden=true;customPlay.hidden=false;}};
+    const setPlaying=value=>{playing=value;play.textContent=value?"Ⅱ":"▶";loading.hidden=true;clearTimeout(centerHideTimer);customPlay.classList.remove("is-fading");customPlay.classList.toggle("is-playing",value);customPlay.innerHTML=value?'<span class="ejyt-pause-glyph" aria-hidden="true">Ⅱ</span>':'<span class="ejyt-play-glyph" aria-hidden="true">▶</span>';customPlay.setAttribute("aria-label",value?"Pause video":"Play video");customPlay.hidden=false;if(value)centerHideTimer=setTimeout(()=>{if(playing){customPlay.classList.add("is-fading");setTimeout(()=>{if(playing)customPlay.hidden=true;},240);}},1100);};
+    const refresh=()=>{if(!yt||!ready)return;try{const t=yt.getCurrentTime()||0,d=yt.getDuration()||0;current.textContent=format(t);duration.textContent=format(d);if(d>0)seek.value=String(Math.round(t/d*1000));const state=yt.getPlayerState();if(state===1&&!playing)setPlaying(true);else if((state===2||state===0)&&playing)setPlaying(false);}catch(_){}};
+    const doPlay=()=>{if(!yt||!ready){loading.hidden=false;return;}if(playing){loading.hidden=true;yt.pauseVideo();return;}try{yt.playVideo();}catch(_){loading.hidden=true;customPlay.hidden=false;}};
     // Capture all video-area taps before they reach the cross-origin iframe.
     let tapStart=null,tapFeedbackTimer=null;
     tapLayer.addEventListener("pointerdown",e=>{e.preventDefault();tapStart={x:e.clientX,y:e.clientY,time:Date.now()};try{tapLayer.setPointerCapture(e.pointerId);}catch(_){}});
