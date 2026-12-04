@@ -8,6 +8,18 @@
     const s = Math.floor(seconds), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
     return h ? h + ":" + String(m).padStart(2,"0") + ":" + String(r).padStart(2,"0") : m + ":" + String(r).padStart(2,"0");
   };
+  async function closePlayerOverlay(shell, pausePlayback) {
+    try { if (typeof pausePlayback === "function") pausePlayback(); } catch (_) {}
+    const wrap = shell && shell.closest(".media-fullscreen");
+    try { if (document.fullscreenElement) await document.exitFullscreen(); } catch (_) {}
+    if (wrap) {
+      wrap.classList.add("hidden");
+      wrap.classList.remove("ej-player-overlay");
+      return;
+    }
+    // Fallback for a player opened outside the lecture overlay.
+    if (history.length > 1) history.back();
+  }
   function mount(video, options) {
     if (!video || video.dataset.ejCustomMounted === "1") return;
     video.dataset.ejCustomMounted = "1";
@@ -70,7 +82,7 @@
     $(".ejvp-settings").addEventListener("click",()=>{closePops();$(".ejvp-settings-pop").hidden=false;});
     $(".ejvp-menu-btn").addEventListener("click",()=>{closePops();$(".ejvp-menu-pop").hidden=false;});
     $(".ejvp-fullscreen").addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await shell.requestFullscreen();}catch(_){}});
-    $(".ejvp-back").addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();}catch(_){}video.pause();const wrap=shell.closest(".media-fullscreen");if(wrap){wrap.classList.add("hidden");wrap.classList.remove("ej-player-overlay");}});
+    $(".ejvp-back").addEventListener("click",()=>closePlayerOverlay(shell,()=>video.pause()));
     shell.querySelector(".ejvp-menu-pop").addEventListener("click",async e=>{
       const b=e.target.closest("[data-action]");if(!b)return;const action=b.dataset.action;
       if(action==="reload"){closePops();error.hidden=true;if(video.__ejNativeFallbackFrame){video.__ejNativeFallbackFrame.src=video.__ejNativeFallbackFrame.src;return;}video.load();video.play().catch(()=>{});}
@@ -129,7 +141,7 @@
     $(".ejyt-menu-btn").addEventListener("click",()=>{popClose();$(".ejyt-menu").hidden=false;});
     shell.querySelector(".ejyt-menu").addEventListener("click",async e=>{const b=e.target.closest("[data-yt-action]");if(!b)return;const action=b.dataset.ytAction;if(action==="reload"&&yt&&ready){popClose();loading.hidden=false;yt.seekTo(0,true);yt.playVideo();}if(action==="open")window.open(options.videoUrl||("https://www.youtube.com/watch?v="+options.videoId),"_blank","noopener,noreferrer");if(action==="copy"){try{await navigator.clipboard.writeText(options.videoUrl||location.href);b.textContent="✓ Link Copied";}catch(_){b.textContent="Copy unavailable";}}if(action==="quality"&&yt&&ready){const levels=yt.getAvailableQualityLevels()||[];if(levels.length){qualityIndex=(qualityIndex+1)%levels.length;yt.setPlaybackQuality(levels[qualityIndex]);b.textContent="Quality: "+levels[qualityIndex];}}});
     $(".ejyt-full").addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await shell.requestFullscreen();}catch(_){shell.scrollIntoView({behavior:"smooth",block:"center"});}});
-    $(".ejyt-back").addEventListener("click",()=>{if(yt&&ready)yt.pauseVideo();shell.closest(".media-fullscreen")?.classList.add("hidden");});
+    $(".ejyt-back").addEventListener("click",()=>closePlayerOverlay(shell,()=>{if(yt&&ready)yt.pauseVideo();}));
     const controller={play:()=>yt&&yt.playVideo(),pause:()=>yt&&yt.pauseVideo(),reload:()=>yt&&yt.seekTo(0,true),getPlayer:()=>yt};
     iframe.__ejYTController=controller;
     loadYouTubeAPI().then(YT=>{yt=new YT.Player(iframe,{videoId:options.videoId,playerVars:{controls:0,playsinline:1,rel:0,modestbranding:1,showinfo:0,disablekb:1,iv_load_policy:3,origin:location.origin},events:{onReady:()=>{ready=true;loading.hidden=true;duration.textContent=format(yt.getDuration());try{const data=yt.getVideoData()||{};const infoTitle=$(".ejyt-info-title"),infoChannel=$(".ejyt-info-channel");if(data.title)infoTitle.textContent=data.title;if(data.author)infoChannel.textContent=data.author;}catch(_){}},onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING)setPlaying(true);else if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED)setPlaying(false);},onError:()=>{loading.hidden=true;}}});}).catch(()=>{loading.hidden=true;});
@@ -186,7 +198,7 @@
     shell.querySelectorAll("[data-embed-action]").forEach(btn=>btn.addEventListener("click",async()=>{const action=btn.dataset.embedAction;if(action==="reload")reload();if(action==="open"&&options.videoUrl)window.open(options.videoUrl,"_blank","noopener,noreferrer");if(action==="full"){try{if(document.fullscreenElement)await document.exitFullscreen();else await shell.requestFullscreen();}catch(_){shell.scrollIntoView({behavior:"smooth",block:"center"});}}}));
     $(".ejyt-menu-btn").addEventListener("click",()=>{pop.hidden=!pop.hidden;});
     pop.addEventListener("click",async e=>{const btn=e.target.closest("[data-embed-action]");if(!btn)return;const action=btn.dataset.embedAction;if(action==="reload")reload();if(action==="open"&&options.videoUrl)window.open(options.videoUrl,"_blank","noopener,noreferrer");if(action==="copy"){try{await navigator.clipboard.writeText(options.videoUrl||iframe.src);btn.textContent="✓ Link Copied";}catch(_){btn.textContent="Copy unavailable";}}pop.hidden=true;});
-    $(".ejyt-back").addEventListener("click",()=>{const w=shell.closest(".media-fullscreen");if(w){w.classList.add("hidden");w.classList.remove("ej-player-overlay");}});
+    $(".ejyt-back").addEventListener("click",()=>closePlayerOverlay(shell,()=>{try{iframe.contentWindow.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*");}catch(_){}}));
     return {reload};
   }
 
