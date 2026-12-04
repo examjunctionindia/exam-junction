@@ -147,7 +147,7 @@
     const mediaUrl=options.videoUrl||iframe.src||"";
     let mediaPath="";
     try{mediaPath=new URL(mediaUrl,location.href).pathname.toLowerCase()}catch(_){}
-    if(/\.mp4$/.test(mediaPath)){
+    if(/\.mp4$/.test(mediaPath)&&options.nativeSource!==true){
       const video=document.createElement("video");video.className="viewer";video.preload="metadata";video.playsInline=true;video.setAttribute("playsinline","");video.referrerPolicy="strict-origin-when-cross-origin";video.src=mediaUrl;video.style.cssText="width:100%;height:100%;max-height:none;object-fit:contain;position:absolute;inset:0;background:#000";
       iframe.replaceWith(video);
       const controller=mount(video,{title:options.title,subtitle:options.subtitle,source:options.source||"MP4",downloadAllowed:options.downloadAllowed===true,downloadUrl:options.downloadUrl||mediaUrl});
