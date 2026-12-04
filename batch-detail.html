@@ -266,13 +266,20 @@ async function loadChapterContent(chapterIndex){
     if(timer){clearTimeout(timer);timer=null}
     stopPrimaryPlayback();
     loading.classList.remove("hidden");
+    // Remove the empty custom shell first: leaving it in place stacked a
+    // second native video player underneath (the reported 0:00 + video issue).
+    const failedShell=wrap.querySelector(".ejvp-shell");
+    if(failedShell)failedShell.remove();
     if(player&&player.isConnected)player.remove();
-    alternateFrame=document.createElement("iframe");alternateFrame.className="viewer";alternateFrame.title=lecture.title||"Lecture";alternateFrame.allow="fullscreen";alternateFrame.allowFullscreen=true;alternateFrame.referrerPolicy="no-referrer";alternateFrame.style.height="auto";alternateFrame.style.maxHeight="70vh";
-    alternateFrame.src=raw;
-    wrap.insertBefore(alternateFrame,fallback);
-    timer=setTimeout(()=>{notePlaybackIssue("alternate-timeout","Alternate player did not confirm playback before timeout");showPlaybackError()},12000);
-    alternateFrame.addEventListener("load",()=>{/* The external host has opened its own video player. Cross-origin playback cannot be inspected, so do not let the fallback timeout destroy a player that may already be playing. */if(timer){clearTimeout(timer);timer=null}loading.classList.add("hidden");notePlaybackIssue("alternate-frame-load","External player loaded; cross-origin playback state cannot be inspected")});
+    alternateFrame=document.createElement("iframe");alternateFrame.className="viewer";alternateFrame.title=lecture.title||"Lecture";alternateFrame.allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";alternateFrame.allowFullscreen=true;alternateFrame.referrerPolicy="no-referrer";
+    alternateFrame.addEventListener("load",()=>{if(timer){clearTimeout(timer);timer=null}loading.classList.add("hidden");notePlaybackIssue("alternate-frame-load","External player loaded; cross-origin playback state cannot be inspected")});
     alternateFrame.addEventListener("error",()=>{notePlaybackIssue("alternate-frame-error","Alternate iframe error event");showPlaybackError()});
+    wrap.insertBefore(alternateFrame,fallback);
+    if(window.EJCustomPlayer&&window.EJCustomPlayer.mountEmbed){
+      window.EJCustomPlayer.mountEmbed(alternateFrame,{title:lecture.title||"Lecture",subtitle:lecture.teacher_name||batch.platform_name||"EXAM JUNCTION",source:hlsVideo?"HLS":"MP4",videoUrl:raw,reloadUrl:raw});
+    }
+    alternateFrame.src=raw;
+    timer=setTimeout(()=>{notePlaybackIssue("alternate-timeout","External video page did not load before timeout");showPlaybackError()},12000);
    }
    wrap.append(fallback);body.append(wrap);
    if(directVideo){
@@ -325,7 +332,7 @@ async function loadChapterContent(chapterIndex){
     }
    }
    
-   const watch=document.createElement("button");watch.className="btn";watch.type="button";watch.textContent="▶ Watch";watch.addEventListener("click",async(event)=>{event.preventDefault();event.stopPropagation();watch.hidden=false;fallback.classList.add("hidden");fallbackStarted=false;playbackDiagnostics.length=0;document.querySelectorAll(".media-fullscreen").forEach(other=>{if(other===wrap)return;other.classList.add("hidden");const v=other.querySelector("video");if(v){try{v.pause()}catch(_){} }other.querySelectorAll("iframe").forEach(f=>{try{f.src="about:blank"}catch(_){}});});if(alternateFrame){try{alternateFrame.src="about:blank"}catch(_){}alternateFrame.remove();alternateFrame=null}if(player){player.style.display="";if(player.tagName==="IFRAME"&&player.dataset.src&&player.getAttribute("src")!==player.dataset.src)player.src=player.dataset.src||embedSrc||raw;if(player.tagName==="VIDEO"&&player.dataset.src&&player.getAttribute("src")!==player.dataset.src){player.src=player.dataset.src;player.load()}}wrap.classList.remove("hidden");loading.classList.remove("hidden");if(directVideo&&player&&!player.readyState){if(timer)clearTimeout(timer);timer=setTimeout(()=>{if(!alternateFrame&&!player.readyState){tryAlternatePlayer()}},15000)}try{await wrap.requestFullscreen()}catch(_){wrap.scrollIntoView({behavior:"smooth",block:"nearest"})}});actions.append(watch);
+   const watch=document.createElement("button");watch.className="btn";watch.type="button";watch.textContent="▶ Watch";watch.addEventListener("click",async(event)=>{event.preventDefault();event.stopPropagation();watch.hidden=false;fallback.classList.add("hidden");fallbackStarted=false;playbackDiagnostics.length=0;document.querySelectorAll(".media-fullscreen").forEach(other=>{if(other===wrap)return;other.classList.add("hidden");const v=other.querySelector("video");if(v){try{v.pause()}catch(_){} }other.querySelectorAll("iframe").forEach(f=>{try{f.src="about:blank"}catch(_){}});});if(alternateFrame){try{alternateFrame.src="about:blank"}catch(_){}alternateFrame.remove();alternateFrame=null}if(player){player.style.display="";if(player.tagName==="IFRAME"&&player.dataset.src&&player.getAttribute("src")!==player.dataset.src)player.src=player.dataset.src||embedSrc||raw;if(player.tagName==="VIDEO"&&player.dataset.src&&player.getAttribute("src")!==player.dataset.src){player.src=player.dataset.src;player.load()}}wrap.classList.remove("hidden");wrap.classList.add("ej-player-overlay");loading.classList.remove("hidden");if(directVideo&&player&&!player.readyState){if(timer)clearTimeout(timer);timer=setTimeout(()=>{if(!alternateFrame&&!player.readyState){tryAlternatePlayer()}},15000)}try{await wrap.requestFullscreen()}catch(_){wrap.scrollIntoView({behavior:"smooth",block:"nearest"})}});actions.append(watch);
    const full=document.createElement("button");full.className="btn";full.type="button";full.textContent="⛶ Fullscreen";full.addEventListener("click",async()=>{wrap.classList.remove("hidden");try{if(document.fullscreenElement){await document.exitFullscreen();return}if(directVideo&&player&&typeof player.webkitEnterFullscreen==="function"){player.webkitEnterFullscreen();return}if(player&&typeof player.requestFullscreen==="function"){await player.requestFullscreen()}else if(typeof wrap.requestFullscreen==="function"){await wrap.requestFullscreen()}else throw new Error("Fullscreen unsupported");if(screen.orientation&&typeof screen.orientation.lock==="function"){try{await screen.orientation.lock("landscape")}catch(_){}}}catch(error){console.warn("Fullscreen request failed",error);wrap.scrollIntoView({behavior:"smooth",block:"nearest"})}});actions.append(full);
   }else{
    const message=document.createElement("p");message.className="muted";message.textContent="Is video source ko website ke player mein nahi khola ja sakta.";body.append(message);

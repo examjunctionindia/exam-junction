@@ -70,7 +70,7 @@
     $(".ejvp-settings").addEventListener("click",()=>{closePops();$(".ejvp-settings-pop").hidden=false;});
     $(".ejvp-menu-btn").addEventListener("click",()=>{closePops();$(".ejvp-menu-pop").hidden=false;});
     $(".ejvp-fullscreen").addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await shell.requestFullscreen();}catch(_){}});
-    $(".ejvp-back").addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();}catch(_){}video.pause();const wrap=shell.closest(".media-fullscreen");if(wrap)wrap.classList.add("hidden");});
+    $(".ejvp-back").addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();}catch(_){}video.pause();const wrap=shell.closest(".media-fullscreen");if(wrap){wrap.classList.add("hidden");wrap.classList.remove("ej-player-overlay");}});
     shell.querySelector(".ejvp-menu-pop").addEventListener("click",async e=>{
       const b=e.target.closest("[data-action]");if(!b)return;const action=b.dataset.action;
       if(action==="reload"){closePops();error.hidden=true;video.load();video.play().catch(()=>{});}
@@ -150,7 +150,7 @@
     shell.querySelectorAll("[data-embed-action]").forEach(btn=>btn.addEventListener("click",async()=>{const action=btn.dataset.embedAction;if(action==="reload")reload();if(action==="open"&&options.videoUrl)window.open(options.videoUrl,"_blank","noopener,noreferrer");if(action==="full"){try{if(document.fullscreenElement)await document.exitFullscreen();else await shell.requestFullscreen();}catch(_){shell.scrollIntoView({behavior:"smooth",block:"center"});}}}));
     $(".ejyt-menu-btn").addEventListener("click",()=>{pop.hidden=!pop.hidden;});
     pop.addEventListener("click",async e=>{const btn=e.target.closest("[data-embed-action]");if(!btn)return;const action=btn.dataset.embedAction;if(action==="reload")reload();if(action==="open"&&options.videoUrl)window.open(options.videoUrl,"_blank","noopener,noreferrer");if(action==="copy"){try{await navigator.clipboard.writeText(options.videoUrl||iframe.src);btn.textContent="✓ Link Copied";}catch(_){btn.textContent="Copy unavailable";}}pop.hidden=true;});
-    $(".ejyt-back").addEventListener("click",()=>shell.closest(".media-fullscreen")?.classList.add("hidden"));
+    $(".ejyt-back").addEventListener("click",()=>{const w=shell.closest(".media-fullscreen");if(w){w.classList.add("hidden");w.classList.remove("ej-player-overlay");}});
     return {reload};
   }
 
