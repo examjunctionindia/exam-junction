@@ -129,12 +129,13 @@
 @media(max-width:420px){.ejyt-video-info{gap:12px;padding:14px 16px}.ejyt-info-avatar{width:54px;height:54px;flex-basis:54px}.ejyt-info-title{font-size:19px}.ejyt-info-channel{font-size:15px}}
 
 
-/* YouTube info overlay: float below EJ header over the video, like a layered card. */
-.ejyt-stage{position:relative!important}
-.ejyt-video-slot{position:absolute!important;inset:0!important;z-index:1!important}
-.ejyt-video-info{position:absolute!important;top:0!important;left:0!important;right:0!important;z-index:6!important;display:flex!important;align-items:center!important;gap:12px!important;padding:14px 18px!important;box-sizing:border-box!important;background:linear-gradient(180deg,rgba(0,0,0,.88),rgba(0,0,0,.48),transparent)!important;color:#fff!important;pointer-events:none!important}
-.ejyt-info-avatar{width:46px!important;height:46px!important;flex:0 0 46px!important;border-radius:50%!important;object-fit:cover!important}
-.ejyt-info-text{min-width:0!important;display:flex!important;flex-direction:column!important;gap:3px!important}
+/* Keep the YouTube info card in normal flow directly under the EJ header.
+   The video stage begins below this card; the card is not overlayed on the video. */
+.ejyt-video-info{position:relative!important;inset:auto!important;z-index:2!important;display:flex!important;align-items:center!important;gap:12px!important;width:100%!important;box-sizing:border-box!important;padding:12px 18px!important;background:#080b14!important;border-bottom:1px solid #202332!important;color:#fff!important;flex:0 0 auto!important;min-width:0!important;pointer-events:none!important}
+.ejyt-info-avatar{width:44px!important;height:44px!important;flex:0 0 44px!important;border-radius:50%!important;object-fit:cover!important;background:#111827!important}
+.ejyt-info-text{min-width:0!important;display:flex!important;flex-direction:column!important;gap:3px!important;flex:1!important}
 .ejyt-info-title{font-size:clamp(14px,3.5vw,20px)!important;line-height:1.2!important;font-weight:800!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;color:#fff!important}
-.ejyt-info-channel{font-size:clamp(12px,2.7vw,16px)!important;line-height:1.2!important;color:#e6e6e6!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-@media(max-width:420px){.ejyt-video-info{padding:12px 14px!important;gap:10px!important}.ejyt-info-avatar{width:40px!important;height:40px!important;flex-basis:40px!important}.ejyt-info-title{font-size:15px!important}.ejyt-info-channel{font-size:13px!important}}
+.ejyt-info-channel{font-size:clamp(12px,2.7vw,16px)!important;line-height:1.2!important;color:#c5ccdc!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.ejyt-stage{position:relative!important;flex:1 1 auto!important;min-height:0!important;width:100%!important;background:#000!important;overflow:hidden!important}
+.ejyt-video-slot{position:absolute!important;inset:0!important;z-index:1!important;display:flex!important;align-items:center!important;justify-content:center!important}
+@media(max-width:420px){.ejyt-video-info{padding:10px 12px!important;gap:10px!important}.ejyt-info-avatar{width:38px!important;height:38px!important;flex-basis:38px!important}.ejyt-info-title{font-size:15px!important}.ejyt-info-channel{font-size:13px!important}}
