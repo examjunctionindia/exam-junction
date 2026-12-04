@@ -129,3 +129,10 @@
 
 /* Safety hide: remove stale/cached YouTube title/channel card markup. */
 .ejyt-video-info,.ejyt-info-avatar,.ejyt-info-text,.ejyt-info-title,.ejyt-info-channel{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+
+
+/* Transparent video-area tap layer captures taps before the YouTube iframe. */
+.ejyt-tap-layer{position:absolute;z-index:5;inset:0;background:transparent;touch-action:pan-y;cursor:default;-webkit-tap-highlight-color:transparent;}
+.ejyt-tap-feedback{position:absolute;top:50%;left:25%;transform:translate(-50%,-50%) scale(.85);opacity:0;pointer-events:none;padding:12px 16px;border-radius:999px;background:#0b1025cc;border:1px solid #ffffff30;color:#fff;font-size:14px;font-weight:800;transition:opacity .15s,transform .15s;}
+.ejyt-tap-feedback.show{opacity:1;transform:translate(-50%,-50%) scale(1);animation:ejyt-tap-flash .65s ease-out;}
+@keyframes ejyt-tap-flash{0%{opacity:0;transform:translate(-50%,-50%) scale(.8)}20%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.05)}}
