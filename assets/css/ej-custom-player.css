@@ -136,3 +136,11 @@
 .ejyt-tap-feedback{position:absolute;top:50%;left:25%;transform:translate(-50%,-50%) scale(.85);opacity:0;pointer-events:none;padding:12px 16px;border-radius:999px;background:#0b1025cc;border:1px solid #ffffff30;color:#fff;font-size:14px;font-weight:800;transition:opacity .15s,transform .15s;}
 .ejyt-tap-feedback.show{opacity:1;transform:translate(-50%,-50%) scale(1);animation:ejyt-tap-flash .65s ease-out;}
 @keyframes ejyt-tap-flash{0%{opacity:0;transform:translate(-50%,-50%) scale(.8)}20%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.05)}}
+
+
+/* Exam Junction custom center play button over the YouTube video area. */
+.ejyt-custom-play{position:absolute;z-index:7;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:76px;height:76px;border:1px solid #ffffff70;border-radius:50%;background:linear-gradient(145deg,#7864ff,#4935bd);color:#fff;box-shadow:0 0 0 8px #7660f633,0 10px 30px #0008;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.ejyt-custom-play span{display:block;margin-left:5px;font-size:30px;line-height:1;text-shadow:0 2px 6px #0005;}
+.ejyt-custom-play[hidden]{display:none!important;}
+.ejyt-custom-play:active{transform:translate(-50%,-50%) scale(.94);}
+@media(max-width:420px){.ejyt-custom-play{width:62px;height:62px}.ejyt-custom-play span{font-size:25px}}
