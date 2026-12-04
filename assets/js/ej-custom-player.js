@@ -104,12 +104,11 @@
     const shell=document.createElement("div");shell.className="ejyt-shell";
     shell.innerHTML=`
       <header class="ejyt-header"><button class="ejyt-back" type="button" aria-label="Back">‹</button><span class="ejyt-logo">EJ</span><div class="ejyt-heading"><strong>${esc(options.title||"Video Lecture")}</strong><small>${esc(options.subtitle||"EXAM JUNCTION")} <b>YT</b></small></div><button class="ejyt-menu-btn" type="button" aria-label="More options">⋮</button></header>
-      <div class="ejyt-stage"><div class="ejyt-video-slot"></div>
-        <section class="ejyt-video-info" aria-label="YouTube video information">
-          <img class="ejyt-info-avatar" src="https://i.ytimg.com/vi/${encodeURIComponent(options.videoId||"")}/hqdefault.jpg" alt="" loading="lazy">
-          <div class="ejyt-info-text"><strong class="ejyt-info-title">${esc(options.videoTitle||options.title||"YouTube video")}</strong><span class="ejyt-info-channel">${esc(options.channelName||options.subtitle||"YouTube")}</span></div>
-        </section>
-        <button class="ejyt-center" type="button" aria-label="Play video">▶</button><div class="ejyt-loading" hidden></div></div>
+      <section class="ejyt-video-info" aria-label="YouTube video information">
+        <img class="ejyt-info-avatar" src="https://i.ytimg.com/vi/${encodeURIComponent(options.videoId||"")}/hqdefault.jpg" alt="" loading="lazy">
+        <div class="ejyt-info-text"><strong class="ejyt-info-title">${esc(options.videoTitle||options.title||"YouTube video")}</strong><span class="ejyt-info-channel">${esc(options.channelName||options.subtitle||"YouTube")}</span></div>
+      </section>
+      <div class="ejyt-stage"><div class="ejyt-video-slot"></div><button class="ejyt-center" type="button" aria-label="Play video">▶</button><div class="ejyt-loading" hidden></div></div>
       <div class="ejyt-controls"><div class="ejyt-time-row"><span class="ejyt-current">00:00</span><button class="ejyt-rate-chip" type="button">1x</button><span class="ejyt-duration">00:00</span></div><input class="ejyt-seek" type="range" min="0" max="1000" value="0" aria-label="Seek video"><div class="ejyt-control-row"><button class="ejyt-control ejyt-play" aria-label="Play" type="button">▶</button><button class="ejyt-control ejyt-back10" type="button" aria-label="Back 10 seconds">↶<small>10</small></button><button class="ejyt-control ejyt-forward10" type="button" aria-label="Forward 10 seconds">↷<small>10</small></button><button class="ejyt-control ejyt-mute" type="button" aria-label="Mute">◖))</button><button class="ejyt-control ejyt-settings" type="button" aria-label="Settings">⚙</button><button class="ejyt-control ejyt-full" type="button" aria-label="Fullscreen">⛶</button></div></div>
       <div class="ejyt-pop ejyt-menu" hidden><button data-yt-action="reload">↻ Reload Stream</button><button data-yt-action="open">▶ Open on YouTube</button><button data-yt-action="copy">🔗 Copy Video Link</button></div>
       <div class="ejyt-pop ejyt-settings-pop" hidden><strong>Player Settings</strong><label>Playback speed<select class="ejyt-rate"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="1.75">1.75x</option><option value="2">2x</option></select></label><button data-yt-action="quality">Quality: Auto</button></div>`;
