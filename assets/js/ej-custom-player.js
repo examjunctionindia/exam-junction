@@ -166,9 +166,13 @@
         nativeFrame.style.cssText="width:100%;height:100%;position:absolute;inset:0;border:0;background:#000";
         nativeFrame.src=mediaUrl;
         video.__ejNativeFallbackFrame=nativeFrame;
-        stage.replaceChildren(nativeFrame);
-        shell.querySelector(".ejvp-controls").hidden=true;
-        center.hidden=true;loading.hidden=true;error.hidden=true;
+        const playerShell=video.closest(".ejvp-shell");
+        if(!playerShell)return;
+        playerShell.querySelector(".ejvp-stage").replaceChildren(nativeFrame);
+        playerShell.querySelector(".ejvp-controls").hidden=true;
+        playerShell.querySelector(".ejvp-center").hidden=true;
+        playerShell.querySelector(".ejvp-loading").hidden=true;
+        playerShell.querySelector(".ejvp-error").hidden=true;
       });
       video.load();
       return {directMedia:true,video,reload:()=>{if(video.__ejNativeFallbackFrame)video.__ejNativeFallbackFrame.src=video.__ejNativeFallbackFrame.src;else video.load();}};
