@@ -54,7 +54,7 @@
    so mask its top black letterbox area rather than injecting a duplicate card. */
 .ejyt-stage::before{content:"";position:absolute;z-index:2;top:0;left:0;right:0;height:clamp(92px,24vw,138px);background:#000;pointer-events:none}
 /* Hide YouTube end-screen cards/links in the lower letterbox area in fullscreen. */
-.media-fullscreen.ej-player-overlay .ejyt-stage::after,.media-fullscreen:fullscreen .ejyt-stage::after{content:"";position:absolute;z-index:3;left:0;right:0;bottom:0;height:clamp(85px,13vh,150px);background:#000;pointer-events:none}
+.media-fullscreen.ej-player-overlay .ejyt-stage::after,.media-fullscreen:fullscreen .ejyt-stage::after{content:"";position:absolute;z-index:3;left:0;right:0;bottom:0;height:clamp(80px,13vh,140px);background:#000;pointer-events:none}
 
 .ejyt-video-slot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .ejyt-iframe{width:100%!important;height:100%!important;position:absolute!important;inset:0!important;border:0!important;background:#000!important;pointer-events:none!important}
