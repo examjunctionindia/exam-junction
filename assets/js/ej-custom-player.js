@@ -73,7 +73,7 @@
     $(".ejvp-back").addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();}catch(_){}video.pause();const wrap=shell.closest(".media-fullscreen");if(wrap){wrap.classList.add("hidden");wrap.classList.remove("ej-player-overlay");}});
     shell.querySelector(".ejvp-menu-pop").addEventListener("click",async e=>{
       const b=e.target.closest("[data-action]");if(!b)return;const action=b.dataset.action;
-      if(action==="reload"){closePops();error.hidden=true;video.load();video.play().catch(()=>{});}
+      if(action==="reload"){closePops();error.hidden=true;if(video.__ejNativeFallbackFrame){video.__ejNativeFallbackFrame.src=video.__ejNativeFallbackFrame.src;return;}video.load();video.play().catch(()=>{});}
       if(action==="copy"){try{await navigator.clipboard.writeText(video.currentSrc||video.src||location.href);b.textContent="✓ Link Copied";}catch(_){b.textContent="Copy not available";}}
       if(action==="info"){closePops();const info=$(".ejvp-info-pop");info.innerHTML="<strong>Player Information</strong><p>Source: "+esc(options.source||"MP4")+"</p><p>Resolution: "+(video.videoWidth||"—")+" × "+(video.videoHeight||"—")+"</p><p>Duration: "+fmt(video.duration)+"</p><p>Browser: HTML5 Video</p>";info.hidden=false;}
     });
@@ -151,8 +151,27 @@
       const video=document.createElement("video");video.className="viewer";video.preload="metadata";video.playsInline=true;video.setAttribute("playsinline","");video.referrerPolicy="strict-origin-when-cross-origin";video.src=mediaUrl;video.style.cssText="width:100%;height:100%;max-height:none;object-fit:contain;position:absolute;inset:0;background:#000";
       iframe.replaceWith(video);
       const controller=mount(video,{title:options.title,subtitle:options.subtitle,source:options.source||"MP4",downloadAllowed:options.downloadAllowed===true,downloadUrl:options.downloadUrl||mediaUrl});
+      // If this host plays the MP4 only as a top-level browser media page,
+      // fall back to Chrome's native MP4 viewer inside the player stage.
+      // Keep the current custom player untouched; this is an error-only fallback.
+      let nativeFallbackUsed=false;
+      video.addEventListener("error",()=>{
+        if(nativeFallbackUsed||!video.error||video.error.code!==4)return;
+        nativeFallbackUsed=true;
+        const nativeFrame=document.createElement("iframe");
+        nativeFrame.title=options.title||"MP4 video";
+        nativeFrame.allow="autoplay; fullscreen; picture-in-picture";
+        nativeFrame.allowFullscreen=true;
+        nativeFrame.referrerPolicy="strict-origin-when-cross-origin";
+        nativeFrame.style.cssText="width:100%;height:100%;position:absolute;inset:0;border:0;background:#000";
+        nativeFrame.src=mediaUrl;
+        video.__ejNativeFallbackFrame=nativeFrame;
+        stage.replaceChildren(nativeFrame);
+        shell.querySelector(".ejvp-controls").hidden=true;
+        center.hidden=true;loading.hidden=true;error.hidden=true;
+      });
       video.load();
-      return {directMedia:true,video,reload:()=>{video.load()}};
+      return {directMedia:true,video,reload:()=>{if(video.__ejNativeFallbackFrame)video.__ejNativeFallbackFrame.src=video.__ejNativeFallbackFrame.src;else video.load();}};
     }
     const shell=document.createElement("div");shell.className="ejyt-shell ejyt-embed-shell";
     shell.innerHTML=`<header class="ejyt-header"><button class="ejyt-back" type="button" aria-label="Back">‹</button><span class="ejyt-logo">EJ</span><div class="ejyt-heading"><strong>${esc(options.title||"Video Lecture")}</strong><small>${esc(options.subtitle||"EXAM JUNCTION")} <b>${esc(options.source||"VIDEO")}</b></small></div><button class="ejyt-menu-btn" type="button" aria-label="More options">⋮</button></header><div class="ejyt-stage ejyt-embed-stage"><div class="ejyt-video-slot"></div></div><div class="ejyt-controls ejyt-embed-actions"><div class="ejyt-control-row"><button class="ejyt-control" data-embed-action="reload" type="button" aria-label="Reload stream">↻</button><button class="ejyt-control" data-embed-action="open" type="button" aria-label="Open source video">↗</button><button class="ejyt-control" data-embed-action="full" type="button" aria-label="Fullscreen">⛶</button></div></div><div class="ejyt-pop ejyt-menu" hidden><button data-embed-action="reload">↻ Reload Stream</button><button data-embed-action="open">↗ Open Original Video</button><button data-embed-action="copy">🔗 Copy Video Link</button></div>`;
