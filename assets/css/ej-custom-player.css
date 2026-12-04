@@ -74,3 +74,10 @@
 .media-fullscreen:fullscreen .ejyt-stage,.media-fullscreen:-webkit-full-screen .ejyt-stage{flex:1;min-height:0}
 .media-fullscreen:fullscreen .ejyt-controls,.media-fullscreen:-webkit-full-screen .ejyt-controls{padding:14px 22px max(18px,env(safe-area-inset-bottom))}
 @media(max-width:420px){.ejyt-header{height:58px;flex-basis:58px;padding:6px 8px;gap:7px}.ejyt-back,.ejyt-menu-btn{width:34px;height:34px;font-size:23px}.ejyt-logo{width:34px;height:34px;flex-basis:34px}.ejyt-heading strong{font-size:12px}.ejyt-heading small{font-size:10px}.ejyt-controls{padding:10px 9px 12px}.ejyt-control{width:35px;height:35px;font-size:17px}.ejyt-time-row{font-size:12px}}
+
+.ejyt-embed-shell{aspect-ratio:16/9;min-height:220px}
+.ejyt-embed-stage{flex:1;min-height:0}
+.ejyt-embed-actions{padding:10px 16px 13px}
+.ejyt-embed-note{font-size:11px;color:#aeb4c5;margin-bottom:8px;text-align:center}
+.ejyt-embed-actions .ejyt-control-row{justify-content:flex-end;gap:12px}
+.ejyt-embed-actions .ejyt-control{width:38px;height:38px}
