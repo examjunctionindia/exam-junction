@@ -141,8 +141,21 @@
   function mountEmbed(iframe,options){
     if(!iframe||iframe.dataset.ejEmbedMounted==="1")return;
     iframe.dataset.ejEmbedMounted="1";options=options||{};
+    // Direct MP4/HLS sources can be controlled by our HTML5 player. Do not
+    // wrap a browser-native MP4 page in an iframe with the misleading
+    // "controls provided by source" message.
+    const mediaUrl=options.videoUrl||iframe.src||"";
+    let mediaPath="";
+    try{mediaPath=new URL(mediaUrl,location.href).pathname.toLowerCase()}catch(_){}
+    if(/\.mp4$/.test(mediaPath)){
+      const video=document.createElement("video");video.className="viewer";video.preload="metadata";video.playsInline=true;video.setAttribute("playsinline","");video.src=mediaUrl;video.style.cssText="width:100%;height:100%;max-height:none;object-fit:contain;position:absolute;inset:0;background:#000";
+      iframe.replaceWith(video);
+      const controller=mount(video,{title:options.title,subtitle:options.subtitle,source:options.source||"MP4",downloadAllowed:options.downloadAllowed===true,downloadUrl:options.downloadUrl||mediaUrl});
+      video.load();
+      return {directMedia:true,video,reload:()=>{video.load()}};
+    }
     const shell=document.createElement("div");shell.className="ejyt-shell ejyt-embed-shell";
-    shell.innerHTML=`<header class="ejyt-header"><button class="ejyt-back" type="button" aria-label="Back">‹</button><span class="ejyt-logo">EJ</span><div class="ejyt-heading"><strong>${esc(options.title||"Video Lecture")}</strong><small>${esc(options.subtitle||"EXAM JUNCTION")} <b>${esc(options.source||"VIDEO")}</b></small></div><button class="ejyt-menu-btn" type="button" aria-label="More options">⋮</button></header><div class="ejyt-stage ejyt-embed-stage"><div class="ejyt-video-slot"></div></div><div class="ejyt-controls ejyt-embed-actions"><div class="ejyt-embed-note">Playback controls are provided by the video source.</div><div class="ejyt-control-row"><button class="ejyt-control" data-embed-action="reload" type="button" aria-label="Reload stream">↻</button><button class="ejyt-control" data-embed-action="open" type="button" aria-label="Open source video">↗</button><button class="ejyt-control" data-embed-action="full" type="button" aria-label="Fullscreen">⛶</button></div></div><div class="ejyt-pop ejyt-menu" hidden><button data-embed-action="reload">↻ Reload Stream</button><button data-embed-action="open">↗ Open Original Video</button><button data-embed-action="copy">🔗 Copy Video Link</button></div>`;
+    shell.innerHTML=`<header class="ejyt-header"><button class="ejyt-back" type="button" aria-label="Back">‹</button><span class="ejyt-logo">EJ</span><div class="ejyt-heading"><strong>${esc(options.title||"Video Lecture")}</strong><small>${esc(options.subtitle||"EXAM JUNCTION")} <b>${esc(options.source||"VIDEO")}</b></small></div><button class="ejyt-menu-btn" type="button" aria-label="More options">⋮</button></header><div class="ejyt-stage ejyt-embed-stage"><div class="ejyt-video-slot"></div></div><div class="ejyt-controls ejyt-embed-actions"><div class="ejyt-control-row"><button class="ejyt-control" data-embed-action="reload" type="button" aria-label="Reload stream">↻</button><button class="ejyt-control" data-embed-action="open" type="button" aria-label="Open source video">↗</button><button class="ejyt-control" data-embed-action="full" type="button" aria-label="Fullscreen">⛶</button></div></div><div class="ejyt-pop ejyt-menu" hidden><button data-embed-action="reload">↻ Reload Stream</button><button data-embed-action="open">↗ Open Original Video</button><button data-embed-action="copy">🔗 Copy Video Link</button></div>`;
     const oldParent=iframe.parentNode;oldParent.insertBefore(shell,iframe);shell.querySelector(".ejyt-video-slot").append(iframe);
     iframe.classList.add("ejyt-iframe");iframe.style.cssText="width:100%;height:100%;position:absolute;inset:0;border:0;background:#000";
     const $=s=>shell.querySelector(s),pop=$(".ejyt-menu");

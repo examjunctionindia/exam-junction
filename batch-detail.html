@@ -275,8 +275,17 @@ async function loadChapterContent(chapterIndex){
     alternateFrame.addEventListener("load",()=>{if(timer){clearTimeout(timer);timer=null}loading.classList.add("hidden");notePlaybackIssue("alternate-frame-load","External player loaded; cross-origin playback state cannot be inspected")});
     alternateFrame.addEventListener("error",()=>{notePlaybackIssue("alternate-frame-error","Alternate iframe error event");showPlaybackError()});
     wrap.insertBefore(alternateFrame,fallback);
+    let embeddedController=null;
     if(window.EJCustomPlayer&&window.EJCustomPlayer.mountEmbed){
-      window.EJCustomPlayer.mountEmbed(alternateFrame,{title:lecture.title||"Lecture",subtitle:lecture.teacher_name||batch.platform_name||"EXAM JUNCTION",source:hlsVideo?"HLS":"MP4",videoUrl:raw,reloadUrl:raw});
+      embeddedController=window.EJCustomPlayer.mountEmbed(alternateFrame,{title:lecture.title||"Lecture",subtitle:lecture.teacher_name||batch.platform_name||"EXAM JUNCTION",source:hlsVideo?"HLS":"MP4",videoUrl:raw,reloadUrl:raw,downloadAllowed:getDownloadAllowed(lecture)&&!!(safeUrl(lecture.download_url)||raw),downloadUrl:safeUrl(lecture.download_url)||raw});
+    }
+    if(embeddedController&&embeddedController.directMedia&&embeddedController.video){
+      const v=embeddedController.video;
+      const ready=()=>{if(timer){clearTimeout(timer);timer=null}loading.classList.add("hidden");fallback.classList.add("hidden");notePlaybackIssue("custom-fallback-ready","MP4 is playing inside the custom EJ controls")};
+      v.addEventListener("loadedmetadata",ready,{once:true});v.addEventListener("canplay",ready,{once:true});
+      v.addEventListener("error",()=>{notePlaybackIssue("custom-fallback-error",{code:v.error?.code||null,message:v.error?.message||null});showPlaybackError()},{once:true});
+      timer=setTimeout(()=>{if(!v.readyState)showPlaybackError()},15000);
+      return;
     }
     alternateFrame.src=raw;
     timer=setTimeout(()=>{notePlaybackIssue("alternate-timeout","External video page did not load before timeout");showPlaybackError()},12000);
