@@ -50,6 +50,10 @@
 .ejyt-heading small{font-size:11px;color:#b3bacb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ejyt-heading small b{display:inline-block;margin-left:5px;padding:2px 7px;border-radius:6px;background:#272b49;color:#c8c4ff}
 .ejyt-stage{position:relative;flex:1;min-height:0;width:100%;background:#000;overflow:hidden}
+/* YouTube's title/channel badge is rendered inside the cross-origin iframe,
+   so mask its top black letterbox area rather than injecting a duplicate card. */
+.ejyt-stage::before{content:"";position:absolute;z-index:2;top:0;left:0;right:0;height:clamp(92px,24vw,138px);background:#000;pointer-events:none}
+
 .ejyt-video-slot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .ejyt-iframe{width:100%!important;height:100%!important;position:absolute!important;inset:0!important;border:0!important;background:#000!important}
 .ejyt-center{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border:2px solid #ffffff40;border-radius:50%;background:#111a33;color:#fff;font-size:31px;box-shadow:0 0 0 8px #0002}
