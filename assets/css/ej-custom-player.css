@@ -159,19 +159,21 @@
 @media(max-width:420px){.ejyt-custom-play{width:76px;height:76px}.ejyt-custom-play.is-playing{width:72px;height:72px}.ejyt-custom-play .ejyt-play-glyph{font-size:33px}.ejyt-custom-play .ejyt-pause-glyph{font-size:32px}}
 
 
-/* Portrait fullscreen YouTube: fit the complete 16:9 video frame within the
-   phone width. Keep the existing header, masks, and custom controls unchanged. */
-@media (orientation: portrait){
-  .media-fullscreen.ej-player-overlay .ejyt-video-slot,
-  .media-fullscreen:fullscreen .ejyt-video-slot,
-  .media-fullscreen:-webkit-full-screen .ejyt-video-slot{
-    display:flex!important;align-items:center!important;justify-content:center!important;
-  }
-  .media-fullscreen.ej-player-overlay .ejyt-video-slot .ejyt-iframe,
-  .media-fullscreen:fullscreen .ejyt-video-slot .ejyt-iframe,
-  .media-fullscreen:-webkit-full-screen .ejyt-video-slot .ejyt-iframe{
-    position:relative!important;inset:auto!important;display:block!important;
-    width:100%!important;height:56.25vw!important;max-height:100%!important;
-    aspect-ratio:16/9!important;border:0!important;
-  }
+/* Watch/fullscreen: center a complete 16:9 YouTube frame inside the available
+   phone viewport. Fit both portrait and landscape screens without cropping.
+   Existing title masks, header, and custom controls remain unchanged. */
+.media-fullscreen.ej-player-overlay .ejyt-video-slot,
+.media-fullscreen:fullscreen .ejyt-video-slot,
+.media-fullscreen:-webkit-full-screen .ejyt-video-slot{
+  position:absolute!important;inset:0!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;
+}
+.media-fullscreen.ej-player-overlay .ejyt-video-slot .ejyt-iframe,
+.media-fullscreen:fullscreen .ejyt-video-slot .ejyt-iframe,
+.media-fullscreen:-webkit-full-screen .ejyt-video-slot .ejyt-iframe{
+  position:absolute!important;inset:auto!important;display:block!important;
+  width:min(100vw,calc((100dvh - 250px)*16/9))!important;
+  height:min(56.25vw,calc(100dvh - 250px))!important;
+  max-width:100vw!important;max-height:100%!important;
+  aspect-ratio:16/9!important;border:0!important;
 }
