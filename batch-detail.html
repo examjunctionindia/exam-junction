@@ -272,12 +272,12 @@ async function loadChapterContent(chapterIndex){
     if(failedShell)failedShell.remove();
     if(player&&player.isConnected)player.remove();
     alternateFrame=document.createElement("iframe");alternateFrame.className="viewer";alternateFrame.title=lecture.title||"Lecture";alternateFrame.allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";alternateFrame.allowFullscreen=true;alternateFrame.referrerPolicy="no-referrer";
-    alternateFrame.addEventListener("load",()=>{if(timer){clearTimeout(timer);timer=null}loading.classList.add("hidden");notePlaybackIssue("alternate-frame-load","External player loaded; cross-origin playback state cannot be inspected")});
+    alternateFrame.addEventListener("load",()=>{if(timer){clearTimeout(timer);timer=null}loading.classList.add("hidden");fallback.classList.add("hidden");notePlaybackIssue("alternate-frame-load","Native source player loaded; cross-origin playback state cannot be inspected")});
     alternateFrame.addEventListener("error",()=>{notePlaybackIssue("alternate-frame-error","Alternate iframe error event");showPlaybackError()});
     wrap.insertBefore(alternateFrame,fallback);
     let embeddedController=null;
     if(window.EJCustomPlayer&&window.EJCustomPlayer.mountEmbed){
-      embeddedController=window.EJCustomPlayer.mountEmbed(alternateFrame,{title:lecture.title||"Lecture",subtitle:lecture.teacher_name||batch.platform_name||"EXAM JUNCTION",source:hlsVideo?"HLS":"MP4",videoUrl:raw,reloadUrl:raw,downloadAllowed:getDownloadAllowed(lecture)&&!!(safeUrl(lecture.download_url)||raw),downloadUrl:safeUrl(lecture.download_url)||raw});
+      embeddedController=window.EJCustomPlayer.mountEmbed(alternateFrame,{title:lecture.title||"Lecture",subtitle:lecture.teacher_name||batch.platform_name||"EXAM JUNCTION",source:hlsVideo?"HLS":"MP4",videoUrl:raw,reloadUrl:raw,nativeSource:true,downloadAllowed:getDownloadAllowed(lecture)&&!!(safeUrl(lecture.download_url)||raw),downloadUrl:safeUrl(lecture.download_url)||raw});
     }
     if(embeddedController&&embeddedController.directMedia&&embeddedController.video){
       const v=embeddedController.video;
