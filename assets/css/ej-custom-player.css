@@ -160,6 +160,6 @@
 
 /* Hide YouTube link/thumbnail/branding row only in the lower black letterbox; never cover the actual 16:9 picture. */
 .ejyt-bottom-mask{position:absolute;z-index:9;left:0;right:0;bottom:0;height:0;background:#000;pointer-events:none;}
-/* Cover the YouTube suggested-video thumbnail at lower center in fullscreen. */
-.media-fullscreen.ej-player-overlay .ejyt-tap-layer::after,.media-fullscreen:fullscreen .ejyt-tap-layer::after{content:"";position:absolute;left:50%;top:calc(50% + 13%);transform:translate(-50%,-50%);width:clamp(92px,20vw,150px);height:clamp(48px,10vw,82px);border-radius:10px;background:#050505f5;box-shadow:0 0 12px #000;pointer-events:none;}
+/* Mask YouTube suggested-video card at the center of the fullscreen player. */
+.media-fullscreen.ej-player-overlay .ejyt-tap-layer::after,.media-fullscreen:fullscreen .ejyt-tap-layer::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:94%;height:clamp(170px,38vw,340px);background:#000;pointer-events:none;}
 
