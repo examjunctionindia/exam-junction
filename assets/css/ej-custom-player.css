@@ -88,3 +88,13 @@
 .media-fullscreen.ej-player-overlay>.ejvp-shell,.media-fullscreen.ej-player-overlay>.ejyt-shell{width:100%!important;height:100%!important;height:100dvh!important;max-height:none!important;min-height:0!important;aspect-ratio:auto!important;flex:1 1 auto!important;border-radius:0!important}
 .media-fullscreen.ej-player-overlay .ejvp-stage,.media-fullscreen.ej-player-overlay .ejyt-stage{flex:1 1 auto!important;min-height:0!important}
 .media-fullscreen.ej-player-overlay .ejyt-embed-stage{flex:1 1 auto!important;min-height:0!important}
+
+/* Native MP4 fallback: keep the iframe viewport at the actual 16:9 video
+   size. The parent fullscreen rule previously stretched the iframe to 100vh,
+   so Chrome centered the video inside a tall viewport and created huge bars. */
+.media-fullscreen:fullscreen .ejyt-embed-shell,
+.media-fullscreen:-webkit-full-screen .ejyt-embed-shell{width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto;flex:0 0 auto;overflow:visible;background:#000}
+.media-fullscreen:fullscreen .ejyt-embed-shell .ejyt-embed-stage,
+.media-fullscreen:-webkit-full-screen .ejyt-embed-shell .ejyt-embed-stage{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:100%;height:auto;min-height:0;aspect-ratio:16/9;overflow:hidden;background:#000}
+.media-fullscreen:fullscreen .ejyt-embed-stage .ejyt-iframe,
+.media-fullscreen:-webkit-full-screen .ejyt-embed-stage .ejyt-iframe{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;flex:none!important;object-fit:contain!important}
