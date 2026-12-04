@@ -98,3 +98,24 @@
 .media-fullscreen:-webkit-full-screen .ejyt-embed-shell .ejyt-embed-stage{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:100%;height:auto;min-height:0;aspect-ratio:16/9;overflow:hidden;background:#000}
 .media-fullscreen:fullscreen .ejyt-embed-stage .ejyt-iframe,
 .media-fullscreen:-webkit-full-screen .ejyt-embed-stage .ejyt-iframe{position:relative!important;inset:auto!important;display:block!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;flex:none!important;object-fit:contain!important}
+
+
+/* Portrait mobile native MP4 fallback: keep the video viewport at 16:9
+   instead of stretching it to the full-height fullscreen overlay. */
+.media-fullscreen.ej-player-overlay{justify-content:center!important}
+.media-fullscreen.ej-player-overlay>.ejyt-embed-shell{
+  width:100%!important;height:auto!important;height:auto!important;
+  min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+  flex:0 0 auto!important;overflow:hidden!important;
+}
+.media-fullscreen.ej-player-overlay .ejyt-embed-shell>.ejyt-embed-stage,
+.media-fullscreen.ej-player-overlay .ejyt-embed-shell .ejyt-embed-stage{
+  display:block!important;position:relative!important;width:100%!important;
+  height:auto!important;min-height:0!important;flex:0 0 auto!important;
+  aspect-ratio:16/9!important;overflow:hidden!important;background:#000!important;
+}
+.media-fullscreen.ej-player-overlay .ejyt-embed-stage .ejyt-iframe{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;max-height:none!important;
+  aspect-ratio:16/9!important;object-fit:contain!important;
+}
