@@ -104,21 +104,21 @@
     const shell=document.createElement("div");shell.className="ejyt-shell";
     shell.innerHTML=`
       <header class="ejyt-header"><button class="ejyt-back" type="button" aria-label="Back">‹</button><span class="ejyt-logo">EJ</span><div class="ejyt-heading"><strong>${esc(options.title||"Video Lecture")}</strong><small>${esc(options.subtitle||"EXAM JUNCTION")} <b>YT</b></small></div><button class="ejyt-menu-btn" type="button" aria-label="More options">⋮</button></header>
-      <div class="ejyt-stage"><div class="ejyt-video-slot"></div><button class="ejyt-center" type="button" aria-label="Play video">▶</button><div class="ejyt-loading" hidden></div></div>
+      <div class="ejyt-stage"><div class="ejyt-video-slot"></div><div class="ejyt-loading" hidden></div></div>
       <div class="ejyt-controls"><div class="ejyt-time-row"><span class="ejyt-current">00:00</span><button class="ejyt-rate-chip" type="button">1x</button><span class="ejyt-duration">00:00</span></div><input class="ejyt-seek" type="range" min="0" max="1000" value="0" aria-label="Seek video"><div class="ejyt-control-row"><button class="ejyt-control ejyt-play" aria-label="Play" type="button">▶</button><button class="ejyt-control ejyt-back10" type="button" aria-label="Back 10 seconds">↶<small>10</small></button><button class="ejyt-control ejyt-forward10" type="button" aria-label="Forward 10 seconds">↷<small>10</small></button><button class="ejyt-control ejyt-mute" type="button" aria-label="Mute">◖))</button><button class="ejyt-control ejyt-settings" type="button" aria-label="Settings">⚙</button><button class="ejyt-control ejyt-full" type="button" aria-label="Fullscreen">⛶</button></div></div>
       <div class="ejyt-pop ejyt-menu" hidden><button data-yt-action="reload">↻ Reload Stream</button><button data-yt-action="open">▶ Open on YouTube</button><button data-yt-action="copy">🔗 Copy Video Link</button></div>
       <div class="ejyt-pop ejyt-settings-pop" hidden><strong>Player Settings</strong><label>Playback speed<select class="ejyt-rate"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="1.75">1.75x</option><option value="2">2x</option></select></label><button data-yt-action="quality">Quality: Auto</button></div>`;
     const parent=iframe.parentNode;parent.insertBefore(shell,iframe);shell.querySelector(".ejyt-video-slot").append(iframe);
     iframe.classList.add("ejyt-iframe");iframe.setAttribute("title",options.title||"YouTube video");
     iframe.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(options.videoId)+"?controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin="+encodeURIComponent(location.origin);
-    const $=s=>shell.querySelector(s),center=$(".ejyt-center"),play=$(".ejyt-play"),seek=$(".ejyt-seek"),current=$(".ejyt-current"),duration=$(".ejyt-duration"),loading=$(".ejyt-loading"),rate=$(".ejyt-rate");
+    const $=s=>shell.querySelector(s),play=$(".ejyt-play"),seek=$(".ejyt-seek"),current=$(".ejyt-current"),duration=$(".ejyt-duration"),loading=$(".ejyt-loading"),rate=$(".ejyt-rate");
     let yt=null,ready=false,playing=false,muted=false,timer=null,qualityIndex=0;
     const format=t=>{t=Math.max(0,Math.floor(Number(t)||0));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h?String(h)+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"):String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")};
     const popClose=()=>shell.querySelectorAll(".ejyt-pop").forEach(p=>p.hidden=true);
-    const setPlaying=value=>{playing=value;play.textContent=value?"Ⅱ":"▶";center.hidden=value;loading.hidden=true;};
+    const setPlaying=value=>{playing=value;play.textContent=value?"Ⅱ":"▶";loading.hidden=true;};
     const refresh=()=>{if(!yt||!ready)return;try{const t=yt.getCurrentTime()||0,d=yt.getDuration()||0;current.textContent=format(t);duration.textContent=format(d);if(d>0)seek.value=String(Math.round(t/d*1000));const state=yt.getPlayerState();if(state===1)setPlaying(true);else if(state===2||state===0)setPlaying(false);}catch(_){}};
     const doPlay=()=>{if(!yt||!ready)return;loading.hidden=false;try{if(playing)yt.pauseVideo();else yt.playVideo();}catch(_){loading.hidden=true;}};
-    center.addEventListener("click",doPlay);play.addEventListener("click",doPlay);
+    play.addEventListener("click",doPlay);
     seek.addEventListener("input",()=>{if(yt&&ready){const d=yt.getDuration()||0;if(d)yt.seekTo(Number(seek.value)/1000*d,true);}});
     $(".ejyt-back10").addEventListener("click",()=>{if(yt&&ready)yt.seekTo(Math.max(0,(yt.getCurrentTime()||0)-10),true);});
     $(".ejyt-forward10").addEventListener("click",()=>{if(yt&&ready)yt.seekTo(Math.min(yt.getDuration()||Infinity,(yt.getCurrentTime()||0)+10),true);});
