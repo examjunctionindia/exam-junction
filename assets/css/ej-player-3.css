@@ -1,0 +1,26 @@
+/* EXAM JUNCTION Player 3 production styles; fully namespaced. */
+.ejp3-overlay{position:fixed;inset:0;z-index:2147483000;background:#03050a;color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:Arial,sans-serif;isolation:isolate}
+.ejp3-frame{position:relative;width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw);max-width:100vw;max-height:100dvh;aspect-ratio:9/16;background:#05070d;overflow:hidden}
+.ejp3-backdrop{position:absolute;inset:-24px;background:radial-gradient(ellipse at center,#26344e 0%,#101726 45%,#05070d 100%);filter:blur(16px);z-index:0}
+.ejp3-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1}
+.ejp3-media{position:relative;width:100%;height:100%;aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;background:transparent}
+.ejp3-video{position:absolute;inset:0;width:100%;height:100%}
+.ejp3-video iframe{display:block;width:100%;height:100%;border:0}
+.ejp3-loading{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 14px;border-radius:20px;background:#0009;color:#fff;font-size:12px}
+.ejp3-header{position:absolute;z-index:7;top:0;left:0;right:0;display:flex;align-items:center;gap:9px;padding:12px;background:linear-gradient(#05070de8,transparent)}
+.ejp3-close{width:34px;height:34px;border:1px solid #ffffff30;border-radius:50%;background:#111827;color:#fff;font-size:22px}
+.ejp3-title{min-width:0;flex:1;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ejp3-mode{font-size:10px;color:#cbd5e1;border:1px solid #ffffff35;border-radius:20px;padding:5px 8px}
+.ejp3-controls{position:absolute;z-index:8;left:0;right:0;bottom:0;padding:38px 12px 14px;background:linear-gradient(transparent,#080b13e8 38%,#05070d);transition:opacity .22s,transform .22s}
+.ejp3-controls.is-hidden{opacity:0;transform:translateY(12px);pointer-events:none}
+.ejp3-time{display:flex;align-items:center;gap:8px;font-size:10px;font-variant-numeric:tabular-nums;margin-bottom:10px}
+.ejp3-seek{appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:5px;border:1px solid #ffffff45;border-radius:99px;background:linear-gradient(to right,#f27658 0%,#f27658 var(--p3-progress,0%),#aab4c52e var(--p3-progress,0%),#aab4c52e 100%);box-shadow:inset 0 1px 2px #ffffff44,0 0 5px #d2e1ff20;backdrop-filter:blur(7px)}
+.ejp3-seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:linear-gradient(145deg,#fff,#dce6f5);border:1px solid #ffffffd9;box-shadow:0 1px 5px #0008}
+.ejp3-seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:1px solid #ffffffd9}
+.ejp3-row{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.ejp3-row button{min-width:34px;height:34px;border:1px solid #ffffff25;border-radius:10px;background:#151c2b;color:#fff;font-size:14px}
+.ejp3-row .ejp3-zoom{border-color:#f2765880;color:#ffd6ca}
+.ejp3-overlay.is-zoom .ejp3-controls{position:absolute;bottom:env(safe-area-inset-bottom,0px);padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.ejp3-overlay.is-zoom .ejp3-header{top:env(safe-area-inset-top,0px)}
+@media(orientation:landscape){.ejp3-frame{width:min(56.25dvh,100vw);height:100dvh}.ejp3-media{width:100%;height:100%}}
+@media(orientation:portrait){.ejp3-frame{width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw)}}
