@@ -50,8 +50,8 @@
 .ejyt-heading small{font-size:11px;color:#b3bacb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ejyt-heading small b{display:inline-block;margin-left:5px;padding:2px 7px;border-radius:6px;background:#272b49;color:#c8c4ff}
 .ejyt-stage{position:relative;flex:1;min-height:0;width:100%;background:#000;overflow:hidden}
-/* Keep the title/channel cover OFF in normal Watch mode. */
-.ejyt-stage::before{content:none!important}
+/* Keep the title/channel cover OFF in normal Watch mode; Zoom rules below enable it. */
+.ejyt-stage::before{content:none}
 
 /* YouTube title/channel overlay cover: Zoom player only. */
 .media-fullscreen.ej-player-overlay .ejyt-stage::before,
@@ -221,3 +221,23 @@
 /* JS positions this cover over the bottom edge of the actual centered YouTube
    iframe viewport. It remains aligned when portrait video enters fullscreen. */
 .ejyt-hide-mask{position:absolute;z-index:9;left:0;top:0;width:0;height:0;background:#000;pointer-events:none;user-select:none;}
+
+
+/* Zoom cleanup: the visible EJ/title/channel/menu row is our own player header,
+   not a YouTube overlay. Keep only Back in Zoom; controls remain below video. */
+.media-fullscreen.ej-player-overlay .ejyt-header .ejyt-logo,
+.media-fullscreen.ej-player-overlay .ejyt-header .ejyt-heading,
+.media-fullscreen.ej-player-overlay .ejyt-header .ejyt-menu-btn,
+.media-fullscreen:fullscreen .ejyt-header .ejyt-logo,
+.media-fullscreen:fullscreen .ejyt-header .ejyt-heading,
+.media-fullscreen:fullscreen .ejyt-header .ejyt-menu-btn,
+.media-fullscreen:-webkit-full-screen .ejyt-header .ejyt-logo,
+.media-fullscreen:-webkit-full-screen .ejyt-header .ejyt-heading,
+.media-fullscreen:-webkit-full-screen .ejyt-header .ejyt-menu-btn{
+  display:none!important;
+}
+/* The page-level "Video load ho raha hai..." label can remain over the custom
+   player after it mounts. The custom player has its own loading indicator. */
+.media-fullscreen.ej-player-overlay:has(.ejyt-shell)>.media-loading{
+  display:none!important;
+}
