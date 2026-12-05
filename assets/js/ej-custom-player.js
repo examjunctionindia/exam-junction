@@ -121,12 +121,10 @@
       <div class="ejyt-pop ejyt-menu" hidden><button data-yt-action="reload">↻ Reload Stream</button></div>
       <div class="ejyt-pop ejyt-settings-pop ejyt-speed-pop" hidden><strong>PLAYBACK SPEED</strong><div class="ejyt-speed-options"><button type="button" data-speed="0.5">0.5×</button><button type="button" data-speed="0.75">0.75×</button><button type="button" data-speed="1">1×</button><button type="button" data-speed="1.25">1.25×</button><button type="button" data-speed="1.5">1.5×</button><button type="button" data-speed="1.75">1.75×</button><button type="button" data-speed="2">2×</button></div></div><div class="ejyt-pop ejyt-quality-pop" hidden><strong>Video Quality</strong><div class="ejyt-quality-options"></div></div>`;
     const parent=iframe.parentNode;parent.insertBefore(shell,iframe);shell.querySelector(".ejyt-video-slot").append(iframe);
-    // YouTube renders paused/end-screen cards inside its cross-origin iframe.
-    // Keep a clean, full 16:9 thumbnail cover above the iframe whenever paused,
-    // so those provider overlays never leak through fullscreen/back transitions.
-    const poster=document.createElement("img");poster.className="ejyt-video-poster";poster.alt="Video preview";poster.draggable=false;
-    poster.src="https://i.ytimg.com/vi/"+encodeURIComponent(options.videoId)+"/hqdefault.jpg";
-    poster.onerror=()=>{if(!poster.dataset.fallback){poster.dataset.fallback="1";poster.src="https://i.ytimg.com/vi/"+encodeURIComponent(options.videoId)+"/mqdefault.jpg";}};
+    // YouTube's paused/end-screen UI lives inside its cross-origin iframe.
+    // Use a plain black 16:9 cover (never a YouTube thumbnail) while paused
+    // or returning from fullscreen/back, so no provider artwork leaks through.
+    const poster=document.createElement("div");poster.className="ejyt-video-poster";poster.setAttribute("aria-hidden","true");
     shell.querySelector(".ejyt-video-slot").append(poster);
     const tapLayer=document.createElement("div");tapLayer.className="ejyt-tap-layer";tapLayer.setAttribute("aria-label","Video seek area");tapLayer.setAttribute("role","presentation");const tapFeedback=document.createElement("span");tapFeedback.className="ejyt-tap-feedback";tapLayer.append(tapFeedback);shell.querySelector(".ejyt-stage").append(tapLayer);const customPlay=document.createElement("button");customPlay.className="ejyt-custom-play";customPlay.type="button";customPlay.setAttribute("aria-label","Play video");customPlay.innerHTML="<span aria-hidden=\"true\">▶</span>";shell.querySelector(".ejyt-stage").append(customPlay);
     iframe.classList.add("ejyt-iframe");iframe.setAttribute("title",options.title||"YouTube video");
