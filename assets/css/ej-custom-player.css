@@ -196,3 +196,8 @@
   pointer-events:none!important;user-select:none!important;
 }
 .ejyt-video-poster[hidden]{display:none!important}
+
+
+/* Speed-menu feedback for applying/unsupported YouTube playback rates. */
+.ejyt-speed-pop .ejyt-speed-status{margin:8px 4px 2px;padding:10px 12px;border-radius:12px;background:#171c2b;color:#aeb8ce;font-size:13px;line-height:1.4;min-height:18px}
+.ejyt-speed-pop .ejyt-speed-options button[aria-checked="true"]{background:#25295a!important;color:#dcdcff!important}
