@@ -196,3 +196,14 @@
   pointer-events:none!important;user-select:none!important;
 }
 .ejyt-video-poster[hidden]{display:none!important}
+
+
+/* Apply the lower YouTube overlay mask when the player shell itself is
+   fullscreen (mobile zoom), not only when its outer media wrapper is fullscreen. */
+.ejyt-shell:fullscreen .ejyt-stage::after,
+.ejyt-shell:-webkit-full-screen .ejyt-stage::after{
+  content:"";position:absolute;z-index:3;left:0;right:0;bottom:0;
+  height:clamp(105px,16vh,185px);background:#000;pointer-events:none;
+}
+.ejyt-shell:fullscreen .ejyt-stage::before,
+.ejyt-shell:-webkit-full-screen .ejyt-stage::before{z-index:3;pointer-events:none;}
