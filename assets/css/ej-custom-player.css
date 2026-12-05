@@ -192,7 +192,7 @@
   position:absolute!important;z-index:6!important;left:50%!important;top:50%!important;
   width:100%!important;height:auto!important;aspect-ratio:16/9!important;
   max-height:100%!important;transform:translate(-50%,-50%)!important;
-  background:#000!important;border:0!important;
+  object-fit:contain!important;background:#000!important;border:0!important;
   pointer-events:none!important;user-select:none!important;
 }
 .ejyt-video-poster[hidden]{display:none!important}
