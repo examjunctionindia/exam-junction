@@ -54,10 +54,10 @@
    so mask its top black letterbox area rather than injecting a duplicate card. */
 .ejyt-stage::before{content:"";position:absolute;z-index:2;top:0;left:0;right:0;height:clamp(92px,24vw,138px);background:#000;pointer-events:none}
 /* Hide YouTube end-screen cards/links in the lower letterbox area in fullscreen. */
-.media-fullscreen.ej-player-overlay .ejyt-stage::after,.media-fullscreen:fullscreen .ejyt-stage::after{content:"";position:absolute;z-index:3;left:0;right:0;bottom:0;height:clamp(85px,13vh,150px);background:#000;pointer-events:none}
+.media-fullscreen.ej-player-overlay .ejyt-stage::after,.media-fullscreen:fullscreen .ejyt-stage::after{content:"";position:absolute;z-index:3;left:0;right:0;bottom:0;height:clamp(105px,16vh,185px);background:#000;pointer-events:none}
 
 .ejyt-video-slot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.ejyt-iframe{width:100%!important;height:100%!important;position:absolute!important;inset:0!important;border:0!important;background:#000!important;pointer-events:none!important}
+.ejyt-iframe{width:100%!important;height:100%!important;position:absolute!important;inset:0!important;border:0!important;background:#000!important}
 .ejyt-center{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border:2px solid #ffffff40;border-radius:50%;background:#111a33;color:#fff;font-size:31px;box-shadow:0 0 0 8px #0002}
 .ejyt-center[hidden]{display:none}
 .ejyt-loading{position:absolute;z-index:4;left:50%;top:50%;width:42px;height:42px;transform:translate(-50%,-50%);border:4px solid #ffffff30;border-top-color:#8978ff;border-radius:50%;animation:ejvp-spin .8s linear infinite}
@@ -157,6 +157,3 @@
 .ejyt-custom-play .ejyt-play-glyph{font-size:36px;margin-left:7px;}
 .ejyt-custom-play .ejyt-pause-glyph{font-size:35px;margin-left:0;letter-spacing:1px;}
 @media(max-width:420px){.ejyt-custom-play{width:76px;height:76px}.ejyt-custom-play.is-playing{width:72px;height:72px}.ejyt-custom-play .ejyt-play-glyph{font-size:33px}.ejyt-custom-play .ejyt-pause-glyph{font-size:32px}}
-
-/* Hide YouTube link/thumbnail/branding row only in the lower black letterbox; never cover the actual 16:9 picture. */
-.ejyt-bottom-mask{position:absolute;z-index:9;left:0;right:0;bottom:0;height:0;background:#000;pointer-events:none;}
