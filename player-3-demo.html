@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d18"><title>Player 3 Demo · EXAM JUNCTION</title><link rel="stylesheet" href="assets/css/ej-player-3-demo.css"></head>
+<body style="margin:0;min-height:100vh;background:#080d18;color:#fff;font-family:Arial,sans-serif;padding:18px;box-sizing:border-box">
+<main style="max-width:760px;margin:auto">
+<header style="padding:14px 4px 18px"><div style="font-size:11px;letter-spacing:2px;color:#91a4c7">EXAM JUNCTION</div><h1 style="font-size:24px;margin:7px 0">Player 3 · Auto Rotate Demo</h1><p style="color:#aebbd0;font-size:13px;line-height:1.5">Player 3 ka alag demo. Player 1 aur Player 2 ko is demo se koi change nahi hota.</p></header>
+<section style="padding:16px;border:1px solid #27334a;border-radius:14px;background:#111a2a">
+<label for="videoUrl" style="display:block;font-size:13px;margin-bottom:8px">HTTPS MP4 video URL (optional)</label><input id="videoUrl" type="url" placeholder="https://example.com/portrait-video.mp4" style="box-sizing:border-box;width:100%;padding:12px;border-radius:9px;border:1px solid #34425c;background:#080e19;color:#fff">
+<button id="open" style="margin-top:12px;padding:11px 16px;border:0;border-radius:9px;background:#f27658;color:#160b08;font-weight:700">▶ Open Player 3 Demo</button>
+</section>
+<div class="ejp3-note"><b>Test:</b> Normal mode portrait rahega. Zoom dabane par player full screen hoga. Phone ko landscape/portrait ghumane par screen orientation ke hisaab se layout badlega, lekin video 9:16 portrait aur poora visible rahega. Controls neeche rahenge; 3 second baad hide, tap par wapas.</div>
+<div id="demo"></div>
+</main>
+<script src="assets/js/ej-player-3-demo.js"></script><script>
+document.getElementById("open").addEventListener("click",()=>{const old=document.querySelector(".ejp3-player");if(old)old.remove();window.EJPlayer3Demo.open({videoUrl:document.getElementById("videoUrl").value.trim(),title:"EXAM JUNCTION · Player 3"})});
+window.addEventListener("load",()=>window.EJPlayer3Demo.open({title:"EXAM JUNCTION · Player 3"}));
+</script></body></html>
