@@ -222,5 +222,52 @@
     return {reload};
   }
 
+  // Mobile hardware Back: close the active Watch overlay and return to the
+  // same lecture page. Keep a single player history entry while the overlay
+  // is open; popstate is handled here instead of navigating away.
+  (function installPlayerBackHandler(){
+    let activeWrap=null, historyEntry=false, closing=false;
+    const pauseOverlay=wrap=>{
+      if(!wrap)return;
+      wrap.querySelectorAll("video").forEach(v=>{try{v.pause();}catch(_){}});
+      wrap.querySelectorAll("iframe").forEach(frame=>{
+        try{
+          if(frame.__ejYTController&&typeof frame.__ejYTController.pause==="function")frame.__ejYTController.pause();
+          else frame.contentWindow.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*");
+        }catch(_){}
+      });
+      wrap.classList.remove("ej-player-overlay");
+      wrap.classList.add("hidden");
+    };
+    const syncOpen=()=>{
+      const opened=document.querySelector(".media-fullscreen.ej-player-overlay:not(.hidden)");
+      if(opened&&!activeWrap){
+        activeWrap=opened;
+        if(!historyEntry){
+          history.pushState({...(history.state||{}),ejPlayerBack:true},"",location.href);
+          historyEntry=true;
+        }
+      }else if(!opened&&activeWrap){
+        activeWrap=null;
+        // Normal close button should clear the player entry without changing URL.
+        if(historyEntry&&history.state&&history.state.ejPlayerBack){
+          historyEntry=false;
+          history.replaceState({...history.state,ejPlayerBack:false},"",location.href);
+        }
+      }
+    };
+    new MutationObserver(syncOpen).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["class"]});
+    window.addEventListener("popstate",()=>{
+      const opened=document.querySelector(".media-fullscreen.ej-player-overlay:not(.hidden)")||activeWrap;
+      if(!opened)return;
+      closing=true;
+      historyEntry=false;
+      pauseOverlay(opened);
+      activeWrap=null;
+      try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(_){}
+      closing=false;
+    });
+  })();
+
   window.EJCustomPlayer={mount,mountYouTube,mountEmbed};
 })();
