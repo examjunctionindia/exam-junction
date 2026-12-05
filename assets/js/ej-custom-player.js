@@ -139,7 +139,9 @@
     // 9:16 picture during regular playback.
     const isZoomed=()=>{
       const fs=document.fullscreenElement;
-      return !!(fs&&(fs===shell||shell.contains(fs)));
+      const nativeZoom=!!(fs&&(fs===shell||shell.contains(fs)));
+      const watchZoom=!!shell.closest(".media-fullscreen.ej-player-overlay:not(.hidden)");
+      return nativeZoom||watchZoom;
     };
     const updateHideMask=()=>{
       const zoomed=isZoomed();
