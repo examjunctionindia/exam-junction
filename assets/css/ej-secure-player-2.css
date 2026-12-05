@@ -29,3 +29,11 @@
 .ejp2-verified{color:#f0d98a;font-size:11px}
 .ejp2-overlay:fullscreen .ejp2-controls,
 .ejp2-overlay:-webkit-full-screen .ejp2-controls{position:absolute;left:0;right:0;bottom:0;top:auto;z-index:20}
+
+/* Explicit full-screen portrait frame layout: header / video area / secure footer. */
+.ejp2-overlay{display:flex!important;align-items:stretch!important;justify-content:stretch!important}
+.ejp2-frame{width:100vw!important;height:100vh!important;height:100dvh!important;max-width:100vw!important;max-height:100dvh!important;aspect-ratio:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:58px minmax(0,1fr) 42px!important;flex:none!important;}
+.ejp2-head{grid-column:1;grid-row:1;width:100%;min-width:0}
+.ejp2-stage{grid-column:1;grid-row:2;width:100%;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
+.ejp2-media{width:100%;max-width:100%;flex:0 0 auto;aspect-ratio:16/9}
+.ejp2-footer{grid-column:1;grid-row:3;width:100%;min-width:0;overflow:hidden}
