@@ -65,3 +65,12 @@
 .ejp3-overlay.is-zoom.is-landscape .ejp3-title-main,.ejp3-overlay.is-zoom.is-landscape .ejp3-title-sub{display:block!important;visibility:visible!important;opacity:1!important}
 .ejp3-overlay.is-zoom.is-landscape .ejp3-headlink{display:flex!important;visibility:visible!important;opacity:1!important;z-index:21!important}
 .ejp3-overlay.is-zoom.is-landscape .ejp3-controls{z-index:22!important}
+
+/* Player 3 clean landscape: video plus bottom controls only. */
+.ejp3-overlay.is-zoom.is-landscape .ejp3-backdrop{display:none!important}
+.ejp3-overlay.is-zoom.is-landscape .ejp3-header{display:none!important}
+.ejp3-overlay.is-zoom.is-landscape .ejp3-stage{position:absolute!important;top:0!important;right:0!important;bottom:88px!important;left:0!important;inset:0 0 88px!important}
+.ejp3-overlay.is-zoom.is-landscape .ejp3-frame{background:#000!important}
+.ejp3-overlay.is-zoom.is-landscape .ejp3-media{background:#000!important}
+.ejp3-overlay.is-zoom.is-landscape .ejp3-controls{z-index:30!important}
+.ejp3-overlay.is-zoom.is-landscape .ejp3-row [data-act="close"]{font-size:21px!important;font-weight:700!important}
