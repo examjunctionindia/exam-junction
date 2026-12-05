@@ -12,10 +12,16 @@ function open({videoId,title="Video Lecture",subtitle="EXAM JUNCTION"}={}){
  const unlockAutoRotate=()=>{try{screen.orientation?.unlock?.()}catch(_){}};unlockAutoRotate();
  const $=s=>root.querySelector(s),stage=$(".ejp2-stage"),load=$(".ejp2-loading"),center=$(".ejp2-center"),seek=$(".ejp2-seek"),pop=$(".ejp2-pop");
  let player=null,ready=false,rate=1,muted=false,closed=false,hideTimer=null;
- const controls=$(".ejp2-controls");\n const showControls=()=>{controls.classList.remove("ejp2-controls-hidden");if(hideTimer)clearTimeout(hideTimer);hideTimer=setTimeout(()=>{if(!closed){controls.classList.add("ejp2-controls-hidden");pop.hidden=true;$(".ejp2-quality").hidden=true}},2800)};\n const fmt=n=>{if(!Number.isFinite(n)||n<0)return"0:00";n=Math.floor(n);return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")};
+ const controls=$(".ejp2-controls");
+ const showControls=()=>{controls.classList.remove("ejp2-controls-hidden");if(hideTimer)clearTimeout(hideTimer);hideTimer=setTimeout(()=>{if(!closed){controls.classList.add("ejp2-controls-hidden");pop.hidden=true;$(".ejp2-quality").hidden=true}},2800)};
+ const fmt=n=>{if(!Number.isFinite(n)||n<0)return"0:00";n=Math.floor(n);return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")};
  const close=()=>{if(closed)return;closed=true;if(hideTimer)clearTimeout(hideTimer);try{player&&player.destroy()}catch(_){}root.remove();document.body.style.overflow="";};
  $(".ejp2-close").onclick=close;
- $(".ejp2-menu").onclick=()=>{pop.hidden=!pop.hidden;showControls()};\n $(".ejp2-tap-area").onclick=()=>showControls();\n stage.addEventListener("click",e=>{if(e.target===stage)showControls()});\n root.addEventListener("touchstart",e=>{if(e.target.closest(".ejp2-stage"))showControls()},{passive:true});\n showControls();
+ $(".ejp2-menu").onclick=()=>{pop.hidden=!pop.hidden;showControls()};
+ $(".ejp2-tap-area").onclick=()=>showControls();
+ stage.addEventListener("click",e=>{if(e.target===stage)showControls()});
+ root.addEventListener("touchstart",e=>{if(e.target.closest(".ejp2-stage"))showControls()},{passive:true});
+ showControls();
  center.onclick=()=>{if(ready){player.playVideo();}};
  root.addEventListener("click",e=>{const b=e.target.closest("[data-c],[data-rate]");if(!b||!ready)return;showControls();const cmd=b.dataset.c;
  if(b.dataset.rate){rate=Number(b.dataset.rate);try{player.setPlaybackRate(rate)}catch(_){}$('[data-c="speed"]').textContent=rate+"×";pop.hidden=true;return}
