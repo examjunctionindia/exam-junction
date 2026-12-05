@@ -128,6 +128,27 @@
     poster.src="https://i.ytimg.com/vi/"+encodeURIComponent(options.videoId)+"/hqdefault.jpg";
     poster.onerror=()=>{if(!poster.dataset.fallback){poster.dataset.fallback="1";poster.src="https://i.ytimg.com/vi/"+encodeURIComponent(options.videoId)+"/mqdefault.jpg";}};
     shell.querySelector(".ejyt-video-slot").append(poster);
+    // A YouTube Shorts/9:16 iframe is letterboxed inside a 16:9 viewport.
+    // Anchor a small black cover to the actual iframe viewport (not the bottom
+    // of the tall fullscreen stage), so the provider's bottom Hide chip stays
+    // covered after Back/fullscreen/zoom transitions.
+    const hideMask=document.createElement("div");hideMask.className="ejyt-hide-mask";hideMask.setAttribute("aria-hidden","true");
+    shell.querySelector(".ejyt-stage").append(hideMask);
+    const updateHideMask=()=>{
+      const stageRect=shell.querySelector(".ejyt-stage").getBoundingClientRect();
+      const frameRect=iframe.getBoundingClientRect();
+      if(!stageRect.width||!stageRect.height||!frameRect.width||!frameRect.height)return;
+      const portraitWidth=frameRect.height*9/16;
+      const maskWidth=Math.min(stageRect.width,portraitWidth+12);
+      const maskHeight=Math.min(58,Math.max(42,window.innerHeight*0.065));
+      hideMask.style.left=(frameRect.left-stageRect.left+(frameRect.width-maskWidth)/2)+"px";
+      hideMask.style.width=maskWidth+"px";
+      hideMask.style.height=maskHeight+"px";
+      hideMask.style.top=(frameRect.bottom-stageRect.top-maskHeight)+"px";
+    };
+    requestAnimationFrame(updateHideMask);
+    window.addEventListener("resize",updateHideMask);
+    document.addEventListener("fullscreenchange",()=>requestAnimationFrame(updateHideMask));
     const tapLayer=document.createElement("div");tapLayer.className="ejyt-tap-layer";tapLayer.setAttribute("aria-label","Video seek area");tapLayer.setAttribute("role","presentation");const tapFeedback=document.createElement("span");tapFeedback.className="ejyt-tap-feedback";tapLayer.append(tapFeedback);shell.querySelector(".ejyt-stage").append(tapLayer);const customPlay=document.createElement("button");customPlay.className="ejyt-custom-play";customPlay.type="button";customPlay.setAttribute("aria-label","Play video");customPlay.innerHTML="<span aria-hidden=\"true\">▶</span>";shell.querySelector(".ejyt-stage").append(customPlay);
     iframe.classList.add("ejyt-iframe");iframe.setAttribute("title",options.title||"YouTube video");
     iframe.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(options.videoId)+"?controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin="+encodeURIComponent(location.origin);
@@ -222,9 +243,10 @@
     return {reload};
   }
 
-  // Mobile hardware Back: close Watch and remain on the same lecture page.
+  // Android hardware Back: close Watch on the first press, including when
+  // Chrome first exits native fullscreen. Keep the lecture URL unchanged.
   (function installPlayerBackHandler(){
-    let activeWrap=null, historyEntry=false, pageUrl="";
+    let activeWrap=null, historyEntry=false, pageUrl="", closing=false, intentionalFullscreenExit=false;
     const pauseOverlay=wrap=>{
       if(!wrap)return;
       wrap.querySelectorAll("video").forEach(v=>{try{v.pause();}catch(_){}});
@@ -237,10 +259,20 @@
       wrap.classList.remove("ej-player-overlay");
       wrap.classList.add("hidden");
     };
-    const restoreLectureUrl=()=>{
-      if(pageUrl&&location.href!==pageUrl){
-        try{history.pushState(history.state||{},"",pageUrl);}catch(_){}
+    const closeActive=()=>{
+      if(!activeWrap||closing)return;
+      closing=true;
+      const wrap=activeWrap;
+      pauseOverlay(wrap);
+      activeWrap=null;
+      try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(_){}
+      // The player history marker is only a Back trap. Replace it in place
+      // when closing from fullscreenchange so no second Back is needed.
+      if(historyEntry){
+        historyEntry=false;
+        try{history.replaceState({...((history.state&&typeof history.state==="object")?history.state:{}),ejPlayerBack:false},"",pageUrl||location.href);}catch(_){}
       }
+      closing=false;
     };
     const syncOpen=()=>{
       const opened=document.querySelector(".media-fullscreen.ej-player-overlay:not(.hidden)");
@@ -251,26 +283,29 @@
           history.pushState({...((history.state&&typeof history.state==="object")?history.state:{}),ejPlayerBack:true},"",pageUrl);
           historyEntry=true;
         }
-      }else if(!opened&&activeWrap){
+      }else if(!opened&&activeWrap&&!closing){
         activeWrap=null;
-        if(historyEntry){
-          historyEntry=false;
-          // Remove the player-only entry. popstate below restores this lecture
-          // URL if the browser's prior entry was a different page.
-          history.back();
-        }
+        if(historyEntry){historyEntry=false;try{history.replaceState(history.state||{},"",pageUrl||location.href);}catch(_){}}
       }
     };
     new MutationObserver(syncOpen).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["class"]});
-    window.addEventListener("popstate",()=>{
-      const opened=document.querySelector(".media-fullscreen.ej-player-overlay:not(.hidden)")||activeWrap;
-      if(opened){
-        historyEntry=false;
-        pauseOverlay(opened);
-        activeWrap=null;
-        try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(_){}
+    document.addEventListener("click",e=>{
+      if(activeWrap&&document.fullscreenElement&&e.target.closest(".ejyt-full,.ejvp-fullscreen,[data-embed-action='full']")){
+        intentionalFullscreenExit=true;
+        setTimeout(()=>{intentionalFullscreenExit=false;},600);
       }
-      restoreLectureUrl();
+    },true);
+    window.addEventListener("popstate",()=>{
+      if(activeWrap){
+        // This Back press consumed the player-only history entry; close now.
+        historyEntry=false;
+        closeActive();
+      }
+    });
+    document.addEventListener("fullscreenchange",()=>{
+      if(intentionalFullscreenExit){intentionalFullscreenExit=false;return;}
+      // Android Chrome may exit native fullscreen before emitting popstate.
+      if(activeWrap&&!document.fullscreenElement)closeActive();
     });
   })();
 

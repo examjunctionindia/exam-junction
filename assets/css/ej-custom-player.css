@@ -209,17 +209,6 @@
 .ejyt-shell:-webkit-full-screen .ejyt-stage::before{z-index:3;pointer-events:none;}
 
 
-/* Portrait (9:16) YouTube clips: cover the provider's bottom "Hide" overlay
-   in the centered portrait picture area. Keep the mask narrow and shallow so
-   it doesn't black out the full-width landscape video or crop much content. */
-.media-fullscreen.ej-player-overlay .ejyt-stage::after,
-.media-fullscreen:fullscreen .ejyt-stage::after,
-.ejyt-shell:fullscreen .ejyt-stage::after,
-.ejyt-shell:-webkit-full-screen .ejyt-stage::after{
-  left:21.875%!important;
-  right:21.875%!important;
-  width:auto!important;
-  height:clamp(42px,7vh,78px)!important;
-  z-index:8!important;
-  pointer-events:none!important;
-}
+/* JS positions this cover over the bottom edge of the actual centered YouTube
+   iframe viewport. It remains aligned when portrait video enters fullscreen. */
+.ejyt-hide-mask{position:absolute;z-index:9;left:0;top:0;width:0;height:0;background:#000;pointer-events:none;user-select:none;}
