@@ -134,7 +134,17 @@
     // covered after Back/fullscreen/zoom transitions.
     const hideMask=document.createElement("div");hideMask.className="ejyt-hide-mask";hideMask.setAttribute("aria-hidden","true");
     shell.querySelector(".ejyt-stage").append(hideMask);
+    // The Hide-chip cover is only needed after Zoom/fullscreen. Keep it fully
+    // disabled in the normal Watch player so it never covers the centered
+    // 9:16 picture during regular playback.
+    const isZoomed=()=>{
+      const fs=document.fullscreenElement;
+      return !!(fs&&(fs===shell||shell.contains(fs)));
+    };
     const updateHideMask=()=>{
+      const zoomed=isZoomed();
+      hideMask.style.display=zoomed?"block":"none";
+      if(!zoomed)return;
       const stageRect=shell.querySelector(".ejyt-stage").getBoundingClientRect();
       const frameRect=iframe.getBoundingClientRect();
       if(!stageRect.width||!stageRect.height||!frameRect.width||!frameRect.height)return;
