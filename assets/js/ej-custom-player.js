@@ -150,13 +150,16 @@
       const stageRect=shell.querySelector(".ejyt-stage").getBoundingClientRect();
       const frameRect=iframe.getBoundingClientRect();
       if(!stageRect.width||!stageRect.height||!frameRect.width||!frameRect.height)return;
+      // Keep the cover limited to the small Hide-chip area at the lower
+      // center of the portrait picture. Do not black out a full-width strip,
+      // which visibly cuts the 9:16 video image.
       const portraitWidth=frameRect.height*9/16;
-      const maskWidth=Math.min(stageRect.width,portraitWidth+12);
-      const maskHeight=Math.min(58,Math.max(42,window.innerHeight*0.065));
+      const maskWidth=Math.min(76,portraitWidth);
+      const maskHeight=30;
       hideMask.style.left=(frameRect.left-stageRect.left+(frameRect.width-maskWidth)/2)+"px";
       hideMask.style.width=maskWidth+"px";
       hideMask.style.height=maskHeight+"px";
-      hideMask.style.top=(frameRect.bottom-stageRect.top-maskHeight)+"px";
+      hideMask.style.top=(frameRect.bottom-stageRect.top-maskHeight-3)+"px";
     };
     requestAnimationFrame(updateHideMask);
     window.addEventListener("resize",updateHideMask);
