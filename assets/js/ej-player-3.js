@@ -15,8 +15,8 @@ function open({videoId,title="Video Lecture",subtitle="EXAM JUNCTION"}={}){
  const close=()=>{if(closed)return;closed=true;clearTimeout(hideTimer);clearInterval(tickTimer);try{player&&player.destroy()}catch(_){}document.removeEventListener("fullscreenchange",onFullscreen);screen.orientation?.removeEventListener?.("change",onOrientation);root.remove();document.body.style.overflow=""};
  const onFullscreen=()=>{if(zoom&&!document.fullscreenElement){zoom=false;root.classList.remove("is-zoom");mode.textContent="NORMAL";document.body.style.overflow="";show()}};
  const onOrientation=()=>{if(zoom)root.classList.toggle("is-landscape",!!(screen.orientation?.type||"").startsWith("landscape"))};
- const leaveZoom=async()=>{zoom=false;root.classList.remove("is-zoom","is-landscape");mode.textContent="NORMAL";document.body.style.overflow="";try{if(document.fullscreenElement)await document.exitFullscreen()}catch(_){}show()};
- const enterZoom=async()=>{zoom=true;root.classList.add("is-zoom");mode.textContent="ZOOM · AUTO ROTATE";document.body.style.overflow="hidden";onOrientation();show();try{if(root.requestFullscreen)await root.requestFullscreen()}catch(_){}};
+ const leaveZoom=async()=>{zoom=false;root.classList.remove("is-zoom","is-landscape");mode.textContent="NORMAL";document.body.style.overflow="";try{screen.orientation?.unlock?.()}catch(_){}try{if(document.fullscreenElement)await document.exitFullscreen()}catch(_){}show()};
+ const enterZoom=async()=>{zoom=true;root.classList.add("is-zoom");mode.textContent="ZOOM · LANDSCAPE";document.body.style.overflow="hidden";onOrientation();show();try{if(root.requestFullscreen)await root.requestFullscreen()}catch(_){}try{if(screen.orientation?.lock)await screen.orientation.lock("landscape")}catch(error){console.info("Player 3: landscape lock unavailable; use device Auto Rotate",error)}onOrientation();};
  $(".ejp3-close").onclick=close;
  root.addEventListener("click",e=>{if(e.target.closest("button,input")){show();return}show()});
  root.addEventListener("touchstart",show,{passive:true});
