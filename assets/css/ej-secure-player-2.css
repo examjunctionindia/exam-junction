@@ -13,7 +13,7 @@
 .ejp2-loading{position:absolute;z-index:6;width:36px;height:36px;border:3px solid #ffffff30;border-top-color:#8b7bff;border-radius:50%;animation:ejp2spin .8s linear infinite}
 .ejp2-loading[hidden]{display:none}@keyframes ejp2spin{to{transform:rotate(360deg)}}
 .ejp2-mask{position:absolute;z-index:4;left:0;right:0;background:#000;pointer-events:none}
-.ejp2-mask-top{top:0;height:clamp(16px,5%,42px)}.ejp2-mask-bottom{bottom:0;height:clamp(20px,6%,52px)}
+.ejp2-mask-top{top:0;height:clamp(20px,6%,48px)}.ejp2-mask-bottom{bottom:0;height:clamp(24px,7%,60px)}
 .ejp2-controls{flex:0 0 auto;background:linear-gradient(#090b14,#030408);padding:9px 8px max(10px,env(safe-area-inset-bottom))}
 .ejp2-time{display:flex;align-items:center;gap:7px;font-size:10px;font-variant-numeric:tabular-nums;margin-bottom:8px}.ejp2-seek{flex:1;min-width:0;height:4px;accent-color:#7658f5}.ejp2-row{display:flex;align-items:center;justify-content:space-between;gap:2px}.ejp2-row button{min-width:28px;height:32px;padding:0 3px;border:1px solid #292e42;border-radius:9px;background:#111522;color:#fff;font-size:13px}
 .ejp2-pop,.ejp2-quality{position:absolute;z-index:10;right:8px;bottom:110px;width:min(210px,calc(100% - 16px));padding:10px;border:1px solid #292e42;border-radius:12px;background:#0b0f1c;box-shadow:0 10px 30px #000b;font-size:12px}.ejp2-pop[hidden],.ejp2-quality[hidden]{display:none}.ejp2-pop strong,.ejp2-quality strong{display:block;margin-bottom:7px}.ejp2-pop button{display:inline-block;margin:2px;padding:7px;border:0;border-radius:6px;background:#22263a;color:#fff;font-size:11px}.ejp2-quality select{max-width:100%;margin-top:8px;background:#111522;color:#fff;border:1px solid #343b55;padding:7px}
