@@ -7,6 +7,11 @@
 .ejp2-title{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}.ejp2-title strong{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ejp2-title small{font-size:9px;color:#aab2c5}
 .ejp2-stage{position:relative;flex:1 1 auto;min-height:0;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .ejp2-media{position:relative;flex:0 0 auto;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+/* Player 2 actual video viewport: portrait 9:16, controls attached to its bottom edge. */
+.ejp2-media{height:100%!important;width:auto!important;max-width:100%!important;max-height:100%!important;aspect-ratio:9/16!important;flex:0 1 auto!important;margin:0 auto!important}
+.ejp2-video,.ejp2-iframe{width:100%!important;height:100%!important}
+.ejp2-controls{left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%!important}
+
 /* Actual video viewport is portrait 9:16; controls stay attached to its bottom edge. */
 .ejp2-media{height:100%!important;width:auto!important;max-width:100%!important;max-height:100%!important;aspect-ratio:9/16!important;flex:0 1 auto!important;margin:0 auto!important}
 .ejp2-video,.ejp2-iframe{width:100%!important;height:100%!important}
