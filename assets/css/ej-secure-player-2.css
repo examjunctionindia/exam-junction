@@ -37,3 +37,10 @@
 .ejp2-stage{grid-column:1;grid-row:2;width:100%;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
 .ejp2-media{width:100%;max-width:100%;flex:0 0 auto;aspect-ratio:16/9}
 .ejp2-footer{grid-column:1;grid-row:3;width:100%;min-width:0;overflow:hidden}
+
+/* RoyalWorld-style video visibility and centered play overlay. */
+.ejp2-media{position:relative!important;width:100%!important;max-width:100%!important;aspect-ratio:16/9!important;overflow:hidden!important;background:#000!important}
+.ejp2-video,.ejp2-iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;border:0!important}
+.ejp2-mask,.ejp2-mask-top,.ejp2-mask-bottom{display:none!important}
+.ejp2-center{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;z-index:9!important}
+.ejp2-controls{position:absolute!important;left:0!important;right:0!important;bottom:0!important;z-index:10!important;width:100%!important}
