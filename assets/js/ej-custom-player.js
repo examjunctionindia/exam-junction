@@ -222,5 +222,57 @@
     return {reload};
   }
 
+  // Mobile hardware Back: close Watch and remain on the same lecture page.
+  (function installPlayerBackHandler(){
+    let activeWrap=null, historyEntry=false, pageUrl="";
+    const pauseOverlay=wrap=>{
+      if(!wrap)return;
+      wrap.querySelectorAll("video").forEach(v=>{try{v.pause();}catch(_){}});
+      wrap.querySelectorAll("iframe").forEach(frame=>{
+        try{
+          if(frame.__ejYTController&&typeof frame.__ejYTController.pause==="function")frame.__ejYTController.pause();
+          else frame.contentWindow.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"*");
+        }catch(_){}
+      });
+      wrap.classList.remove("ej-player-overlay");
+      wrap.classList.add("hidden");
+    };
+    const restoreLectureUrl=()=>{
+      if(pageUrl&&location.href!==pageUrl){
+        try{history.pushState(history.state||{},"",pageUrl);}catch(_){}
+      }
+    };
+    const syncOpen=()=>{
+      const opened=document.querySelector(".media-fullscreen.ej-player-overlay:not(.hidden)");
+      if(opened&&!activeWrap){
+        activeWrap=opened;
+        pageUrl=location.href;
+        if(!historyEntry){
+          history.pushState({...((history.state&&typeof history.state==="object")?history.state:{}),ejPlayerBack:true},"",pageUrl);
+          historyEntry=true;
+        }
+      }else if(!opened&&activeWrap){
+        activeWrap=null;
+        if(historyEntry){
+          historyEntry=false;
+          // Remove the player-only entry. popstate below restores this lecture
+          // URL if the browser's prior entry was a different page.
+          history.back();
+        }
+      }
+    };
+    new MutationObserver(syncOpen).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["class"]});
+    window.addEventListener("popstate",()=>{
+      const opened=document.querySelector(".media-fullscreen.ej-player-overlay:not(.hidden)")||activeWrap;
+      if(opened){
+        historyEntry=false;
+        pauseOverlay(opened);
+        activeWrap=null;
+        try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(_){}
+      }
+      restoreLectureUrl();
+    });
+  })();
+
   window.EJCustomPlayer={mount,mountYouTube,mountEmbed};
 })();
