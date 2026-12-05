@@ -133,3 +133,47 @@
   pointer-events:none!important;
 }
 .ejp2-pop,.ejp2-quality{bottom:34.18%!important}
+
+
+/* RoyalWorld-style progress bar: orange played track, charcoal remainder, white thumb. */
+.ejp2-seek{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  height:4px!important;
+  border:0!important;
+  border-radius:999px!important;
+  outline:none!important;
+  background:linear-gradient(to right,#f27658 0%,#f27658 var(--ejp2-progress,0%),#555963 var(--ejp2-progress,0%),#555963 100%)!important;
+  accent-color:#f27658!important;
+  cursor:pointer;
+}
+.ejp2-seek::-webkit-slider-runnable-track{
+  height:4px!important;border-radius:999px!important;background:transparent!important;
+}
+.ejp2-seek::-webkit-slider-thumb{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  width:14px!important;height:14px!important;margin-top:-5px!important;
+  border:0!important;border-radius:50%!important;background:#fff!important;
+  box-shadow:0 0 2px #0008!important;
+}
+.ejp2-seek::-moz-range-track{height:4px!important;border-radius:999px!important;background:transparent!important}
+.ejp2-seek::-moz-range-progress{height:4px!important;background:transparent!important}
+.ejp2-seek::-moz-range-thumb{width:14px!important;height:14px!important;border:0!important;border-radius:50%!important;background:#fff!important;box-shadow:0 0 2px #0008!important}
+
+/* Fullscreen/zoom: dock the complete control panel to the bottom of the screen. */
+.ejp2-overlay:fullscreen .ejp2-controls,
+.ejp2-overlay:-webkit-full-screen .ejp2-controls{
+  position:fixed!important;
+  left:0!important;right:0!important;
+  top:auto!important;bottom:env(safe-area-inset-bottom,0px)!important;
+  width:100vw!important;
+  z-index:2147483647!important;
+  padding:18px 14px calc(12px + env(safe-area-inset-bottom,0px))!important;
+  transform:none!important;
+  background:linear-gradient(180deg,transparent 0%,#090b14e8 28%,#030408 100%)!important;
+}
+.ejp2-overlay:fullscreen .ejp2-controls-hidden,
+.ejp2-overlay:-webkit-full-screen .ejp2-controls-hidden{
+  transform:translateY(115%)!important;
+}
