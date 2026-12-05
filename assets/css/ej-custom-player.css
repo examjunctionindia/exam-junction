@@ -157,3 +157,29 @@
 .ejyt-speed-pop .ejyt-speed-options button:hover{background:#202438!important}
 .ejyt-speed-pop .ejyt-speed-options button.is-selected:hover{background:#25295a!important}
 @media(max-width:420px){.ejyt-speed-pop{right:10px!important;bottom:clamp(104px,14vh,160px)!important;width:calc(100% - 20px)!important;padding:12px!important;border-radius:20px!important}.ejyt-speed-pop .ejyt-speed-options button{min-height:50px;font-size:20px!important;padding:12px 16px!important}}
+
+
+/* Keep the actual YouTube picture in a centered 16:9 viewport inside the
+   tall Watch/fullscreen stage. The black mask areas then cover only the
+   letterbox space, not the visible middle video image. Existing title and
+   end-card masks remain enabled. */
+.ejyt-stage>.ejyt-video-slot>.ejyt-iframe{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:16/9!important;
+  max-height:100%!important;
+  transform:translate(-50%,-50%)!important;
+  object-fit:contain!important;
+}
+/* Keep the upper YouTube title/channel area and lower end-screen links
+   hidden, while allowing the centered video frame to remain fully visible. */
+.ejyt-stage::before{pointer-events:none!important}
+.media-fullscreen.ej-player-overlay .ejyt-stage::after,
+.media-fullscreen:fullscreen .ejyt-stage::after{
+  pointer-events:none!important;
+}
