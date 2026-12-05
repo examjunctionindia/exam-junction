@@ -161,17 +161,8 @@
     $(".ejyt-menu-btn").addEventListener("click",()=>{popClose();$(".ejyt-menu").hidden=false;});
     shell.querySelector(".ejyt-menu").addEventListener("click",e=>{const b=e.target.closest("[data-yt-action]");if(!b)return;if(b.dataset.ytAction==="reload"&&yt&&ready){popClose();loading.hidden=false;yt.seekTo(0,true);yt.playVideo();}});
     $(".ejyt-full").addEventListener("click",async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await shell.requestFullscreen();}catch(_){shell.scrollIntoView({behavior:"smooth",block:"center"});}});
-    const coverAndPause=()=>{if(!shell.isConnected)return;try{if(yt&&ready)yt.pauseVideo();}catch(_){}setPlaying(false);popClose();};
-    $(".ejyt-back").addEventListener("click",()=>closePlayerOverlay(shell,coverAndPause));
-    // Re-cover the YouTube iframe before it can expose provider overlays after
-    // leaving the player, switching apps/tabs, returning from bfcache, or
-    // exiting fullscreen with Android Back. Pause is intentional so audio does
-    // not continue behind the website; the user can resume with the custom Play.
-    document.addEventListener("visibilitychange",()=>{if(document.hidden)coverAndPause();});
-    window.addEventListener("pagehide",coverAndPause);
-    window.addEventListener("pageshow",coverAndPause);
-    document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)coverAndPause();});
-    const controller={play:()=>yt&&yt.playVideo(),pause:coverAndPause,reload:()=>yt&&yt.seekTo(0,true),getPlayer:()=>yt};
+    $(".ejyt-back").addEventListener("click",()=>closePlayerOverlay(shell,()=>{if(yt&&ready)yt.pauseVideo();}));
+    const controller={play:()=>yt&&yt.playVideo(),pause:()=>yt&&yt.pauseVideo(),reload:()=>yt&&yt.seekTo(0,true),getPlayer:()=>yt};
     iframe.__ejYTController=controller;
     loadYouTubeAPI().then(YT=>{yt=new YT.Player(iframe,{videoId:options.videoId,playerVars:{controls:0,playsinline:1,rel:0,modestbranding:1,showinfo:0,disablekb:1,iv_load_policy:3,origin:location.origin},events:{onReady:()=>{ready=true;loading.hidden=true;duration.textContent=format(yt.getDuration());try{const data=yt.getVideoData()||{};const infoTitle=$(".ejyt-info-title"),infoChannel=$(".ejyt-info-channel");if(data.title)infoTitle.textContent=data.title;if(data.author)infoChannel.textContent=data.author;}catch(_){}},onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING)setPlaying(true);else if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED)setPlaying(false);},onError:()=>{loading.hidden=true;}}});}).catch(()=>{loading.hidden=true;});
     timer=setInterval(refresh,500);
