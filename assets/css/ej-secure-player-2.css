@@ -46,9 +46,6 @@
 .ejp2-controls{position:absolute!important;left:0!important;right:0!important;bottom:0!important;z-index:10!important;width:100%!important}
 
 
-/* Player 2 portrait viewport: 9:16 video centered in the stage; controls remain attached to video bottom. */
-.ejp2-stage{display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
-.ejp2-media{width:min(100%,calc((100dvh - 100px)*0.5625))!important;height:auto!important;max-height:calc(100dvh - 100px)!important;aspect-ratio:9/16!important;flex:0 1 auto!important;position:relative!important;margin:0 auto!important}
-.ejp2-video,.ejp2-iframe{width:100%!important;height:100%!important;inset:0!important}
-.ejp2-controls{left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%!important}
-@media(orientation:landscape){.ejp2-media{width:min(100%,calc((100dvh - 100px)*0.5625))!important;max-height:calc(100dvh - 100px)!important;aspect-ratio:9/16!important}}
+/* RoyalWorld reference layout: 16:9 video centered in the available stage; controls overlay the video's bottom edge. */
+.ejp2-media{width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:16/9!important;flex:0 0 auto!important;position:relative!important;margin:0 auto!important}
+.ejp2-controls{position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:100%!important;z-index:10!important}
