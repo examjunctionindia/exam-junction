@@ -5,8 +5,9 @@
 .ejp2-head button{width:34px;height:34px;border:1px solid #292e42;border-radius:50%;background:#111522;color:#fff;font-size:23px}
 .ejp2-brand{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#142d61;border:1px solid #4268b9;font-size:12px;font-weight:900}
 .ejp2-title{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}.ejp2-title strong{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ejp2-title small{font-size:9px;color:#aab2c5}
-.ejp2-stage{position:relative;flex:1;min-height:0;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.ejp2-video{position:absolute;width:100%;aspect-ratio:16/9;left:0;top:50%;transform:translateY(-50%)}
+.ejp2-stage{position:relative;flex:1 1 auto;min-height:0;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ejp2-media{position:relative;flex:0 0 auto;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.ejp2-video{position:absolute;inset:0;width:100%;height:100%}
 .ejp2-iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;border:0!important;pointer-events:auto!important}
 .ejp2-tap-area{position:absolute;inset:0;z-index:3;border:0;background:transparent;padding:0;cursor:pointer}.ejp2-center{position:absolute;z-index:5;width:54px;height:54px;border:1px solid #ffffff50;border-radius:50%;background:#7658f5;color:#fff;font-size:22px}
 .ejp2-center[hidden]{display:none}
@@ -14,7 +15,7 @@
 .ejp2-loading[hidden]{display:none}@keyframes ejp2spin{to{transform:rotate(360deg)}}
 .ejp2-mask{position:absolute;z-index:2;left:0;right:0;background:#000;pointer-events:none}
 .ejp2-mask-top{top:0;height:clamp(70px,16%,120px)}.ejp2-mask-bottom{bottom:0;height:clamp(90px,22%,170px)}
-.ejp2-controls{position:absolute;z-index:8;left:0;right:0;bottom:0;flex:0 0 auto;background:linear-gradient(180deg,transparent 0%,#090b14 24%,#030408 100%);padding:34px 8px max(10px,env(safe-area-inset-bottom));opacity:1;transform:translateY(0);transition:opacity .22s ease,transform .22s ease;pointer-events:auto}.ejp2-controls-hidden{opacity:0;transform:translateY(12px);pointer-events:none}
+.ejp2-controls{position:absolute;z-index:8;left:0;right:0;bottom:0;flex:0 0 auto;background:linear-gradient(180deg,transparent 0%,#090b14 24%,#030408 100%);padding:34px 8px 10px;opacity:1;transform:translateY(0);transition:opacity .22s ease,transform .22s ease;pointer-events:auto}.ejp2-controls-hidden{opacity:0;transform:translateY(12px);pointer-events:none}
 .ejp2-time{display:flex;align-items:center;gap:7px;font-size:10px;font-variant-numeric:tabular-nums;margin-bottom:8px}.ejp2-seek{flex:1;min-width:0;height:4px;accent-color:#7658f5}.ejp2-row{display:flex;align-items:center;justify-content:space-between;gap:2px}.ejp2-row button{min-width:28px;height:32px;padding:0 3px;border:1px solid #292e42;border-radius:9px;background:#111522;color:#fff;font-size:13px}
 .ejp2-pop,.ejp2-quality{position:absolute;z-index:10;right:8px;bottom:110px;width:min(210px,calc(100% - 16px));padding:10px;border:1px solid #292e42;border-radius:12px;background:#0b0f1c;box-shadow:0 10px 30px #000b;font-size:12px}.ejp2-pop[hidden],.ejp2-quality[hidden]{display:none}.ejp2-pop strong,.ejp2-quality strong{display:block;margin-bottom:7px}.ejp2-pop button{display:inline-block;margin:2px;padding:7px;border:0;border-radius:6px;background:#22263a;color:#fff;font-size:11px}.ejp2-quality select{max-width:100%;margin-top:8px;background:#111522;color:#fff;border:1px solid #343b55;padding:7px}
 @media(orientation:landscape){.ejp2-frame{height:100dvh;width:min(56.25dvh,100vw)}}
@@ -24,5 +25,7 @@
 .ejp2-overlay:-webkit-full-screen .ejp2-frame{height:100dvh;max-height:100dvh}
 .ejp2-overlay:fullscreen .ejp2-stage,
 .ejp2-overlay:-webkit-full-screen .ejp2-stage{flex:1 1 auto;min-height:0}
+.ejp2-footer{height:42px;flex:0 0 42px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;background:#080a11;border-top:1px solid #202332;color:#9ba5b8;font-size:11px;white-space:nowrap}
+.ejp2-verified{color:#f0d98a;font-size:11px}
 .ejp2-overlay:fullscreen .ejp2-controls,
 .ejp2-overlay:-webkit-full-screen .ejp2-controls{position:absolute;left:0;right:0;bottom:0;top:auto;z-index:20}
