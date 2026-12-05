@@ -183,3 +183,16 @@
 .media-fullscreen:fullscreen .ejyt-stage::after{
   pointer-events:none!important;
 }
+
+
+/* Clean pause-state cover: hide YouTube's internal suggested-video cards,
+   logo/link overlays and pause UI without cropping the visible 16:9 image.
+   It sits over the iframe only while paused; playing video remains unobstructed. */
+.ejyt-video-poster{
+  position:absolute!important;z-index:6!important;left:50%!important;top:50%!important;
+  width:100%!important;height:auto!important;aspect-ratio:16/9!important;
+  max-height:100%!important;transform:translate(-50%,-50%)!important;
+  object-fit:contain!important;background:#000!important;border:0!important;
+  pointer-events:none!important;user-select:none!important;
+}
+.ejyt-video-poster[hidden]{display:none!important}
