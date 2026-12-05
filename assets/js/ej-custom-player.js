@@ -246,7 +246,7 @@
   // Android hardware Back: close Watch on the first press, including when
   // Chrome first exits native fullscreen. Keep the lecture URL unchanged.
   (function installPlayerBackHandler(){
-    let activeWrap=null, historyEntry=false, pageUrl="", closing=false;
+    let activeWrap=null, historyEntry=false, pageUrl="", closing=false, intentionalFullscreenExit=false;
     const pauseOverlay=wrap=>{
       if(!wrap)return;
       wrap.querySelectorAll("video").forEach(v=>{try{v.pause();}catch(_){}});
@@ -289,17 +289,22 @@
       }
     };
     new MutationObserver(syncOpen).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["class"]});
+    document.addEventListener("click",e=>{
+      if(activeWrap&&document.fullscreenElement&&e.target.closest(".ejyt-full,.ejvp-fullscreen,[data-embed-action='full']")){
+        intentionalFullscreenExit=true;
+        setTimeout(()=>{intentionalFullscreenExit=false;},600);
+      }
+    },true);
     window.addEventListener("popstate",()=>{
       if(activeWrap){
-        // Re-trap Back at the current lecture URL, then close the player.
-        try{history.pushState({...((history.state&&typeof history.state==="object")?history.state:{}),ejPlayerBack:true},"",pageUrl||location.href);}catch(_){}
-        historyEntry=true;
+        // This Back press consumed the player-only history entry; close now.
+        historyEntry=false;
         closeActive();
       }
     });
     document.addEventListener("fullscreenchange",()=>{
-      // On Android Chrome, the first hardware Back can exit fullscreen without
-      // firing popstate. Treat that fullscreen exit as the same Back action.
+      if(intentionalFullscreenExit){intentionalFullscreenExit=false;return;}
+      // Android Chrome may exit native fullscreen before emitting popstate.
       if(activeWrap&&!document.fullscreenElement)closeActive();
     });
   })();
