@@ -144,3 +144,42 @@
 .ejyt-custom-play[hidden]{display:none!important;}
 .ejyt-custom-play:active{transform:translate(-50%,-50%) scale(.94);}
 @media(max-width:420px){.ejyt-custom-play{width:62px;height:62px}.ejyt-custom-play span{font-size:25px}}
+
+
+/* Reference-style playback-speed sheet from the supplied Study Bee player screenshot.
+   Keep the existing video masks and fullscreen sizing unchanged. */
+.ejyt-speed-pop{top:auto!important;bottom:clamp(108px,14vh,176px)!important;right:clamp(12px,5vw,40px)!important;width:min(380px,calc(100% - 32px))!important;max-height:min(72vh,580px);overflow-y:auto;padding:16px!important;border-radius:24px!important;background:#0b0f1c!important;border:1px solid #30364c!important;box-shadow:0 16px 44px #000b!important}
+.ejyt-speed-pop>strong{font-size:17px!important;letter-spacing:1px;color:#aeb8ce;margin:0 0 12px!important;padding:4px 4px 8px}
+.ejyt-speed-pop .ejyt-speed-options{display:flex;flex-direction:column;gap:4px}
+.ejyt-speed-pop .ejyt-speed-options button{min-height:58px;padding:14px 20px!important;border-radius:16px!important;font-size:23px!important;font-weight:600!important;letter-spacing:.1px;background:transparent!important;color:#f6f7fb!important}
+.ejyt-speed-pop .ejyt-speed-options button.is-selected{background:#25295a!important;color:#dcdcff!important;position:relative}
+.ejyt-speed-pop .ejyt-speed-options button.is-selected::after{content:"✓";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:25px;font-weight:800;color:#c5c9ff}
+.ejyt-speed-pop .ejyt-speed-options button:hover{background:#202438!important}
+.ejyt-speed-pop .ejyt-speed-options button.is-selected:hover{background:#25295a!important}
+@media(max-width:420px){.ejyt-speed-pop{right:10px!important;bottom:clamp(104px,14vh,160px)!important;width:calc(100% - 20px)!important;padding:12px!important;border-radius:20px!important}.ejyt-speed-pop .ejyt-speed-options button{min-height:50px;font-size:20px!important;padding:12px 16px!important}}
+
+
+/* Keep the actual YouTube picture in a centered 16:9 viewport inside the
+   tall Watch/fullscreen stage. The black mask areas then cover only the
+   letterbox space, not the visible middle video image. Existing title and
+   end-card masks remain enabled. */
+.ejyt-stage>.ejyt-video-slot>.ejyt-iframe{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:16/9!important;
+  max-height:100%!important;
+  transform:translate(-50%,-50%)!important;
+  object-fit:contain!important;
+}
+/* Keep the upper YouTube title/channel area and lower end-screen links
+   hidden, while allowing the centered video frame to remain fully visible. */
+.ejyt-stage::before{pointer-events:none!important}
+.media-fullscreen.ej-player-overlay .ejyt-stage::after,
+.media-fullscreen:fullscreen .ejyt-stage::after{
+  pointer-events:none!important;
+}
