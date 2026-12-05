@@ -24,3 +24,8 @@
 .ejp3-overlay.is-zoom .ejp3-header{top:env(safe-area-inset-top,0px)}
 @media(orientation:landscape){.ejp3-frame{width:min(56.25dvh,100vw);height:100dvh}.ejp3-media{width:100%;height:100%}}\n/* Zoom landscape: full landscape screen, portrait 9:16 video centered, controls in a separate bottom rail. */\n.ejp3-overlay.is-zoom.is-landscape .ejp3-frame{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;aspect-ratio:auto}\n.ejp3-overlay.is-zoom.is-landscape .ejp3-stage{inset:0 0 76px}\n.ejp3-overlay.is-zoom.is-landscape .ejp3-media{height:100%;width:auto;max-width:100vw;aspect-ratio:9/16;flex:0 1 auto}\n.ejp3-overlay.is-zoom.is-landscape .ejp3-controls{left:0;right:0;bottom:0;min-height:76px;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#080b13f2 25%,#05070d);}\n.ejp3-overlay.is-zoom.is-landscape .ejp3-time{margin-bottom:5px}\n.ejp3-overlay.is-zoom.is-landscape .ejp3-row button{height:32px}\n
 @media(orientation:portrait){.ejp3-frame{width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw)}}
+
+/* Preview: make portrait-source content visually fill a landscape viewport by cropping the vertical excess. */
+.ejp3-overlay.is-zoom.is-landscape .ejp3-stage{inset:0 0 76px;overflow:hidden;align-items:center;justify-content:center}
+.ejp3-overlay.is-zoom.is-landscape .ejp3-media{width:100vw;height:177.7778vw;max-width:none;max-height:none;min-width:100vw;min-height:177.7778vw;aspect-ratio:9/16;flex:none}
+.ejp3-overlay.is-zoom.is-landscape .ejp3-video,.ejp3-overlay.is-zoom.is-landscape .ejp3-video iframe{width:100%;height:100%}
