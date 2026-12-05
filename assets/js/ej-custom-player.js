@@ -222,11 +222,9 @@
     return {reload};
   }
 
-  // Mobile hardware Back: close the active Watch overlay and return to the
-  // same lecture page. Keep a single player history entry while the overlay
-  // is open; popstate is handled here instead of navigating away.
+  // Mobile hardware Back: close Watch and remain on the same lecture page.
   (function installPlayerBackHandler(){
-    let activeWrap=null, historyEntry=false, closing=false;
+    let activeWrap=null, historyEntry=false, pageUrl="";
     const pauseOverlay=wrap=>{
       if(!wrap)return;
       wrap.querySelectorAll("video").forEach(v=>{try{v.pause();}catch(_){}});
@@ -239,33 +237,40 @@
       wrap.classList.remove("ej-player-overlay");
       wrap.classList.add("hidden");
     };
+    const restoreLectureUrl=()=>{
+      if(pageUrl&&location.href!==pageUrl){
+        try{history.pushState(history.state||{},"",pageUrl);}catch(_){}
+      }
+    };
     const syncOpen=()=>{
       const opened=document.querySelector(".media-fullscreen.ej-player-overlay:not(.hidden)");
       if(opened&&!activeWrap){
         activeWrap=opened;
+        pageUrl=location.href;
         if(!historyEntry){
-          history.pushState({...(history.state||{}),ejPlayerBack:true},"",location.href);
+          history.pushState({...((history.state&&typeof history.state==="object")?history.state:{}),ejPlayerBack:true},"",pageUrl);
           historyEntry=true;
         }
       }else if(!opened&&activeWrap){
         activeWrap=null;
-        // Normal close button should clear the player entry without changing URL.
-        if(historyEntry&&history.state&&history.state.ejPlayerBack){
+        if(historyEntry){
           historyEntry=false;
-          history.replaceState({...history.state,ejPlayerBack:false},"",location.href);
+          // Remove the player-only entry. popstate below restores this lecture
+          // URL if the browser's prior entry was a different page.
+          history.back();
         }
       }
     };
     new MutationObserver(syncOpen).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:["class"]});
     window.addEventListener("popstate",()=>{
       const opened=document.querySelector(".media-fullscreen.ej-player-overlay:not(.hidden)")||activeWrap;
-      if(!opened)return;
-      closing=true;
-      historyEntry=false;
-      pauseOverlay(opened);
-      activeWrap=null;
-      try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(_){}
-      closing=false;
+      if(opened){
+        historyEntry=false;
+        pauseOverlay(opened);
+        activeWrap=null;
+        try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(_){}
+      }
+      restoreLectureUrl();
     });
   })();
 
