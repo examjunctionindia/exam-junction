@@ -511,3 +511,12 @@
 .ejp4-overlay .ejp4-speed-menu::-webkit-scrollbar{width:5px;}
 .ejp4-overlay .ejp4-speed-menu::-webkit-scrollbar-track{background:#ffffff12;border-radius:99px;}
 .ejp4-overlay .ejp4-speed-menu::-webkit-scrollbar-thumb{background:#7f8da6;border-radius:99px;}
+
+
+/* Player 4 controls: time and speed above a separate progress bar. */
+.ejp4-overlay .ejp4-time{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0 0 7px!important;font-size:12px!important;}
+.ejp4-overlay .ejp4-speed-select{flex:0 0 auto!important;min-width:46px!important;height:28px!important;padding:0 8px!important;border:0!important;border-radius:8px!important;background:#f5f6fa!important;color:#111827!important;font-size:13px!important;font-weight:700!important;}
+.ejp4-overlay .ejp4-progress{display:flex!important;align-items:center!important;width:100%!important;margin:0 0 10px!important;}
+.ejp4-overlay .ejp4-progress .ejp4-seek{display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;margin:0!important;}
+.ejp4-overlay .ejp4-time .ejp4-current,.ejp4-overlay .ejp4-time .ejp4-duration{flex:0 0 auto!important;white-space:nowrap!important;font-size:12px!important;font-weight:700!important;}
+.ejp4-overlay .ejp4-speed-menu{z-index:40!important;}
