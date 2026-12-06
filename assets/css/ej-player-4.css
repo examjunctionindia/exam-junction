@@ -311,3 +311,10 @@
   position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
   z-index:30!important;box-sizing:border-box!important;
 }
+
+
+/* Player 4: modestly zoom the center video to reduce excess black bands
+   above and below; keep the central focus centered and controls unchanged. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  width:129.375dvh!important;height:230dvh!important;
+}
