@@ -210,20 +210,20 @@
 }
 
 
-/* Player 3: landscape cinematic center-crop for portrait lectures.
-   The 9:16 player is enlarged to screen width and vertically centered.
-   Landscape viewport clips the top and bottom, showing only the middle band. */
+/* Player 3: crop only the center 34% band vertically.
+   Keep portrait 9:16 proportions: approximately 33% is clipped at the top
+   and 33% at the bottom of the source frame. */
 .ejp3-overlay.is-zoom.is-landscape .ejp3-backdrop{display:none!important}
 .ejp3-overlay.is-zoom.is-landscape .ejp3-stage{
   position:absolute!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
   display:block!important;overflow:hidden!important;background:#000!important;
 }
 .ejp3-overlay.is-zoom.is-landscape .ejp3-media{
-  position:absolute!important;left:0!important;top:50%!important;right:auto!important;bottom:auto!important;
-  width:100vw!important;height:177.7778vw!important;
+  position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+  width:165.4412dvh!important;height:294.1176dvh!important;
   min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
   margin:0!important;aspect-ratio:9/16!important;display:block!important;
-  overflow:hidden!important;background:#000!important;transform:translateY(-50%)!important;
+  overflow:hidden!important;background:#000!important;transform:translate(-50%,-50%)!important;
 }
 .ejp3-overlay.is-zoom.is-landscape .ejp3-video,
 .ejp3-overlay.is-zoom.is-landscape .ejp3-video iframe{
