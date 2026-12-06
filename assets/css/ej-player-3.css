@@ -253,3 +253,37 @@
   .ejp3-overlay:not(.is-zoom) .ejp3-stage,
   .ejp3-overlay:not(.is-zoom) .ejp3-media{background:#000!important}
 }
+
+
+/* Player 3 volume: compact inline mute toggle and short volume slider. Keeps the existing control row position. */
+.ejp3-volume-control{display:flex;align-items:center;gap:4px;flex:0 0 auto;min-width:0}
+.ejp3-row .ejp3-volume-control button{width:32px;min-width:32px;height:32px;padding:0;display:grid;place-items:center;font-size:16px;border-radius:9px}
+.ejp3-volume{appearance:none;-webkit-appearance:none;width:54px;max-width:13vw;height:4px;margin:0;border:0;border-radius:99px;outline:none;background:linear-gradient(to right,#f27658 0%,#f27658 var(--p3-volume,100%),#aab4c540 var(--p3-volume,100%),#aab4c540 100%);touch-action:pan-y}
+.ejp3-volume::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:#fff;border:1px solid #ffffffd9;box-shadow:0 1px 4px #0008}
+.ejp3-volume::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:1px solid #ffffffd9}
+.ejp3-volume:disabled{opacity:.45}
+
+
+/* Player 3 preview: move close button to the top-left corner; keep the bottom control row in its original place. */
+.ejp3-close-top{
+  position:absolute!important;top:calc(8px + env(safe-area-inset-top,0px))!important;left:10px!important;
+  z-index:100!important;width:38px!important;height:38px!important;min-width:38px!important;
+  display:grid!important;place-items:center!important;padding:0!important;
+  border:1px solid #ffffff35!important;border-radius:11px!important;
+  background:#101722e8!important;color:#fff!important;font-size:27px!important;
+  line-height:1!important;font-weight:400!important;box-shadow:0 3px 14px #0005!important;
+  -webkit-tap-highlight-color:transparent!important;
+}
+.ejp3-close-top:active{transform:scale(.96)}
+.ejp3-row{gap:6px!important;align-items:center!important}
+.ejp3-row button{flex:0 0 auto!important;display:grid!important;place-items:center!important;padding:0 5px!important;line-height:1!important}
+.ejp3-volume-control{gap:3px!important}
+.ejp3-row .ejp3-volume-control button{width:32px!important;min-width:32px!important}
+.ejp3-volume{width:clamp(42px,12vw,54px)!important;max-width:14vw!important}
+.ejp3-row .ejp3-zoom{padding:0 8px!important;white-space:nowrap!important}
+@media(orientation:landscape){
+  .ejp3-close-top{top:8px!important;left:10px!important}
+  .ejp3-row{gap:8px!important}
+  .ejp3-volume{width:54px!important;max-width:8vw!important}
+}
+
