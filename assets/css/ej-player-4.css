@@ -537,3 +537,8 @@
  .ejp4-header-menu button span{font-size:20px!important;color:#dce4f8!important}
  .ejp4-header-menu button:active{background:#20283b!important}
 }
+
+/* Player 4: speed chip beside progress and dedicated settings button. */
+.ejp4-overlay .ejp4-progress-speed{flex:0 0 auto;min-width:32px;height:24px;padding:0 7px;border:1px solid #ffffff20;border-radius:8px;background:#f1f4fa;color:#111827;font-size:11px;font-weight:800;line-height:1}
+.ejp4-overlay .ejp4-row [data-act="settings"]{min-width:34px;font-size:20px;display:grid;place-items:center}
+@media(orientation:portrait){.ejp4-overlay:not(.is-zoom) .ejp4-time{gap:7px!important;margin-bottom:10px!important}.ejp4-overlay:not(.is-zoom) .ejp4-progress-speed{height:24px!important;min-width:34px!important}.ejp4-overlay:not(.is-zoom) .ejp4-row [data-act="settings"]{min-width:38px!important;height:38px!important;font-size:21px!important}}
