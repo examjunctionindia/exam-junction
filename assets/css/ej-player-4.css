@@ -283,3 +283,31 @@
 .ejp4-overlay.is-zoom.is-landscape .ejp4-media{
   width:112.5dvh!important;height:200dvh!important;
 }
+
+
+/* Player 4: center the source's middle 50% and fit that band to the full
+   landscape screen height. The 25% upper/lower source areas stay off-screen;
+   preserve 9:16 source proportions and keep controls overlaid at the bottom. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-stage{
+  position:absolute!important;inset:0!important;
+  display:block!important;overflow:hidden!important;background:#000!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  position:absolute!important;left:50%!important;top:50%!important;
+  right:auto!important;bottom:auto!important;
+  width:112.5dvh!important;height:200dvh!important;
+  min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  margin:0!important;aspect-ratio:9/16!important;
+  display:block!important;overflow:hidden!important;background:#000!important;
+  transform:translate(-50%,-50%)!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video,
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video iframe{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;
+  border:0!important;transform:none!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-controls{
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+  z-index:30!important;box-sizing:border-box!important;
+}
