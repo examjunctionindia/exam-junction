@@ -19,7 +19,7 @@ function open({videoId,title="Video Lecture",subtitle="EXAM JUNCTION"}={}){
  const leaveZoom=async()=>{zoom=false;root.classList.remove("is-zoom","is-landscape");document.body.style.overflow="";try{screen.orientation?.unlock?.()}catch(_){}try{if(document.fullscreenElement)await document.exitFullscreen()}catch(_){}show()};
  const enterZoom=async()=>{zoom=true;root.classList.add("is-zoom");document.body.style.overflow="hidden";onOrientation();show();try{if(root.requestFullscreen)await root.requestFullscreen()}catch(_){}/* Do not lock device orientation from the Zoom button. Landscape responds only to physical device rotation. */onOrientation();};
  
- root.addEventListener("click",e=>{if(e.target.closest(".ejp3-controls")){show();return}if(e.target.closest(".ejp3-shield")){e.preventDefault();return}});
+ root.addEventListener("click",e=>{if(e.target.closest(".ejp3-controls")){show();return}if(e.target.closest(".ejp3-shield")){e.preventDefault();show();return}});
  root.addEventListener("touchstart",e=>{if(e.target.closest(".ejp3-controls"))show()},{passive:true});
  root.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act;show();if(a==="close"){close();return}if(a==="zoom"){zoom?leaveZoom():enterZoom();return}if(!ready)return;
  if(a==="play"){const st=player.getPlayerState();st===1?player.pauseVideo():player.playVideo()}
