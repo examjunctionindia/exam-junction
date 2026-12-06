@@ -494,15 +494,3 @@
   .ejp4-overlay .ejp4-speed-menu:not([hidden]),
   .ejp4-overlay .ejp4-speed-option{animation:none!important;transition:none!important}
 }
-
-
-/* Player 4 controls: speed pill sits beside current time, before the progress track. */
-.ejp4-time{gap:8px!important;margin-bottom:12px!important;}
-.ejp4-time .ejp4-current{flex:0 0 auto!important;white-space:nowrap!important;}
-.ejp4-speed-pill{flex:0 0 auto!important;min-width:48px!important;height:34px!important;padding:0 10px!important;border:0!important;border-radius:12px!important;background:#f8fafc!important;color:#101827!important;font-size:14px!important;font-weight:800!important;white-space:nowrap!important;}
-.ejp4-time .ejp4-seek{flex:1 1 auto!important;width:100%!important;min-width:18px!important;margin:0!important;}
-.ejp4-row{gap:8px!important;justify-content:space-between!important;}
-.ejp4-row button{flex:0 0 48px!important;width:48px!important;min-width:48px!important;height:48px!important;border-radius:15px!important;font-size:19px!important;}
-.ejp4-row [data-act="back"],.ejp4-row [data-act="forward"]{font-size:14px!important;white-space:nowrap!important;}
-.ejp4-row [data-act="settings"]{font-size:22px!important;}
-@media(max-width:360px){.ejp4-row{gap:5px!important}.ejp4-row button{flex-basis:44px!important;width:44px!important;min-width:44px!important;height:44px!important}.ejp4-time{gap:6px!important}.ejp4-speed-pill{min-width:44px!important;padding:0 8px!important}}
