@@ -721,3 +721,42 @@
     font-size:12px!important;
   }
 }
+
+
+/* Compact portrait header to match the 11:33:29 PM reference.
+   Keep landscape and zoom header unchanged. */
+@media (orientation:portrait){
+  .ejp4-overlay:not(.is-zoom) .ejp4-header{
+    height:100px!important;min-height:100px!important;max-height:100px!important;
+    padding:10px 14px!important;gap:8px!important;
+    overflow:hidden!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-close{
+    width:56px!important;height:56px!important;min-width:56px!important;flex:0 0 56px!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-brand{
+    width:60px!important;height:60px!important;min-width:60px!important;flex:0 0 60px!important;font-size:16px!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-title{
+    min-width:0!important;flex:1 1 auto!important;
+    width:auto!important;max-width:none!important;gap:4px!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-title-main{
+    font-size:16px!important;line-height:1.05!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-title-sub{
+    font-size:14px!important;line-height:1.05!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-mode{
+    font-size:10px!important;padding:5px 8px!important;margin-bottom:2px!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-headlink{
+    width:58px!important;height:58px!important;min-width:58px!important;flex:0 0 58px!important;font-size:28px!important;
+  }
+}
+@media (orientation:portrait) and (max-width:420px){
+  .ejp4-overlay:not(.is-zoom) .ejp4-header{height:100px!important;min-height:100px!important;max-height:100px!important;padding:10px 14px!important;gap:8px!important}
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-close{width:56px!important;height:56px!important;min-width:56px!important;flex-basis:56px!important}
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-brand{width:60px!important;height:60px!important;min-width:60px!important;flex-basis:60px!important}
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-headlink{width:58px!important;height:58px!important;min-width:58px!important;flex-basis:58px!important}
+}
