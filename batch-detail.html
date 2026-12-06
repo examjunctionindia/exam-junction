@@ -168,7 +168,12 @@ try{
    const details=document.createElement("div"),name=document.createElement("strong");name.textContent=file.display_name||"PDF document";details.append(name);
    const size=document.createElement("p");size.className="muted";size.textContent="PDF · "+(Number(file.file_size_bytes)/1048576).toFixed(2)+" MB";size.style.margin="5px 0 0";details.append(size);card.append(details);
    const actions=document.createElement("div");actions.style.cssText="display:flex;gap:8px;flex-wrap:wrap";
-   if(workerBase){const open=document.createElement("a");open.className="btn";open.href=workerBase+"/pdf/"+encodeURIComponent(file.id);open.target="_blank";open.rel="noopener noreferrer";open.textContent="Open PDF";const dl=document.createElement("a");dl.className="btn";dl.href=workerBase+"/pdf/"+encodeURIComponent(file.id)+"?download=1";dl.textContent="⬇ Download";actions.append(open,dl)}
+   if(workerBase){
+   const requestPdf=async(download)=>{const {data:{session}}=await db.auth.getSession();const headers={};if(session?.access_token)headers.Authorization="Bearer "+session.access_token;const res=await fetch(workerBase+"/pdf/"+encodeURIComponent(file.id)+(download?"?download=1":""),{headers});if(!res.ok)throw new Error(res.status===403?"Is PDF ke liye batch access nahi hai.":"PDF open nahi ho paya.");return URL.createObjectURL(await res.blob())};
+   const open=document.createElement("button");open.className="btn";open.type="button";open.textContent="Open PDF";open.onclick=async()=>{open.disabled=true;try{const u=await requestPdf(false);const w=window.open(u,"_blank","noopener");if(!w)alert("Pop-up allow karein aur Open PDF dobara dabayein.");setTimeout(()=>URL.revokeObjectURL(u),90000)}catch(e){alert(e.message)}finally{open.disabled=false}};
+   const dl=document.createElement("button");dl.className="btn";dl.type="button";dl.textContent="⬇ Download";dl.onclick=async()=>{dl.disabled=true;try{const u=await requestPdf(true);const a=document.createElement("a");a.href=u;a.download=(file.display_name||"document")+".pdf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),90000)}catch(e){alert(e.message)}finally{dl.disabled=false}};
+   actions.append(open,dl)
+  }
    else{const note=document.createElement("span");note.className="muted";note.textContent="PDF service setup pending";actions.append(note)}
    card.append(actions);telegramPdfList.append(card);
   });
