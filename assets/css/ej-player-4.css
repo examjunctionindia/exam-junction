@@ -318,3 +318,9 @@
 .ejp4-overlay.is-zoom.is-landscape .ejp4-media{
   width:129.375dvh!important;height:230dvh!important;
 }
+
+
+/* Player 4: small additional zoom to tighten the upper/lower black space. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  width:140dvh!important;height:248.8889dvh!important;
+}
