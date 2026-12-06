@@ -1,0 +1,457 @@
+/* EXAM JUNCTION Player 4 production styles; fully namespaced. */
+.ejp4-overlay{position:fixed;inset:0;z-index:2147483000;background:#03050a;color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:Arial,sans-serif;isolation:isolate}
+.ejp4-frame{position:relative;width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw);max-width:100vw;max-height:100dvh;aspect-ratio:9/16;background:#05070d;overflow:hidden}
+.ejp4-backdrop{position:absolute;inset:-24px;background:radial-gradient(ellipse at center,#344563 0%,#18243a 42%,#05070d 100%);filter:blur(20px);z-index:0;transform:scale(1.08)}
+.ejp4-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1}
+.ejp4-media{position:relative;width:100%;height:100%;aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;background:transparent}
+.ejp4-video{position:absolute;inset:0;width:100%;height:100%}
+.ejp4-video iframe{display:block;width:100%;height:100%;border:0}
+.ejp4-loading{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 14px;border-radius:20px;background:#0009;color:#fff;font-size:12px}
+.ejp4-header{position:absolute;z-index:7;top:0;left:0;right:0;display:flex;align-items:center;gap:9px;padding:12px;background:linear-gradient(#05070de8,transparent)}
+.ejp4-close{width:34px;height:34px;border:1px solid #ffffff30;border-radius:50%;background:#111827;color:#fff;font-size:22px}
+.ejp4-title{min-width:0;flex:1;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ejp4-mode{font-size:10px;color:#cbd5e1;border:1px solid #ffffff35;border-radius:20px;padding:5px 8px}
+.ejp4-controls{position:absolute;z-index:8;left:0;right:0;bottom:0;padding:38px 12px 14px;background:linear-gradient(transparent,#080b13e8 38%,#05070d);transition:opacity .22s,transform .22s}
+.ejp4-controls.is-hidden{opacity:0;transform:translateY(12px);pointer-events:none}
+.ejp4-time{display:flex;align-items:center;gap:8px;font-size:10px;font-variant-numeric:tabular-nums;margin-bottom:10px}
+.ejp4-seek{appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:5px;border:1px solid #ffffff45;border-radius:99px;background:linear-gradient(to right,#f27658 0%,#f27658 var(--p4-progress,0%),#ffffff45 var(--p4-progress,0%),#ffffff45 var(--p4-buffered,var(--p4-progress,0%)),#aab4c52e var(--p4-buffered,var(--p4-progress,0%)),#aab4c52e 100%);box-shadow:inset 0 1px 2px #ffffff44,0 0 5px #d2e1ff20;backdrop-filter:blur(7px);transition:background-position .1s linear,background-color .1s linear}
+.ejp4-seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:linear-gradient(145deg,#fff,#dce6f5);border:1px solid #ffffffd9;box-shadow:0 1px 5px #0008}
+.ejp4-seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:1px solid #ffffffd9}
+.ejp4-row{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.ejp4-row button{min-width:34px;height:34px;border:1px solid #ffffff25;border-radius:10px;background:#151c2b;color:#fff;font-size:14px}
+.ejp4-row .ejp4-zoom{border-color:#f2765880;color:#ffd6ca}
+.ejp4-overlay.is-zoom .ejp4-controls{position:absolute;bottom:0;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.ejp4-overlay.is-zoom .ejp4-header{top:env(safe-area-inset-top,0px)}
+@media(orientation:landscape){.ejp4-frame{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;aspect-ratio:auto}}
+@media(orientation:portrait){.ejp4-frame{width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw)}}
+
+
+
+/* Player 4 landscape: centered full-canvas video, branded header and thumbnail backdrop. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-frame{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;aspect-ratio:auto}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-header{top:0;left:0;right:0;height:58px;padding:7px 12px;gap:9px;background:linear-gradient(#05070df5,#05070dc9)}
+.ejp4-brand{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:50%;background:#142d61;border:1px solid #4268b9;color:#fff;font-size:12px;font-weight:900;letter-spacing:.3px}
+.ejp4-headlink{height:32px;min-width:36px;padding:0 9px;border:1px solid #ffffff35;border-radius:9px;background:#151c2b;color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:12px}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-stage{inset:58px 0 88px;overflow:hidden;align-items:center;justify-content:center}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{position:relative;width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;flex:1 1 100%;display:flex;align-items:center;justify-content:center;background:transparent}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video iframe{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;border:0!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-controls{left:0;right:0;bottom:0;min-height:76px;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#080b13f2 25%,#05070d)}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-time{margin-bottom:5px}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-row button{height:32px}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-title{font-size:13px}
+.ejp4-backdrop{background-position:center;background-size:cover;background-repeat:no-repeat}
+
+/* Player 4 landscape finishing pass: real header typography and centered video stage. */
+.ejp4-title{display:flex!important;flex:1 1 auto!important;min-width:0!important;flex-direction:column!important;justify-content:center!important;gap:3px!important;white-space:normal!important;overflow:hidden!important;line-height:1.15!important}
+.ejp4-title-main{display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:12px!important;font-weight:800!important;color:#fff!important}
+.ejp4-title-sub{display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:10px!important;color:#cbd5e1!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-header{box-sizing:border-box!important;display:flex!important;align-items:center!important;min-height:58px!important;height:58px!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-stage{position:absolute!important;top:58px!important;right:0!important;bottom:88px!important;left:0!important;inset:58px 0 88px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;aspect-ratio:auto!important;display:block!important;overflow:hidden!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video iframe{position:absolute!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:100%!important;height:100%!important;min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;transform:none!important;display:block!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-backdrop{position:absolute!important;inset:-24px!important;z-index:0!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;filter:blur(22px) brightness(.45)!important;transform:scale(1.08)!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-frame{z-index:1!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-controls{position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:8!important;min-height:88px!important;box-sizing:border-box!important}
+
+/* Player 4: force the header and thumbnail backdrop above/beyond the video canvas. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-frame{background:transparent!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-backdrop{z-index:0!important;display:block!important;opacity:1!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-stage{z-index:2!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-header{position:absolute!important;display:flex!important;visibility:visible!important;opacity:1!important;z-index:20!important;top:0!important;left:0!important;right:0!important;height:58px!important;min-height:58px!important;padding:7px 12px!important;background:linear-gradient(#05070df5,#05070dc9)!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-brand{display:grid!important;visibility:visible!important;opacity:1!important;z-index:21!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-title{display:flex!important;visibility:visible!important;opacity:1!important;z-index:21!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-title-main,.ejp4-overlay.is-zoom.is-landscape .ejp4-title-sub{display:block!important;visibility:visible!important;opacity:1!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-headlink{display:flex!important;visibility:visible!important;opacity:1!important;z-index:21!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-controls{z-index:22!important}
+
+/* Player 4 clean landscape: video plus bottom controls only. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-backdrop{display:none!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-header{display:none!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-stage{position:absolute!important;top:0!important;right:0!important;bottom:88px!important;left:0!important;inset:0 0 88px!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-frame{background:#000!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{background:#000!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-controls{z-index:30!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-row [data-act="close"]{font-size:21px!important;font-weight:700!important}
+
+
+/* Player 4 landscape: preserve the source video's 16:9 ratio without stretching or cropping. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-stage{
+  top:0!important;right:0!important;bottom:88px!important;left:0!important;
+  inset:0 0 88px 0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:hidden!important;background:#000!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  position:relative!important;inset:auto!important;flex:0 0 auto!important;
+  width:min(100vw,calc((100dvh - 88px)*16/9))!important;
+  height:min(calc(100dvh - 88px),calc(100vw*9/16))!important;
+  max-width:100vw!important;max-height:calc(100dvh - 88px)!important;
+  aspect-ratio:16/9!important;overflow:hidden!important;background:#000!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video,
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video iframe{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;
+  border:0!important;transform:none!important;
+}
+
+
+/* Player 4: block direct iframe interaction; playback is controlled only by EJ controls. */
+.ejp4-shield{position:absolute;inset:0;z-index:3;background:transparent;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
+.ejp4-video iframe{pointer-events:none!important}
+
+
+/* Player 4: keep the video portrait (9:16) when the device rotates to landscape.
+   Fit the entire portrait frame in the available video stage; leave side bars,
+   never crop or stretch. The EJ control strip remains below the video. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-stage{
+  top:0!important;right:0!important;bottom:88px!important;left:0!important;
+  inset:0 0 88px 0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:hidden!important;background:#000!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  position:relative!important;inset:auto!important;flex:0 0 auto!important;
+  width:min(100vw,calc((100dvh - 88px)*9/16))!important;
+  height:min(calc(100dvh - 88px),calc(100vw*16/9))!important;
+  max-width:100vw!important;max-height:calc(100dvh - 88px)!important;
+  aspect-ratio:9/16!important;overflow:hidden!important;background:#000!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video,
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video iframe{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;
+  border:0!important;transform:none!important;
+}
+
+
+/* Player 4: use the full landscape viewport height for the centered 9:16 video.
+   Bottom EJ controls overlay the video area and auto-hide; they no longer reduce
+   the portrait video height by 88px. Keep side bars and preserve the full frame. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-stage{
+  position:absolute!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
+  inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:hidden!important;background:#000!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  position:relative!important;inset:auto!important;flex:0 0 auto!important;
+  width:min(100vw,calc(100dvh * 9 / 16))!important;
+  height:min(100dvh,calc(100vw * 16 / 9))!important;
+  max-width:100vw!important;max-height:100dvh!important;
+  aspect-ratio:9/16!important;overflow:hidden!important;background:#000!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video,
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video iframe{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;
+  border:0!important;transform:none!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-controls{
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+  z-index:30!important;min-height:88px!important;box-sizing:border-box!important;
+}
+
+
+/* Player 4: fit the actual video across the landscape screen.
+   Preserve the video aspect ratio; no crop or stretch. Controls overlay
+   the bottom edge and continue to auto-hide. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-stage{
+  position:absolute!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  overflow:hidden!important;background:#000!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  position:relative!important;inset:auto!important;flex:0 0 auto!important;
+  width:min(100vw,calc(100dvh * 16 / 9))!important;
+  height:min(100dvh,calc(100vw * 9 / 16))!important;
+  max-width:100vw!important;max-height:100dvh!important;
+  aspect-ratio:16/9!important;overflow:hidden!important;background:#000!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video,
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video iframe{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;
+  border:0!important;transform:none!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-controls{
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+  z-index:30!important;box-sizing:border-box!important;
+}
+
+
+/* Player 4: portrait video stays upright in landscape; blurred thumbnail fills the side space. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-backdrop{
+  display:block!important;position:absolute!important;inset:-32px!important;z-index:0!important;
+  background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
+  filter:blur(26px) brightness(.48)!important;transform:scale(1.12)!important;opacity:1!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-stage{
+  position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;
+  justify-content:center!important;overflow:hidden!important;background:transparent!important;z-index:2!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  position:relative!important;inset:auto!important;flex:0 0 auto!important;
+  width:min(100vw,calc(100dvh * 9 / 16))!important;
+  height:min(100dvh,calc(100vw * 16 / 9))!important;
+  max-width:100vw!important;max-height:100dvh!important;aspect-ratio:9/16!important;
+  overflow:hidden!important;background:#000!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video,
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video iframe{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;
+  border:0!important;transform:none!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-controls{
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+  z-index:30!important;box-sizing:border-box!important;
+}
+
+
+/* Player 4: crop only the center 38% band vertically.
+   Keep portrait 9:16 proportions: 31% is clipped at the top
+   and 31% at the bottom of the source frame. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-backdrop{display:none!important}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-stage{
+  position:absolute!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
+  display:block!important;overflow:hidden!important;background:#000!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+  width:147.9888dvh!important;height:263.1579dvh!important;
+  min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  margin:0!important;aspect-ratio:9/16!important;display:block!important;
+  overflow:hidden!important;background:#000!important;transform:translate(-50%,-50%)!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video,
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video iframe{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;
+  border:0!important;transform:none!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-controls{
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+  z-index:30!important;box-sizing:border-box!important;
+}
+
+
+/* Player 4 portrait trial: hide 30% of the video view at the top and bottom.
+   Keep the existing portrait frame, screen area, sizing, and controls unchanged.
+   This clips only the video layer; it does not scale or stretch the center band. */
+@media (orientation:portrait){
+  .ejp4-overlay:not(.is-zoom) .ejp4-video{
+    clip-path:inset(30% 0 30% 0)!important;
+  }
+}
+
+
+/* Portrait crop trial: black fill instead of blurred imagery in the hidden bands. */
+@media (orientation:portrait){
+  .ejp4-overlay:not(.is-zoom) .ejp4-backdrop{display:none!important}
+  .ejp4-overlay:not(.is-zoom) .ejp4-stage,
+  .ejp4-overlay:not(.is-zoom) .ejp4-media{background:#000!important}
+}
+
+/* Player 4 playback speed control beside volume. */
+.ejp4-speed-menu{position:absolute;right:12px;bottom:62px;z-index:40;display:flex;flex-direction:column;gap:3px;min-width:112px;max-height:60vh;overflow:auto;padding:6px;border:1px solid #ffffff2b;border-radius:12px;background:#101827f5;box-shadow:0 8px 28px #0009;backdrop-filter:blur(12px)}
+.ejp4-speed-menu[hidden]{display:none!important}
+.ejp4-speed-option{width:100%;min-height:32px;padding:6px 12px;border:0;border-radius:8px;background:transparent;color:#f8fafc;text-align:left;font-size:13px}
+.ejp4-speed-option.is-active{background:#f27658;color:#160d0a;font-weight:800}
+.ejp4-row [data-act="speed"]{min-width:54px;font-size:12px;white-space:nowrap}
+
+
+/* Player 4: close control fixed at the upper-left; zoom control is icon-only. */
+.ejp4-overlay .ejp4-header{
+  position:absolute!important;top:calc(8px + env(safe-area-inset-top,0px))!important;left:8px!important;right:auto!important;
+  z-index:60!important;display:flex!important;visibility:visible!important;opacity:1!important;
+  width:auto!important;height:auto!important;min-height:0!important;padding:0!important;
+  background:transparent!important;pointer-events:none!important;
+}
+.ejp4-overlay .ejp4-close{
+  display:grid!important;place-items:center!important;pointer-events:auto!important;
+  width:38px!important;height:38px!important;min-width:38px!important;
+  border:1px solid #ffffff45!important;border-radius:50%!important;
+  background:#090d16b8!important;color:#fff!important;font-size:25px!important;line-height:1!important;
+  backdrop-filter:blur(8px)!important;
+}
+.ejp4-row [data-act="zoom"]{min-width:34px!important;width:34px!important;padding:0!important;font-size:18px!important}
+
+
+/* Player 4: show the full central 50% video band, fitting it without extra crop. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  width:112.5dvh!important;height:200dvh!important;
+}
+
+
+/* Player 4: center the source's middle 50% and fit that band to the full
+   landscape screen height. The 25% upper/lower source areas stay off-screen;
+   preserve 9:16 source proportions and keep controls overlaid at the bottom. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-stage{
+  position:absolute!important;inset:0!important;
+  display:block!important;overflow:hidden!important;background:#000!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  position:absolute!important;left:50%!important;top:50%!important;
+  right:auto!important;bottom:auto!important;
+  width:112.5dvh!important;height:200dvh!important;
+  min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  margin:0!important;aspect-ratio:9/16!important;
+  display:block!important;overflow:hidden!important;background:#000!important;
+  transform:translate(-50%,-50%)!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video,
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video iframe{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;
+  border:0!important;transform:none!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-controls{
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+  z-index:30!important;box-sizing:border-box!important;
+}
+
+
+/* Player 4: modestly zoom the center video to reduce excess black bands
+   above and below; keep the central focus centered and controls unchanged. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  width:129.375dvh!important;height:230dvh!important;
+}
+
+
+/* Player 4: small additional zoom to tighten the upper/lower black space. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  width:150dvh!important;height:266.6667dvh!important;
+}
+
+
+/* Player 4: requested slight landscape zoom increase to 155dvh. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  width:155dvh!important;height:275.5556dvh!important;
+}
+
+
+/* Player 4: requested landscape zoom increase to 158dvh. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  width:158dvh!important;height:280.8889dvh!important;
+}
+
+
+/* Player 4: requested landscape zoom increase to 161dvh. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  width:161dvh!important;height:286.2222dvh!important;
+}
+
+
+/* Player 4: requested landscape zoom increase to 164dvh. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  width:164dvh!important;height:291.5556dvh!important;
+}
+
+
+/* Player 4: requested landscape zoom increase to 165dvh. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  width:165dvh!important;height:293.3333dvh!important;
+}
+
+
+/* Player 4: lock the landscape media position and block user drag/pinch gestures. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-stage,
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media,
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video,
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video iframe{
+  touch-action:none!important;
+  overscroll-behavior:none!important;
+  user-select:none!important;
+  -webkit-user-select:none!important;
+  -webkit-user-drag:none!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+  margin:0!important;transform:translate(-50%,-50%)!important;
+}
+
+
+/* Player 4 FINAL LOCK: fixed crop viewport; hidden source edges can never enter view. */
+.ejp4-overlay.is-zoom.is-landscape{
+  position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
+  overflow:hidden!important;overscroll-behavior:none!important;
+  touch-action:pan-x pan-y!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-stage{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  overflow:hidden!important;overflow:clip!important;clip-path:inset(0)!important;
+  contain:strict!important;isolation:isolate!important;background:#000!important;
+  touch-action:none!important;overscroll-behavior:none!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+  width:165dvh!important;height:293.3333dvh!important;
+  min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  margin:0!important;transform:translate(-50%,-50%)!important;
+  overflow:hidden!important;overflow:clip!important;clip-path:inset(0)!important;
+  background:#000!important;touch-action:none!important;pointer-events:none!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video,
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video iframe{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;
+  border:0!important;transform:none!important;pointer-events:none!important;
+  touch-action:none!important;-webkit-user-drag:none!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-controls,
+.ejp4-overlay.is-zoom.is-landscape .ejp4-header{touch-action:manipulation!important}
+
+
+/* Player 4 FINAL LOCK: keep portrait and landscape viewports fixed; no user crop/drag/zoom of the media. */
+.ejp4-overlay{
+  position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
+  max-width:none!important;max-height:none!important;overflow:hidden!important;overflow:clip!important;
+  overscroll-behavior:none!important;
+}
+.ejp4-overlay .ejp4-stage{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  overflow:hidden!important;overflow:clip!important;clip-path:inset(0)!important;
+  contain:strict!important;isolation:isolate!important;background:#000!important;
+}
+.ejp4-overlay .ejp4-media{
+  touch-action:none!important;overscroll-behavior:none!important;
+  user-select:none!important;-webkit-user-select:none!important;-webkit-user-drag:none!important;
+}
+.ejp4-overlay .ejp4-video,
+.ejp4-overlay .ejp4-video iframe{
+  touch-action:none!important;overscroll-behavior:none!important;
+  user-select:none!important;-webkit-user-select:none!important;-webkit-user-drag:none!important;
+}
+.ejp4-overlay:not(.is-zoom) .ejp4-video{
+  clip-path:inset(30% 0 30% 0)!important;
+}
+.ejp4-overlay .ejp4-controls,
+.ejp4-overlay .ejp4-header,
+.ejp4-overlay .ejp4-controls * ,
+.ejp4-overlay .ejp4-header *{
+  touch-action:manipulation!important;
+}
+
+
+/* Player 4: smoother control transitions and animated loading indicator. */
+.ejp4-overlay .ejp4-controls{will-change:opacity,transform;transition:opacity .28s cubic-bezier(.2,.75,.25,1),transform .28s cubic-bezier(.2,.75,.25,1)!important}
+.ejp4-overlay .ejp4-row button,.ejp4-overlay .ejp4-seek::-webkit-slider-thumb{transition:transform .16s ease,background-color .16s ease,opacity .16s ease}
+.ejp4-overlay .ejp4-row button:active{transform:scale(.94)}
+.ejp4-overlay .ejp4-loading{display:flex;align-items:center;gap:9px;max-width:calc(100% - 36px);white-space:nowrap;box-shadow:0 5px 24px #0006;backdrop-filter:blur(8px);animation:ejp4-loading-in .2s ease-out}
+.ejp4-overlay .ejp4-loading[hidden]{display:none!important}
+.ejp4-overlay .ejp4-loading:not([hidden])::before{content:"";width:15px;height:15px;flex:0 0 15px;border:2px solid #ffffff45;border-top-color:#f27658;border-radius:50%;animation:ejp4-spin .75s linear infinite}
+@keyframes ejp4-spin{to{transform:rotate(360deg)}}
+@keyframes ejp4-loading-in{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@media(prefers-reduced-motion:reduce){.ejp4-overlay .ejp4-controls,.ejp4-overlay .ejp4-row button,.ejp4-overlay .ejp4-loading{animation:none!important;transition:none!important}.ejp4-overlay .ejp4-loading:not([hidden])::before{animation:none!important;border-top-color:#f27658}}
+
+
+/* Player 4: speed and quality grouped inside the same settings menu. */
+.ejp4-menu-heading{padding:5px 10px 3px;color:#aebbd0;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ejp4-menu-divider{height:1px;margin:5px 3px;background:#ffffff20}
+
+/* Player 4 smooth progress/seek: frequent playback updates with a subtle track interpolation. */
+.ejp4-seek{transition:background .1s linear}
+.ejp4-seek::-webkit-slider-thumb{transition:transform .12s ease,box-shadow .12s ease}
+.ejp4-seek:active::-webkit-slider-thumb{transform:scale(1.12)}
