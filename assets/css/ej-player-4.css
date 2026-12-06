@@ -277,3 +277,9 @@
   backdrop-filter:blur(8px)!important;
 }
 .ejp4-row [data-act="zoom"]{min-width:34px!important;width:34px!important;padding:0!important;font-size:18px!important}
+
+
+/* Player 4: show the full central 50% video band, fitting it without extra crop. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  width:112.5dvh!important;height:200dvh!important;
+}
