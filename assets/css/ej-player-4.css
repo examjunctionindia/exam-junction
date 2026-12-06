@@ -445,3 +445,8 @@
 @keyframes ejp4-spin{to{transform:rotate(360deg)}}
 @keyframes ejp4-loading-in{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
 @media(prefers-reduced-motion:reduce){.ejp4-overlay .ejp4-controls,.ejp4-overlay .ejp4-row button,.ejp4-overlay .ejp4-loading{animation:none!important;transition:none!important}.ejp4-overlay .ejp4-loading:not([hidden])::before{animation:none!important;border-top-color:#f27658}}
+
+
+/* Player 4: speed and quality grouped inside the same settings menu. */
+.ejp4-menu-heading{padding:5px 10px 3px;color:#aebbd0;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.ejp4-menu-divider{height:1px;margin:5px 3px;background:#ffffff20}
