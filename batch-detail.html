@@ -149,6 +149,32 @@ if(activeDotRows.length){
 }
 dot.hidden=true;
 const chaptersRoot=$("chapters");
+// Telegram PDF files assigned to this batch. File bytes remain in Telegram; the Worker proxies them.
+const telegramPdfSection=document.createElement("section");
+telegramPdfSection.className="telegram-pdf-section";
+telegramPdfSection.style.cssText="margin:18px 0;padding:16px;border:1px solid var(--border,#d8deea);border-radius:14px";
+const telegramPdfHeading=document.createElement("h2");telegramPdfHeading.textContent="📄 PDF Study Material";telegramPdfSection.append(telegramPdfHeading);
+const telegramPdfList=document.createElement("div");telegramPdfList.style.cssText="display:grid;gap:10px";telegramPdfSection.append(telegramPdfList);
+chaptersRoot.before(telegramPdfSection);
+try{
+ const {data:pdfLinks,error:pdfError}=await db.from("telegram_pdf_batches").select("file_id,telegram_pdf_files(id,display_name,file_size_bytes)").eq("batch_id",id);
+ if(pdfError)throw pdfError;
+ const pdfRows=(pdfLinks||[]).map(x=>x.telegram_pdf_files).filter(Boolean);
+ if(!pdfRows.length){telegramPdfSection.hidden=true}
+ else{
+  const workerBase=String(window.EXAM_JUNCTION_CONFIG?.TELEGRAM_PDF_WORKER_URL||"").replace(/\\/$/,"");
+  pdfRows.forEach(file=>{
+   const card=document.createElement("article");card.style.cssText="padding:12px;border:1px solid var(--border,#d8deea);border-radius:11px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap";
+   const details=document.createElement("div"),name=document.createElement("strong");name.textContent=file.display_name||"PDF document";details.append(name);
+   const size=document.createElement("p");size.className="muted";size.textContent="PDF · "+(Number(file.file_size_bytes)/1048576).toFixed(2)+" MB";size.style.margin="5px 0 0";details.append(size);card.append(details);
+   const actions=document.createElement("div");actions.style.cssText="display:flex;gap:8px;flex-wrap:wrap";
+   if(workerBase){const open=document.createElement("a");open.className="btn";open.href=workerBase+"/pdf/"+encodeURIComponent(file.id);open.target="_blank";open.rel="noopener noreferrer";open.textContent="Open PDF";const dl=document.createElement("a");dl.className="btn";dl.href=workerBase+"/pdf/"+encodeURIComponent(file.id)+"?download=1";dl.textContent="⬇ Download";actions.append(open,dl)}
+   else{const note=document.createElement("span");note.className="muted";note.textContent="PDF service setup pending";actions.append(note)}
+   card.append(actions);telegramPdfList.append(card);
+  });
+ }
+}catch(pdfError){telegramPdfSection.hidden=true;console.warn("Telegram PDF list unavailable",pdfError)}
+
 async function fetchAllRows(makeQuery,pageSize=500){
  const rows=[];
  for(let from=0;;from+=pageSize){
