@@ -760,3 +760,79 @@
   .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-brand{width:60px!important;height:60px!important;min-width:60px!important;flex-basis:60px!important}
   .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-headlink{width:58px!important;height:58px!important;min-width:58px!important;flex-basis:58px!important}
 }
+
+
+/* Screenshot-matched portrait header: stacked lecture / site label, AUTO badge,
+   download icon and overflow menu. Landscape stays untouched. */
+@media (orientation:portrait){
+  .ejp4-overlay:not(.is-zoom) .ejp4-header{
+    height:112px!important;min-height:112px!important;max-height:112px!important;
+    padding:12px 22px!important;gap:8px!important;overflow:visible!important;
+    background:linear-gradient(#05070df8,#05070df0 82%,#05070d00)!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-close{
+    width:70px!important;height:70px!important;min-width:70px!important;flex:0 0 70px!important;
+    font-size:32px!important;border-radius:50%!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-brand{
+    width:76px!important;height:76px!important;min-width:76px!important;flex:0 0 76px!important;
+    font-size:20px!important;background:#182f62!important;border:1px solid #4d73c8!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-title{
+    min-width:0!important;flex:1 1 0!important;width:auto!important;max-width:none!important;
+    display:flex!important;flex-direction:column!important;justify-content:center!important;
+    gap:6px!important;overflow:hidden!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-title-main{
+    font-size:17px!important;line-height:1.05!important;font-weight:850!important;
+    white-space:nowrap!important;text-overflow:ellipsis!important;overflow:hidden!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-title-subrow{
+    display:flex!important;align-items:center!important;gap:8px!important;min-width:0!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-title-sub{
+    font-size:15px!important;line-height:1.05!important;font-weight:750!important;
+    white-space:nowrap!important;text-overflow:ellipsis!important;overflow:hidden!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-mode{
+    flex:0 0 auto!important;align-self:center!important;margin:0!important;
+    font-size:11px!important;line-height:1!important;padding:7px 10px!important;
+    border-radius:12px!important;background:#203c82!important;border:1px solid #6688ed!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-download{
+    display:grid!important;place-items:center!important;box-sizing:border-box!important;
+    width:70px!important;height:70px!important;min-width:70px!important;flex:0 0 70px!important;
+    border:1px solid #7792ff!important;border-radius:50%!important;background:#4c65e9!important;
+    color:#fff!important;box-shadow:0 0 0 2px #ffffff12!important;padding:0!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-download svg{
+    width:34px!important;height:34px!important;display:block!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-headlink{
+    width:70px!important;height:70px!important;min-width:70px!important;flex:0 0 70px!important;
+    font-size:34px!important;border-radius:50%!important;background:#20144f!important;
+    border:1px solid #7660d8!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-header-menu{
+    top:118px!important;right:22px!important;min-width:270px!important;
+    padding:10px!important;border-radius:20px!important;background:#0b0f1b!important;
+    border:1px solid #ffffff28!important;box-shadow:0 12px 30px #0009!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-header-menu button{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    gap:24px!important;width:100%!important;min-height:68px!important;padding:0 20px!important;
+    border-radius:12px!important;font-size:17px!important;font-weight:700!important;
+  }
+}
+@media (orientation:portrait) and (max-width:420px){
+  .ejp4-overlay:not(.is-zoom) .ejp4-header{padding:12px 12px!important;gap:6px!important}
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-close{width:54px!important;height:54px!important;min-width:54px!important;flex-basis:54px!important;font-size:27px!important}
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-brand{width:58px!important;height:58px!important;min-width:58px!important;flex-basis:58px!important;font-size:16px!important}
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-title{gap:5px!important}
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-title-main{font-size:15px!important}
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-title-sub{font-size:13px!important}
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-mode{font-size:9px!important;padding:5px 7px!important}
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-download{width:52px!important;height:52px!important;min-width:52px!important;flex-basis:52px!important}
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-download svg{width:25px!important;height:25px!important}
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-headlink{width:52px!important;height:52px!important;min-width:52px!important;flex-basis:52px!important;font-size:27px!important}
+}
