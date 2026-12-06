@@ -511,3 +511,33 @@
 .ejp4-overlay .ejp4-speed-menu::-webkit-scrollbar{width:5px;}
 .ejp4-overlay .ejp4-speed-menu::-webkit-scrollbar-track{background:#ffffff12;border-radius:99px;}
 .ejp4-overlay .ejp4-speed-menu::-webkit-scrollbar-thumb{background:#7f8da6;border-radius:99px;}
+
+
+/* Player 4: make playback progress clearly visible as current time advances. */
+.ejp4-overlay .ejp4-seek{
+  height:16px!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+.ejp4-overlay .ejp4-seek::-webkit-slider-runnable-track{
+  height:6px!important;
+  border:1px solid #ffffff45!important;
+  border-radius:999px!important;
+  background:linear-gradient(to right,
+    #ff805f 0%,#ff805f var(--p4-progress,0%),
+    #f6b7a7 var(--p4-progress,0%),#f6b7a7 var(--p4-buffered,var(--p4-progress,0%)),
+    #343c4b var(--p4-buffered,var(--p4-progress,0%)),#343c4b 100%)!important;
+}
+.ejp4-overlay .ejp4-seek::-moz-range-track{
+  height:6px!important;
+  border:1px solid #ffffff45!important;
+  border-radius:999px!important;
+  background:#343c4b!important;
+}
+.ejp4-overlay .ejp4-seek::-moz-range-progress{
+  height:6px!important;
+  border-radius:999px!important;
+  background:#ff805f!important;
+}
