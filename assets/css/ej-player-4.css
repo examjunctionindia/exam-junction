@@ -883,3 +883,13 @@
     display:none!important;
   }
 }
+
+
+/* Compact, bold elapsed/total time labels in portrait only. */
+@media (orientation:portrait){
+  .ejp4-overlay:not(.is-zoom) .ejp4-time,
+  .ejp4-overlay:not(.is-zoom) .ejp4-current,
+  .ejp4-overlay:not(.is-zoom) .ejp4-duration{
+    font-size:14px!important;font-weight:750!important;line-height:1!important;
+  }
+}
