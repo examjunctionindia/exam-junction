@@ -235,3 +235,29 @@
   position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
   z-index:30!important;box-sizing:border-box!important;
 }
+
+
+/* Player 3 PORTRAIT ONLY: hide the top 30% and bottom 30% of the source video.
+   Enlarge the centered 40% band to fill the portrait viewport without stretching.
+   Keep landscape layout and Player 1/2 completely untouched. */
+.ejp3-overlay.is-zoom:not(.is-landscape) .ejp3-backdrop{display:none!important}
+.ejp3-overlay.is-zoom:not(.is-landscape) .ejp3-stage{
+  position:absolute!important;inset:0!important;display:block!important;overflow:hidden!important;background:#000!important;
+}
+.ejp3-overlay.is-zoom:not(.is-landscape) .ejp3-media{
+  position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+  width:140.625dvh!important;height:250dvh!important;
+  min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+  margin:0!important;aspect-ratio:9/16!important;display:block!important;
+  overflow:hidden!important;background:#000!important;transform:translate(-50%,-50%)!important;
+}
+.ejp3-overlay.is-zoom:not(.is-landscape) .ejp3-video,
+.ejp3-overlay.is-zoom:not(.is-landscape) .ejp3-video iframe{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;
+  border:0!important;transform:none!important;
+}
+.ejp3-overlay.is-zoom:not(.is-landscape) .ejp3-controls{
+  position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
+  z-index:30!important;box-sizing:border-box!important;
+}
