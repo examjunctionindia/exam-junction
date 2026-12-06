@@ -286,3 +286,28 @@
   .ejp3-row{gap:8px!important}
   .ejp3-volume{width:54px!important;max-width:8vw!important}
 }
+
+
+/* Player 3 portrait preview: controls sit directly below the visible center 40% video band.
+   Reserve a small bottom footer for the secure-player label. Device rotation alone
+   switches to landscape; the Zoom button does not request orientation lock. */
+@media (orientation:portrait){
+  .ejp3-overlay:not(.is-zoom) .ejp3-controls{
+    position:absolute!important;
+    top:70%!important;left:0!important;right:0!important;bottom:28px!important;
+    padding:5px 12px 4px!important;
+    background:linear-gradient(#000,#080b13f2 25%,#05070d)!important;
+    box-sizing:border-box!important;
+  }
+  .ejp3-overlay:not(.is-zoom) .ejp3-time{margin-bottom:6px!important}
+  .ejp3-overlay:not(.is-zoom) .ejp3-secure-footer{
+    position:absolute!important;left:0!important;right:0!important;bottom:calc(4px + env(safe-area-inset-bottom,0px))!important;
+    z-index:35!important;text-align:center!important;color:#aeb7c7!important;
+    font-size:9px!important;font-weight:700!important;letter-spacing:1.4px!important;
+    line-height:16px!important;pointer-events:none!important;
+  }
+}
+.ejp3-secure-footer{display:none}
+@media (orientation:portrait){
+  .ejp3-overlay:not(.is-zoom) .ejp3-secure-footer{display:block!important}
+}
