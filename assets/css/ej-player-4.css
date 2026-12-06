@@ -330,3 +330,9 @@
 .ejp4-overlay.is-zoom.is-landscape .ejp4-media{
   width:155dvh!important;height:275.5556dvh!important;
 }
+
+
+/* Player 4: requested landscape zoom increase to 158dvh. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  width:158dvh!important;height:280.8889dvh!important;
+}
