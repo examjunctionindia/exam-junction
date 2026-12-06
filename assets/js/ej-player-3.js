@@ -11,7 +11,7 @@ function open({videoId,title="Video Lecture",subtitle="EXAM JUNCTION"}={}){
  const $=s=>root.querySelector(s),frame=$(".ejp3-frame"),controls=$(".ejp3-controls"),seek=$(".ejp3-seek"),loading=$(".ejp3-loading"),shield=$(".ejp3-shield");
  let player=null,ready=false,zoom=false,muted=false,closed=false,hideTimer=null,tickTimer=null,seeking=false;
  const fmt=n=>{n=Math.max(0,Math.floor(Number(n)||0));return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")};
- const show=()=>{controls.classList.remove("is-hidden");clearTimeout(hideTimer);/* Controls stay visible after tap; do not auto-hide them. */};
+ const show=()=>{controls.classList.remove("is-hidden");clearTimeout(hideTimer);/* Show controls on tap, then hide after 3 seconds in zoom/landscape mode. */if(zoom)hideTimer=setTimeout(()=>{if(!closed)controls.classList.add("is-hidden")},3000)};
  shield.addEventListener("contextmenu",e=>e.preventDefault());
  /* Landscape video tap: reveal EXAM JUNCTION controls directly. The YouTube iframe remains non-interactive and its native controls are disabled. */
  shield.addEventListener("pointerdown",e=>{e.preventDefault();show();controls.classList.remove("is-hidden")},{passive:false});
