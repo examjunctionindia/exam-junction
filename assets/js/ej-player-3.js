@@ -11,7 +11,7 @@ function open({videoId,title="Video Lecture",subtitle="EXAM JUNCTION"}={}){
  const $=s=>root.querySelector(s),frame=$(".ejp3-frame"),controls=$(".ejp3-controls"),seek=$(".ejp3-seek"),loading=$(".ejp3-loading"),shield=$(".ejp3-shield");
  let player=null,ready=false,zoom=false,muted=false,closed=false,hideTimer=null,tickTimer=null,seeking=false;
  const fmt=n=>{n=Math.max(0,Math.floor(Number(n)||0));return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")};
- const show=()=>{controls.classList.remove("is-hidden");clearTimeout(hideTimer);if(zoom)hideTimer=setTimeout(()=>{if(!closed)controls.classList.add("is-hidden")},3000)};
+ const show=()=>{controls.classList.remove("is-hidden");clearTimeout(hideTimer);/* Keep EXAM JUNCTION controls visible while the phone is in landscape; tap should not make them disappear again. */if(zoom&&!root.classList.contains("is-landscape"))hideTimer=setTimeout(()=>{if(!closed)controls.classList.add("is-hidden")},3000)};
  shield.addEventListener("contextmenu",e=>e.preventDefault());
  /* Landscape video tap: reveal EXAM JUNCTION controls directly. The YouTube iframe remains non-interactive and its native controls are disabled. */
  shield.addEventListener("pointerdown",e=>{e.preventDefault();show();controls.classList.remove("is-hidden")},{passive:false});
