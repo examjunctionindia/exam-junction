@@ -14,7 +14,7 @@
 .ejp4-controls{position:absolute;z-index:8;left:0;right:0;bottom:0;padding:38px 12px 14px;background:linear-gradient(transparent,#080b13e8 38%,#05070d);transition:opacity .22s,transform .22s}
 .ejp4-controls.is-hidden{opacity:0;transform:translateY(12px);pointer-events:none}
 .ejp4-time{display:flex;align-items:center;gap:8px;font-size:10px;font-variant-numeric:tabular-nums;margin-bottom:10px}
-.ejp4-seek{appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:5px;border:1px solid #ffffff45;border-radius:99px;background:linear-gradient(to right,#f27658 0%,#f27658 var(--p4-progress,0%),#aab4c52e var(--p4-progress,0%),#aab4c52e 100%);box-shadow:inset 0 1px 2px #ffffff44,0 0 5px #d2e1ff20;backdrop-filter:blur(7px)}
+.ejp4-seek{appearance:none;-webkit-appearance:none;flex:1;min-width:0;height:5px;border:1px solid #ffffff45;border-radius:99px;background:linear-gradient(to right,#f27658 0%,#f27658 var(--p4-progress,0%),#ffffff45 var(--p4-progress,0%),#ffffff45 var(--p4-buffered,var(--p4-progress,0%)),#aab4c52e var(--p4-buffered,var(--p4-progress,0%)),#aab4c52e 100%);box-shadow:inset 0 1px 2px #ffffff44,0 0 5px #d2e1ff20;backdrop-filter:blur(7px);transition:background-position .1s linear,background-color .1s linear}
 .ejp4-seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:linear-gradient(145deg,#fff,#dce6f5);border:1px solid #ffffffd9;box-shadow:0 1px 5px #0008}
 .ejp4-seek::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:1px solid #ffffffd9}
 .ejp4-row{display:flex;align-items:center;justify-content:space-between;gap:5px}
@@ -450,3 +450,8 @@
 /* Player 4: speed and quality grouped inside the same settings menu. */
 .ejp4-menu-heading{padding:5px 10px 3px;color:#aebbd0;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .ejp4-menu-divider{height:1px;margin:5px 3px;background:#ffffff20}
+
+/* Player 4 smooth progress/seek: frequent playback updates with a subtle track interpolation. */
+.ejp4-seek{transition:background .1s linear}
+.ejp4-seek::-webkit-slider-thumb{transition:transform .12s ease,box-shadow .12s ease}
+.ejp4-seek:active::-webkit-slider-thumb{transform:scale(1.12)}
