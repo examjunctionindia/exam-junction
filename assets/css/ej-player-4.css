@@ -497,3 +497,17 @@
 
 /* Player 4 menu usability: comfortable mobile tap targets, without changing player layout. */
 .ejp4-overlay .ejp4-speed-option{min-height:38px;padding:8px 12px;}
+
+/* Player 4 settings menu: prevent options from shrinking and enable reliable vertical scrolling. */
+.ejp4-overlay .ejp4-speed-menu{
+  max-height:min(70dvh,calc(100dvh - 100px))!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  scrollbar-width:thin;
+  scrollbar-color:#7f8da6 #ffffff12;
+}
+.ejp4-overlay .ejp4-speed-menu>*{flex:0 0 auto!important;}
+.ejp4-overlay .ejp4-speed-menu::-webkit-scrollbar{width:5px;}
+.ejp4-overlay .ejp4-speed-menu::-webkit-scrollbar-track{background:#ffffff12;border-radius:99px;}
+.ejp4-overlay .ejp4-speed-menu::-webkit-scrollbar-thumb{background:#7f8da6;border-radius:99px;}
