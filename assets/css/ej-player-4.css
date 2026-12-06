@@ -494,3 +494,6 @@
   .ejp4-overlay .ejp4-speed-menu:not([hidden]),
   .ejp4-overlay .ejp4-speed-option{animation:none!important;transition:none!important}
 }
+
+/* Player 4 menu usability: comfortable mobile tap targets, without changing player layout. */
+.ejp4-overlay .ejp4-speed-option{min-height:38px;padding:8px 12px;}
