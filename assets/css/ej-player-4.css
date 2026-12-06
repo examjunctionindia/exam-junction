@@ -455,3 +455,11 @@
 .ejp4-seek{transition:background .1s linear}
 .ejp4-seek::-webkit-slider-thumb{transition:transform .12s ease,box-shadow .12s ease}
 .ejp4-seek:active::-webkit-slider-thumb{transform:scale(1.12)}
+
+
+/* Player 4 progress enhancement: readable floating seek-time preview. */
+.ejp4-time{position:relative!important}
+.ejp4-seek-preview{position:absolute;bottom:calc(100% + 7px);transform:translateX(-50%);min-width:44px;padding:5px 7px;border:1px solid #ffffff35;border-radius:7px;background:#111827ed;color:#fff;text-align:center;font-size:11px;font-variant-numeric:tabular-nums;box-shadow:0 4px 14px #0007;pointer-events:none;z-index:4}
+.ejp4-seek-preview[hidden]{display:none!important}
+.ejp4-seek{touch-action:pan-x!important;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.ejp4-seek-preview{transition:none!important}}
