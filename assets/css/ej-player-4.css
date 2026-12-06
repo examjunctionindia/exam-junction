@@ -253,3 +253,10 @@
   .ejp4-overlay:not(.is-zoom) .ejp4-stage,
   .ejp4-overlay:not(.is-zoom) .ejp4-media{background:#000!important}
 }
+
+/* Player 4 playback speed control beside volume. */
+.ejp4-speed-menu{position:absolute;right:12px;bottom:62px;z-index:40;display:flex;flex-direction:column;gap:3px;min-width:112px;max-height:60vh;overflow:auto;padding:6px;border:1px solid #ffffff2b;border-radius:12px;background:#101827f5;box-shadow:0 8px 28px #0009;backdrop-filter:blur(12px)}
+.ejp4-speed-menu[hidden]{display:none!important}
+.ejp4-speed-option{width:100%;min-height:32px;padding:6px 12px;border:0;border-radius:8px;background:transparent;color:#f8fafc;text-align:left;font-size:13px}
+.ejp4-speed-option.is-active{background:#f27658;color:#160d0a;font-weight:800}
+.ejp4-row [data-act="speed"]{min-width:54px;font-size:12px;white-space:nowrap}
