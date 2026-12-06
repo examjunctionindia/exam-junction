@@ -542,3 +542,16 @@
 .ejp4-overlay .ejp4-progress-speed{flex:0 0 auto;min-width:32px;height:24px;padding:0 7px;border:1px solid #ffffff20;border-radius:8px;background:#f1f4fa;color:#111827;font-size:11px;font-weight:800;line-height:1}
 .ejp4-overlay .ejp4-row [data-act="settings"]{min-width:34px;font-size:20px;display:grid;place-items:center}
 @media(orientation:portrait){.ejp4-overlay:not(.is-zoom) .ejp4-time{gap:7px!important;margin-bottom:10px!important}.ejp4-overlay:not(.is-zoom) .ejp4-progress-speed{height:24px!important;min-width:34px!important}.ejp4-overlay:not(.is-zoom) .ejp4-row [data-act="settings"]{min-width:38px!important;height:38px!important;font-size:21px!important}}
+
+
+/* Player 4: time + speed row sits above the full-width progress track, matching the reference layout. */
+.ejp4-overlay .ejp4-time{
+  position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;gap:8px!important;width:100%!important;margin:0 0 8px!important;
+}
+.ejp4-overlay .ejp4-time .ejp4-current{justify-self:start!important;}
+.ejp4-overlay .ejp4-time .ejp4-progress-speed{justify-self:center!important;min-width:46px!important;height:30px!important;padding:0 10px!important;border:0!important;border-radius:9px!important;background:#f4f5fa!important;color:#111827!important;font-size:14px!important;font-weight:800!important;line-height:1!important;}
+.ejp4-overlay .ejp4-time .ejp4-duration{justify-self:end!important;}
+.ejp4-overlay .ejp4-progress{position:relative!important;display:flex!important;align-items:center!important;width:100%!important;margin:0 0 12px!important;}
+.ejp4-overlay .ejp4-progress .ejp4-seek{display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;margin:0!important;}
+.ejp4-overlay .ejp4-progress .ejp4-seek-preview{position:absolute!important;bottom:calc(100% + 7px)!important;}
