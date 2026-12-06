@@ -296,3 +296,13 @@
   .ejp3-overlay:not(.is-zoom) .ejp3-controls{bottom:26px;padding-bottom:10px}
   .ejp3-overlay:not(.is-zoom) .ejp3-frame{flex:0 0 auto}
 }
+
+
+/* Portrait-only layout additions. Keep these elements out of landscape so its existing Player 3 layout is unchanged. */
+.ejp3-portrait-header,.ejp3-secure-footer{display:none!important}
+@media (orientation:portrait){
+  .ejp3-overlay:not(.is-zoom) .ejp3-portrait-header{display:flex!important}
+  .ejp3-overlay:not(.is-zoom) .ejp3-secure-footer{display:block!important}
+  .ejp3-overlay:not(.is-zoom) .ejp3-controls{position:absolute!important;left:0!important;right:0!important;bottom:26px!important;top:auto!important}
+  .ejp3-overlay:not(.is-zoom) .ejp3-frame{overflow:hidden!important}
+}
