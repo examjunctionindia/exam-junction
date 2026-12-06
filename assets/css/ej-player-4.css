@@ -402,3 +402,34 @@
 }
 .ejp4-overlay.is-zoom.is-landscape .ejp4-controls,
 .ejp4-overlay.is-zoom.is-landscape .ejp4-header{touch-action:manipulation!important}
+
+
+/* Player 4 FINAL LOCK: keep portrait and landscape viewports fixed; no user crop/drag/zoom of the media. */
+.ejp4-overlay{
+  position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
+  max-width:none!important;max-height:none!important;overflow:hidden!important;overflow:clip!important;
+  overscroll-behavior:none!important;
+}
+.ejp4-overlay .ejp4-stage{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  overflow:hidden!important;overflow:clip!important;clip-path:inset(0)!important;
+  contain:strict!important;isolation:isolate!important;background:#000!important;
+}
+.ejp4-overlay .ejp4-media{
+  touch-action:none!important;overscroll-behavior:none!important;
+  user-select:none!important;-webkit-user-select:none!important;-webkit-user-drag:none!important;
+}
+.ejp4-overlay .ejp4-video,
+.ejp4-overlay .ejp4-video iframe{
+  touch-action:none!important;overscroll-behavior:none!important;
+  user-select:none!important;-webkit-user-select:none!important;-webkit-user-drag:none!important;
+}
+.ejp4-overlay:not(.is-zoom) .ejp4-video{
+  clip-path:inset(30% 0 30% 0)!important;
+}
+.ejp4-overlay .ejp4-controls,
+.ejp4-overlay .ejp4-header,
+.ejp4-overlay .ejp4-controls * ,
+.ejp4-overlay .ejp4-header *{
+  touch-action:manipulation!important;
+}
