@@ -13,6 +13,9 @@ function open({videoId,title="Video Lecture",subtitle="EXAM JUNCTION"}={}){
  const fmt=n=>{n=Math.max(0,Math.floor(Number(n)||0));return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")};
  const show=()=>{controls.classList.remove("is-hidden");clearTimeout(hideTimer);if(zoom)hideTimer=setTimeout(()=>{if(!closed)controls.classList.add("is-hidden")},3000)};
  shield.addEventListener("contextmenu",e=>e.preventDefault());
+ /* Landscape video tap: reveal EXAM JUNCTION controls directly. The YouTube iframe remains non-interactive and its native controls are disabled. */
+ shield.addEventListener("pointerdown",e=>{e.preventDefault();show();controls.classList.remove("is-hidden")},{passive:false});
+ shield.addEventListener("touchend",e=>{e.preventDefault();show();controls.classList.remove("is-hidden")},{passive:false});
  const close=()=>{if(closed)return;closed=true;clearTimeout(hideTimer);clearInterval(tickTimer);try{player&&player.destroy()}catch(_){}document.removeEventListener("fullscreenchange",onFullscreen);screen.orientation?.removeEventListener?.("change",onOrientation);window.removeEventListener("resize",onOrientation);window.removeEventListener("orientationchange",onOrientation);root.remove();document.body.style.overflow=""};
  const onFullscreen=()=>{if(zoom&&!document.fullscreenElement){zoom=false;root.classList.remove("is-zoom");document.body.style.overflow="";show()}};
  const onOrientation=()=>{const landscape=!!(screen.orientation?.type||"").startsWith("landscape")||window.matchMedia("(orientation: landscape)").matches||window.innerWidth>window.innerHeight;zoom=landscape;root.classList.toggle("is-zoom",landscape);root.classList.toggle("is-landscape",landscape);document.body.style.overflow=landscape?"hidden":"";if(landscape)show();else{controls.classList.remove("is-hidden");clearTimeout(hideTimer)}};
