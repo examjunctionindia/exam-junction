@@ -245,3 +245,11 @@
     clip-path:inset(30% 0 30% 0)!important;
   }
 }
+
+
+/* Portrait crop trial: black fill instead of blurred imagery in the hidden bands. */
+@media (orientation:portrait){
+  .ejp3-overlay:not(.is-zoom) .ejp3-backdrop{display:none!important}
+  .ejp3-overlay:not(.is-zoom) .ejp3-stage,
+  .ejp3-overlay:not(.is-zoom) .ejp3-media{background:#000!important}
+}
