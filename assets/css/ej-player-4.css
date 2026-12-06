@@ -433,3 +433,15 @@
 .ejp4-overlay .ejp4-header *{
   touch-action:manipulation!important;
 }
+
+
+/* Player 4: smoother control transitions and animated loading indicator. */
+.ejp4-overlay .ejp4-controls{will-change:opacity,transform;transition:opacity .28s cubic-bezier(.2,.75,.25,1),transform .28s cubic-bezier(.2,.75,.25,1)!important}
+.ejp4-overlay .ejp4-row button,.ejp4-overlay .ejp4-seek::-webkit-slider-thumb{transition:transform .16s ease,background-color .16s ease,opacity .16s ease}
+.ejp4-overlay .ejp4-row button:active{transform:scale(.94)}
+.ejp4-overlay .ejp4-loading{display:flex;align-items:center;gap:9px;max-width:calc(100% - 36px);white-space:nowrap;box-shadow:0 5px 24px #0006;backdrop-filter:blur(8px);animation:ejp4-loading-in .2s ease-out}
+.ejp4-overlay .ejp4-loading[hidden]{display:none!important}
+.ejp4-overlay .ejp4-loading:not([hidden])::before{content:"";width:15px;height:15px;flex:0 0 15px;border:2px solid #ffffff45;border-top-color:#f27658;border-radius:50%;animation:ejp4-spin .75s linear infinite}
+@keyframes ejp4-spin{to{transform:rotate(360deg)}}
+@keyframes ejp4-loading-in{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@media(prefers-reduced-motion:reduce){.ejp4-overlay .ejp4-controls,.ejp4-overlay .ejp4-row button,.ejp4-overlay .ejp4-loading{animation:none!important;transition:none!important}.ejp4-overlay .ejp4-loading:not([hidden])::before{animation:none!important;border-top-color:#f27658}}
