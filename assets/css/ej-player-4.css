@@ -354,3 +354,20 @@
 .ejp4-overlay.is-zoom.is-landscape .ejp4-media{
   width:165dvh!important;height:293.3333dvh!important;
 }
+
+
+/* Player 4: lock the landscape media position and block user drag/pinch gestures. */
+.ejp4-overlay.is-zoom.is-landscape .ejp4-stage,
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media,
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video,
+.ejp4-overlay.is-zoom.is-landscape .ejp4-video iframe{
+  touch-action:none!important;
+  overscroll-behavior:none!important;
+  user-select:none!important;
+  -webkit-user-select:none!important;
+  -webkit-user-drag:none!important;
+}
+.ejp4-overlay.is-zoom.is-landscape .ejp4-media{
+  left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
+  margin:0!important;transform:translate(-50%,-50%)!important;
+}
