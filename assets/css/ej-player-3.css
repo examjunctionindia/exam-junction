@@ -253,3 +253,12 @@
   .ejp3-overlay:not(.is-zoom) .ejp3-stage,
   .ejp3-overlay:not(.is-zoom) .ejp3-media{background:#000!important}
 }
+
+
+/* Player 3 volume: compact inline mute toggle and short volume slider. Keeps the existing control row position. */
+.ejp3-volume-control{display:flex;align-items:center;gap:4px;flex:0 0 auto;min-width:0}
+.ejp3-row .ejp3-volume-control button{width:32px;min-width:32px;height:32px;padding:0;display:grid;place-items:center;font-size:16px;border-radius:9px}
+.ejp3-volume{appearance:none;-webkit-appearance:none;width:54px;max-width:13vw;height:4px;margin:0;border:0;border-radius:99px;outline:none;background:linear-gradient(to right,#f27658 0%,#f27658 var(--p3-volume,100%),#aab4c540 var(--p3-volume,100%),#aab4c540 100%);touch-action:pan-y}
+.ejp3-volume::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:#fff;border:1px solid #ffffffd9;box-shadow:0 1px 4px #0008}
+.ejp3-volume::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:1px solid #ffffffd9}
+.ejp3-volume:disabled{opacity:.45}
