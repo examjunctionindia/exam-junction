@@ -468,3 +468,29 @@
 /* Player 4 touch seek: keep the range interaction isolated from browser gestures. */
 .ejp4-overlay .ejp4-seek{touch-action:none!important;user-select:none!important;-webkit-user-select:none!important;-webkit-tap-highlight-color:transparent}
 .ejp4-overlay .ejp4-seek-preview{user-select:none!important;-webkit-user-select:none!important}
+
+
+/* Player 4 controls polish: gentle settings-menu entrance and crisp focus/tap feedback.
+   CSS-only; keeps control placement, timing, seek behavior, and locked video framing unchanged. */
+.ejp4-overlay .ejp4-speed-menu:not([hidden]){
+  animation:ejp4-menu-in .16s cubic-bezier(.2,.75,.25,1) both;
+  transform-origin:bottom right;
+}
+@keyframes ejp4-menu-in{
+  from{opacity:0;transform:translateY(5px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.ejp4-overlay .ejp4-speed-option{
+  transition:background-color .14s ease,color .14s ease,transform .14s ease;
+}
+.ejp4-overlay .ejp4-speed-option:active{transform:scale(.985)}
+.ejp4-overlay .ejp4-row button:focus-visible,
+.ejp4-overlay .ejp4-speed-option:focus-visible,
+.ejp4-overlay .ejp4-seek:focus-visible{
+  outline:2px solid #f27658;
+  outline-offset:2px;
+}
+@media(prefers-reduced-motion:reduce){
+  .ejp4-overlay .ejp4-speed-menu:not([hidden]),
+  .ejp4-overlay .ejp4-speed-option{animation:none!important;transition:none!important}
+}
