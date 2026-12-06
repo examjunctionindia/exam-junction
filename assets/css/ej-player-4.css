@@ -463,3 +463,8 @@
 .ejp4-seek-preview[hidden]{display:none!important}
 .ejp4-seek{touch-action:pan-x!important;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.ejp4-seek-preview{transition:none!important}}
+
+
+/* Player 4 touch seek: keep the range interaction isolated from browser gestures. */
+.ejp4-overlay .ejp4-seek{touch-action:none!important;user-select:none!important;-webkit-user-select:none!important;-webkit-tap-highlight-color:transparent}
+.ejp4-overlay .ejp4-seek-preview{user-select:none!important;-webkit-user-select:none!important}
