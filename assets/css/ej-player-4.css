@@ -555,3 +555,10 @@
 .ejp4-overlay .ejp4-progress{position:relative!important;display:flex!important;align-items:center!important;width:100%!important;margin:0 0 12px!important;}
 .ejp4-overlay .ejp4-progress .ejp4-seek{display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;margin:0!important;}
 .ejp4-overlay .ejp4-progress .ejp4-seek-preview{position:absolute!important;bottom:calc(100% + 7px)!important;}
+
+
+/* Match reference: playback speed immediately beside current time (left), duration stays right. */
+.ejp4-overlay .ejp4-time{grid-template-columns:auto auto minmax(0,1fr)!important;}
+.ejp4-overlay .ejp4-time .ejp4-current{justify-self:start!important;}
+.ejp4-overlay .ejp4-time .ejp4-progress-speed{justify-self:start!important;}
+.ejp4-overlay .ejp4-time .ejp4-duration{justify-self:end!important;}
