@@ -210,9 +210,9 @@
 }
 
 
-/* Player 4: crop only the center 34% band vertically.
-   Keep portrait 9:16 proportions: approximately 33% is clipped at the top
-   and 33% at the bottom of the source frame. */
+/* Player 4: crop only the center 38% band vertically.
+   Keep portrait 9:16 proportions: 31% is clipped at the top
+   and 31% at the bottom of the source frame. */
 .ejp4-overlay.is-zoom.is-landscape .ejp4-backdrop{display:none!important}
 .ejp4-overlay.is-zoom.is-landscape .ejp4-stage{
   position:absolute!important;inset:0!important;top:0!important;right:0!important;bottom:0!important;left:0!important;
@@ -220,7 +220,7 @@
 }
 .ejp4-overlay.is-zoom.is-landscape .ejp4-media{
   position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
-  width:165.4412dvh!important;height:294.1176dvh!important;
+  width:147.9888dvh!important;height:263.1579dvh!important;
   min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
   margin:0!important;aspect-ratio:9/16!important;display:block!important;
   overflow:hidden!important;background:#000!important;transform:translate(-50%,-50%)!important;
