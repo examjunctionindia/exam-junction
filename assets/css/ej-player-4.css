@@ -893,3 +893,11 @@
     font-size:14px!important;font-weight:750!important;line-height:1!important;
   }
 }
+
+
+/* Portrait: compact playback-speed (1x) pill text. */
+@media (orientation:portrait){
+  .ejp4-overlay:not(.is-zoom) .ejp4-speed-pill{
+    font-size:13px!important;
+  }
+}
