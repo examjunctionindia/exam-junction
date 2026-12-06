@@ -237,6 +237,23 @@
 }
 
 
+/* Player 3 portrait trial: hide 30% of the video view at the top and bottom.
+   Keep the existing portrait frame, screen area, sizing, and controls unchanged.
+   This clips only the video layer; it does not scale or stretch the center band. */
+@media (orientation:portrait){
+  .ejp3-overlay:not(.is-zoom) .ejp3-video{
+    clip-path:inset(30% 0 30% 0)!important;
+  }
+}
+
+
+/* Portrait crop trial: black fill instead of blurred imagery in the hidden bands. */
+@media (orientation:portrait){
+  .ejp3-overlay:not(.is-zoom) .ejp3-backdrop{display:none!important}
+  .ejp3-overlay:not(.is-zoom) .ejp3-stage,
+  .ejp3-overlay:not(.is-zoom) .ejp3-media{background:#000!important}
+}
+
 
 /* Player 3 volume: compact inline mute toggle and short volume slider. Keeps the existing control row position. */
 .ejp3-volume-control{display:flex;align-items:center;gap:4px;flex:0 0 auto;min-width:0}
@@ -270,29 +287,3 @@
   .ejp3-volume{width:54px!important;max-width:8vw!important}
 }
 
-
-
-/* Player 3 portrait-only additions: overlay header/footer without resizing or cropping the video. */
-@media (orientation:portrait){
-  .ejp3-overlay:not(.is-zoom) .ejp3-portrait-header{
-    position:absolute;z-index:40;top:0;left:0;right:0;box-sizing:border-box;
-    display:flex;align-items:center;gap:10px;padding:12px 14px 16px 54px;
-    min-height:66px;background:linear-gradient(#05070df2,#05070d88,transparent);
-  }
-  .ejp3-overlay:not(.is-zoom) .ejp3-close-top{
-    position:absolute;z-index:42;top:12px;left:12px;width:32px;height:32px;
-    border:1px solid #ffffff38;border-radius:50%;background:#111827;color:#fff;font-size:23px;
-    display:grid;place-items:center;line-height:1;
-  }
-  .ejp3-overlay:not(.is-zoom) .ejp3-portrait-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-  .ejp3-overlay:not(.is-zoom) .ejp3-lecture-number{font-size:12px;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ejp3-overlay:not(.is-zoom) .ejp3-site-name{font-size:10px;color:#d4dbea;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ejp3-overlay:not(.is-zoom) .ejp3-quality-menu-btn{width:34px;height:34px;flex:0 0 34px;border:1px solid #ffffff35;border-radius:10px;background:#151c2b;color:#fff;font-size:22px;display:grid;place-items:center}
-  .ejp3-overlay:not(.is-zoom) .ejp3-quality-menu{position:absolute;top:54px;right:12px;z-index:45;min-width:118px;padding:6px;border:1px solid #ffffff25;border-radius:12px;background:#111827;box-shadow:0 8px 28px #0009}
-  .ejp3-overlay:not(.is-zoom) .ejp3-quality-menu[hidden]{display:none}
-  .ejp3-overlay:not(.is-zoom) .ejp3-quality-menu button{display:block;width:100%;padding:9px 10px;border:0;border-radius:7px;background:transparent;color:#fff;text-align:left;font-size:12px}
-  .ejp3-overlay:not(.is-zoom) .ejp3-quality-unavailable{padding:8px;font-size:10px;line-height:1.4;color:#cbd5e1}
-  .ejp3-overlay:not(.is-zoom) .ejp3-secure-footer{position:absolute;z-index:35;left:0;right:0;bottom:0;min-height:26px;box-sizing:border-box;padding:7px 10px calc(6px + env(safe-area-inset-bottom,0px));background:#05070d;color:#b8c4d9;text-align:center;font-size:9px;font-weight:700;letter-spacing:1.2px}
-  .ejp3-overlay:not(.is-zoom) .ejp3-controls{bottom:26px;padding-bottom:10px}
-  .ejp3-overlay:not(.is-zoom) .ejp3-frame{flex:0 0 auto}
-}
