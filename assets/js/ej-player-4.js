@@ -16,6 +16,12 @@ function open({videoId,title="Video Lecture",subtitle="EXAM JUNCTION"}={}){
  const fmt=n=>{n=Math.max(0,Math.floor(Number(n)||0));return Math.floor(n/60)+":"+String(n%60).padStart(2,"0")};
  const show=()=>{controls.classList.remove("is-hidden");clearTimeout(hideTimer);/* Show controls on tap, then hide after 3 seconds in zoom/landscape mode. */if(zoom)hideTimer=setTimeout(()=>{if(!closed)controls.classList.add("is-hidden")},3000)};
  shield.addEventListener("contextmenu",e=>e.preventDefault());
+ /* Player 4 layout lock: block gesture-based movement/zoom on the video layer.
+    The fixed CSS framing and EJ playback controls remain usable. */
+ const stopVideoGesture=e=>{e.preventDefault();e.stopPropagation()};
+ ["touchmove","gesturestart","gesturechange","gestureend","wheel"].forEach(type=>shield.addEventListener(type,stopVideoGesture,{passive:false,capture:true}));
+ shield.addEventListener("pointermove",e=>{if(e.buttons)stopVideoGesture(e)},{passive:false,capture:true});
+ shield.addEventListener("dragstart",stopVideoGesture,{passive:false});
  /* Landscape video tap: reveal EXAM JUNCTION controls directly. The YouTube iframe remains non-interactive and its native controls are disabled. */
  shield.addEventListener("pointerdown",e=>{e.preventDefault();show();controls.classList.remove("is-hidden")},{passive:false});
  shield.addEventListener("touchend",e=>{e.preventDefault();show();controls.classList.remove("is-hidden")},{passive:false});
