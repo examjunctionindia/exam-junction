@@ -235,3 +235,21 @@
   position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
   z-index:30!important;box-sizing:border-box!important;
 }
+
+
+/* Player 3 portrait trial: hide 30% of the video view at the top and bottom.
+   Keep the existing portrait frame, screen area, sizing, and controls unchanged.
+   This clips only the video layer; it does not scale or stretch the center band. */
+@media (orientation:portrait){
+  .ejp3-overlay:not(.is-zoom) .ejp3-video{
+    clip-path:inset(30% 0 30% 0)!important;
+  }
+}
+
+
+/* Portrait crop trial: black fill instead of blurred imagery in the hidden bands. */
+@media (orientation:portrait){
+  .ejp3-overlay:not(.is-zoom) .ejp3-backdrop{display:none!important}
+  .ejp3-overlay:not(.is-zoom) .ejp3-stage,
+  .ejp3-overlay:not(.is-zoom) .ejp3-media{background:#000!important}
+}
