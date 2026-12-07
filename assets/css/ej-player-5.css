@@ -98,9 +98,7 @@
 }
 
 
-/* Player 5: block direct iframe interaction; playback is controlled only by EJ controls. */
-.ejp5-shield{position:absolute;inset:0;z-index:3;background:transparent;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
-.ejp5-video iframe{pointer-events:none!important}
+/* Player 5: YouTube iframe remains interactive; EJ controls sit outside the video iframe. */
 
 
 /* Player 5: keep the video portrait (9:16) when the device rotates to landscape.
@@ -391,14 +389,14 @@
   min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
   margin:0!important;transform:translate(-50%,-50%)!important;
   overflow:hidden!important;overflow:clip!important;clip-path:inset(0)!important;
-  background:#000!important;touch-action:none!important;pointer-events:none!important;
+  background:#000!important;
 }
 .ejp5-overlay.is-zoom.is-landscape .ejp5-video,
 .ejp5-overlay.is-zoom.is-landscape .ejp5-video iframe{
   position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
   min-width:100%!important;min-height:100%!important;max-width:none!important;max-height:none!important;
-  border:0!important;transform:none!important;pointer-events:none!important;
-  touch-action:none!important;-webkit-user-drag:none!important;
+  border:0!important;transform:none!important;
+  -webkit-user-drag:none!important;
 }
 .ejp5-overlay.is-zoom.is-landscape .ejp5-controls,
 .ejp5-overlay.is-zoom.is-landscape .ejp5-header{touch-action:manipulation!important}
