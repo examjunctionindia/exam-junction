@@ -975,3 +975,12 @@
   .ejp4-overlay:not(.is-zoom) .ejp4-row [data-act="back"],
   .ejp4-overlay:not(.is-zoom) .ejp4-row [data-act="forward"]{font-size:13px!important}
 }
+
+
+/* Tap-to-cycle playback speed pill: enough room for 1.75x / 2x. */
+@media (orientation:portrait) and (max-width:600px){
+  .ejp4-overlay:not(.is-zoom) .ejp4-speed-pill{
+    width:48px!important;min-width:48px!important;height:28px!important;
+    padding:0 6px!important;font-size:12px!important;letter-spacing:0!important;
+  }
+}
