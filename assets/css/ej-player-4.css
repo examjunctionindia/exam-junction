@@ -1136,3 +1136,18 @@
     border-width:4px!important;
   }
 }
+
+
+/* Compact loading badge: reduce BOTH disc and ring to a small control-sized
+   indicator; portrait only. */
+@media (orientation:portrait) and (max-width:600px){
+  .ejp4-overlay:not(.is-zoom) .ejp4-loading:not([hidden]){
+    width:56px!important;height:56px!important;
+    min-width:56px!important;max-width:56px!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-loading:not([hidden])::after{
+    width:32px!important;height:32px!important;
+    margin-left:-16px!important;margin-top:-16px!important;
+    border-width:3px!important;
+  }
+}
