@@ -1053,3 +1053,19 @@
 .ejp5-overlay .ejp5-stage>.ejp5-start-play[hidden]{display:none!important}
 @media(orientation:landscape){.ejp5-overlay .ejp5-stage>.ejp5-start-play{display:none!important}}
 @media(prefers-reduced-motion:reduce){.ejp5-overlay .ejp5-stage>.ejp5-start-play{transition:none!important}}
+
+
+/* Final mobile portrait seek thumb sizing override. */
+@media (orientation:portrait) and (max-width:600px){
+  .ejp5-overlay:not(.is-zoom) input.ejp5-seek::-webkit-slider-thumb{
+    -webkit-appearance:none!important;appearance:none!important;
+    width:10px!important;height:10px!important;box-sizing:border-box!important;
+    border:0!important;border-radius:50%!important;background:#fff!important;
+    box-shadow:0 0 0 2px #6b63ff!important;
+  }
+  .ejp5-overlay:not(.is-zoom) input.ejp5-seek::-moz-range-thumb{
+    width:10px!important;height:10px!important;box-sizing:border-box!important;
+    border:0!important;border-radius:50%!important;background:#fff!important;
+    box-shadow:0 0 0 2px #6b63ff!important;
+  }
+}
