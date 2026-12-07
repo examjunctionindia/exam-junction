@@ -1050,7 +1050,7 @@
     box-shadow:0 5px 20px #0008!important;backdrop-filter:blur(5px)!important;
   }
   .ejp4-overlay:not(.is-zoom) .ejp4-loading:not([hidden])::before{
-    content:""!important;width:16px!important;height:16px!important;flex:0 0 16px!important;
+    content:""!important;box-sizing:border-box!important;width:16px!important;height:16px!important;flex:0 0 16px!important;
     border:2px solid #555568!important;border-top-color:#6558ed!important;
     border-right-color:#6558ed!important;border-radius:50%!important;
     animation:ejp4-spin .9s linear infinite!important;
