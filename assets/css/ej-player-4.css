@@ -1020,3 +1020,31 @@
     box-shadow:0 0 0 5px #6b63ff,0 0 0 8px #6b63ff24!important;
   }
 }
+
+
+/* Player 4 portrait loading indicator: compact circular navy badge,
+   fine outline, cool-gray ring with a purple segment. Keep the existing
+   spinner animation and all loading/error handling unchanged. Landscape untouched. */
+@media (orientation:portrait) and (max-width:600px){
+  .ejp4-overlay:not(.is-zoom) .ejp4-loading:not([role="alert"]){
+    box-sizing:border-box!important;
+    display:grid!important;place-items:center!important;
+    width:38px!important;height:38px!important;
+    min-width:38px!important;max-width:38px!important;
+    padding:0!important;gap:0!important;
+    border:1px solid #ffffff2b!important;border-radius:50%!important;
+    background:#0b1220!important;color:transparent!important;
+    font-size:0!important;line-height:0!important;white-space:normal!important;
+    box-shadow:0 4px 18px #0008,inset 0 1px 0 #ffffff12!important;
+    backdrop-filter:blur(8px)!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-loading:not([role="alert"]):not([hidden])::before{
+    box-sizing:border-box!important;
+    width:20px!important;height:20px!important;flex:0 0 20px!important;
+    border:2px solid #7d879b!important;
+    border-top-color:#7668ff!important;border-right-color:#7668ff!important;
+    border-radius:50%!important;
+    animation:ejp4-spin .75s linear infinite!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-loading[role="alert"]::before{display:none!important}
+}
