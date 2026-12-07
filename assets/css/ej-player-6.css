@@ -671,17 +671,6 @@
   .ejp6-overlay:not(.is-zoom) .ejp6-row [data-act="back"],
   .ejp6-overlay:not(.is-zoom) .ejp6-row [data-act="forward"]{font-size:15px!important}
 }
-@media (orientation:portrait) and (max-width:420px){
-  .ejp6-overlay:not(.is-zoom) .ejp6-header{padding-left:22px!important;padding-right:22px!important;gap:12px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-close{width:76px!important;height:76px!important;min-width:76px!important;flex-basis:76px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-brand{width:88px!important;height:88px!important;min-width:88px!important;flex-basis:88px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-headlink{width:84px!important;height:84px!important;min-width:84px!important;flex-basis:84px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-controls{padding-left:22px!important;padding-right:22px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-time{column-gap:12px!important;row-gap:12px!important;font-size:16px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-speed-pill{width:80px!important;min-width:80px!important;height:46px!important;font-size:17px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-row{gap:0!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-row button{flex-basis:64px!important;width:64px!important;height:64px!important;min-width:64px!important}
-}
 
 
 /* Match the compact 11:33:29 PM portrait playback controls.
@@ -753,12 +742,6 @@
   .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-headlink{
     width:58px!important;height:58px!important;min-width:58px!important;flex:0 0 58px!important;font-size:28px!important;
   }
-}
-@media (orientation:portrait) and (max-width:420px){
-  .ejp6-overlay:not(.is-zoom) .ejp6-header{height:100px!important;min-height:100px!important;max-height:100px!important;padding:10px 14px!important;gap:8px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-close{width:56px!important;height:56px!important;min-width:56px!important;flex-basis:56px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-brand{width:60px!important;height:60px!important;min-width:60px!important;flex-basis:60px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-headlink{width:58px!important;height:58px!important;min-width:58px!important;flex-basis:58px!important}
 }
 
 
