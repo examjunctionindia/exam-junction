@@ -1121,3 +1121,18 @@
     visibility:visible!important;
   }
 }
+
+
+/* Match loading indicator scale to the center play/pause control:
+   a comfortable 80px dark disc with a larger 52px animated ring. */
+@media (orientation:portrait) and (max-width:600px){
+  .ejp4-overlay:not(.is-zoom) .ejp4-loading:not([hidden]){
+    width:80px!important;height:80px!important;
+    min-width:80px!important;max-width:80px!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-loading:not([hidden])::after{
+    width:52px!important;height:52px!important;
+    margin-left:-26px!important;margin-top:-26px!important;
+    border-width:4px!important;
+  }
+}
