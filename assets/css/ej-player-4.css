@@ -1068,3 +1068,39 @@
     animation:ejp4-spin .85s linear infinite!important;
   }
 }
+
+
+/* Fix screenshot issue: outer badge appeared but the inner spinner pseudo
+   was not rendered. Use a dedicated, explicitly generated ::after ring. */
+@media (orientation:portrait) and (max-width:600px){
+  .ejp4-overlay:not(.is-zoom) .ejp4-loading:not([hidden]){
+    position:absolute!important;
+    width:76px!important;height:76px!important;
+    min-width:76px!important;max-width:76px!important;
+    display:block!important;
+    padding:0!important;gap:0!important;
+    overflow:visible!important;
+    border:1px solid #252b40!important;border-radius:50%!important;
+    background:#101324!important;color:transparent!important;
+    font-size:0!important;line-height:0!important;
+    box-shadow:0 4px 16px #0007,inset 0 1px 0 #ffffff08!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-loading:not([hidden])::before{
+    display:none!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-loading:not([hidden])::after{
+    content:""!important;
+    display:block!important;
+    position:absolute!important;
+    left:50%!important;top:50%!important;
+    width:44px!important;height:44px!important;
+    margin-left:-22px!important;margin-top:-22px!important;
+    box-sizing:border-box!important;
+    border:4px solid #77758d!important;
+    border-top-color:#7668ff!important;
+    border-right-color:#7668ff!important;
+    border-radius:50%!important;
+    animation:ejp4-spin-center .85s linear infinite!important;
+  }
+  @keyframes ejp4-spin-center{to{transform:rotate(360deg)}}
+}
