@@ -807,18 +807,6 @@
     border-radius:12px!important;font-size:17px!important;font-weight:700!important;
   }
 }
-@media (orientation:portrait) and (max-width:420px){
-  .ejp6-overlay:not(.is-zoom) .ejp6-header{padding:12px 12px!important;gap:6px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-close{width:54px!important;height:54px!important;min-width:54px!important;flex-basis:54px!important;font-size:27px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-brand{width:58px!important;height:58px!important;min-width:58px!important;flex-basis:58px!important;font-size:16px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-title{gap:5px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-title-main{font-size:15px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-title-sub{font-size:13px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-mode{font-size:9px!important;padding:5px 7px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-download{width:52px!important;height:52px!important;min-width:52px!important;flex-basis:52px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-download svg{width:25px!important;height:25px!important}
-  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-headlink{width:52px!important;height:52px!important;min-width:52px!important;flex-basis:52px!important;font-size:27px!important}
-}
 
 
 /* Final compact portrait header: preserve room for lecture + site name.
