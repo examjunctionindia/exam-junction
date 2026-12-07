@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>EXAM JUNCTION — Player 6 Preview</title>
+<link rel="stylesheet" href="assets/css/ej-player-6.css">
+<style>
+:root{color-scheme:dark;font-family:Arial,sans-serif;background:#080d18;color:#fff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
+main{width:min(100%,440px);border:1px solid #263958;border-radius:20px;padding:24px;background:#101b2e;box-shadow:0 18px 60px #0006}
+h1{margin:0 0 8px;font-size:24px}p{color:#bac7dc;line-height:1.5}
+label{display:block;margin:20px 0 8px;font-size:14px;color:#d9e4f5}
+input{width:100%;padding:14px;border:1px solid #435879;border-radius:12px;background:#080f1d;color:white;font-size:16px}
+button{width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:#6d55e8;color:white;font-size:16px;font-weight:700;cursor:pointer}
+#status{min-height:22px;font-size:13px;color:#b9c8df}
+small{color:#8fa1bd}
+</style>
+</head>
+<body>
+<main>
+<h1>Player 6 — Preview Lab</h1>
+<p>Player 6 is an independent copy of Player 5. Changes here are preview-only; production Player 5 is not linked to this test page.</p>
+<label for="videoId">YouTube video ID (11 characters)</label>
+<input id="videoId" inputmode="text" autocomplete="off" placeholder="Paste video ID here">
+<button id="openPlayer" type="button">Open Player 6</button>
+<p id="status" role="status" aria-live="polite"></p>
+<small>For a YouTube URL, the ID is the part after <b>v=</b> or after <b>youtu.be/</b>.</small>
+</main>
+<script src="assets/js/ej-player-6.js"></script>
+<script>
+const input=document.getElementById("videoId"),status=document.getElementById("status");
+document.getElementById("openPlayer").addEventListener("click",()=>{
+ const id=input.value.trim().replace(/^.*(?:v=|youtu\.be\/|embed\/|shorts\/)/,"").split(/[?&#/]/)[0];
+ if(!/^[\w-]{11}$/.test(id)){status.textContent="Valid 11-character YouTube video ID enter karein.";return}
+ status.textContent="";
+ window.EJPlayer6.open({videoId:id,title:"Player 6 Preview",subtitle:"EXAM JUNCTION — PLAYER 6"});
+});
+input.addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("openPlayer").click()});
+</script>
+</body>
+</html>
