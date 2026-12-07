@@ -1048,3 +1048,23 @@
   }
   .ejp4-overlay:not(.is-zoom) .ejp4-loading[role="alert"]::before{display:none!important}
 }
+
+
+/* Match the user's reference: larger centered navy disc and a clearly visible
+   gray ring with a purple rotating arc. Portrait preview only. */
+@media (orientation:portrait) and (max-width:600px){
+  .ejp4-overlay:not(.is-zoom) .ejp4-loading:not([role="alert"]){
+    width:76px!important;height:76px!important;
+    min-width:76px!important;max-width:76px!important;
+    border:1px solid #252b40!important;
+    border-radius:50%!important;
+    background:#101324!important;
+    box-shadow:0 4px 16px #0007,inset 0 1px 0 #ffffff08!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-loading:not([role="alert"]):not([hidden])::before{
+    width:44px!important;height:44px!important;flex:0 0 44px!important;
+    border:4px solid #77758d!important;
+    border-top-color:#7668ff!important;border-right-color:#7668ff!important;
+    animation:ejp4-spin .85s linear infinite!important;
+  }
+}
