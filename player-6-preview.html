@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#03050a">
+<title>EXAM JUNCTION Player 6 Preview</title>
+<link rel="stylesheet" href="assets/css/ej-player-6.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f5f7ff;font:16px Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:20px}
+main{width:min(100%,480px);background:#121a2b;border:1px solid #26334d;border-radius:18px;padding:22px;box-shadow:0 18px 50px #0005}
+h1{margin:0 0 8px;font-size:24px}p{color:#b8c4da;line-height:1.5;margin:0 0 18px}
+label{display:block;font-size:14px;margin-bottom:8px;color:#dbe4f7}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #34425e;background:#080d18;color:white;font-size:16px;margin-bottom:12px}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#635bff;color:white;font-size:16px;font-weight:700}
+small{display:block;margin-top:12px;color:#93a2bd;line-height:1.45}
+</style>
+</head>
+<body>
+<main>
+<h1>Player 6 — Preview</h1>
+<p>Player 6 is an isolated copy of Player 5. Enter a YouTube video ID to test it. Player 5 remains unchanged.</p>
+<form id="launch-form">
+<label for="video-id">YouTube Video ID</label>
+<input id="video-id" name="video-id" maxlength="11" autocomplete="off" placeholder="11-character video ID" required pattern="[A-Za-z0-9_-]{11}">
+<button type="submit">Open Player 6</button>
+</form>
+<small>Test only on this preview page. Video playback and availability are governed by YouTube.</small>
+</main>
+<script src="assets/js/ej-player-6.js"></script>
+<script>
+document.getElementById("launch-form").addEventListener("submit",function(e){
+ e.preventDefault();
+ const videoId=document.getElementById("video-id").value.trim();
+ if(!/^[\w-]{11}$/.test(videoId)){alert("Enter a valid 11-character YouTube video ID.");return}
+ window.EJPlayer6.open({videoId,title:"Player 6 Preview",subtitle:"EXAM JUNCTION"});
+});
+</script>
+</body>
+</html>
