@@ -1022,12 +1022,12 @@
 }
 
 
-/* Portrait center Play/Pause control: 70px with 40px icon; landscape unchanged. */
+/* Portrait center Play/Pause control: 71px with 40px icon; landscape unchanged. */
 @media (orientation:portrait) and (max-width:600px){
   .ejp4-overlay:not(.is-zoom) .ejp4-center-play{
     position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
     display:grid!important;place-items:center!important;box-sizing:border-box!important;
-    width:70px!important;height:70px!important;min-width:70px!important;min-height:70px!important;
+    width:71px!important;height:71px!important;min-width:71px!important;min-height:71px!important;
     border-radius:50%!important;border:1px solid #ffffff35!important;
     background:#171b25!important;color:#fff!important;font-size:40px!important;font-weight:800!important;
     line-height:1!important;padding:0!important;opacity:0!important;pointer-events:none!important;
