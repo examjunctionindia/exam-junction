@@ -630,7 +630,7 @@
   .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-title-main{font-size:17px!important;line-height:1.1!important}
   .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-title-sub{font-size:15px!important;line-height:1.1!important}
   .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-mode{align-self:flex-end!important;margin:0 0 2px!important;font-size:11px!important;padding:6px 10px!important}
-  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-close{width:76px!important;height:76px!important;min-width:76px!important;flex:0 0 76px!important}
+  .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-close{width:128px!important;height:128px!important;min-width:128px!important;flex:0 0 76px!important}
   .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-brand{width:88px!important;height:88px!important;min-width:88px!important;flex:0 0 88px!important;font-size:20px!important}
   .ejp4-overlay:not(.is-zoom) .ejp4-header .ejp4-headlink{width:84px!important;height:84px!important;min-width:84px!important;flex:0 0 84px!important;font-size:40px!important}
 
@@ -1050,8 +1050,8 @@
     box-shadow:0 5px 20px #0008!important;backdrop-filter:blur(5px)!important;
   }
   .ejp4-overlay:not(.is-zoom) .ejp4-loading:not([hidden])::before{
-    content:""!important;width:40px!important;height:40px!important;flex:0 0 40px!important;
-    border:5px solid #555568!important;border-top-color:#6558ed!important;
+    content:""!important;width:70px!important;height:70px!important;flex:0 0 70px!important;
+    border:8px solid #555568!important;border-top-color:#6558ed!important;
     border-right-color:#6558ed!important;border-radius:50%!important;
     animation:ejp4-spin .9s linear infinite!important;
   }
