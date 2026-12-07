@@ -977,10 +977,10 @@
 }
 
 
-/* Tap-to-cycle playback speed pill: enough room for 1.75x / 2x. */
+/* Tap-to-cycle playback speed pill: slightly smaller, still fits 1.75x / 2x. */
 @media (orientation:portrait) and (max-width:600px){
   .ejp4-overlay:not(.is-zoom) .ejp4-speed-pill{
-    width:48px!important;min-width:48px!important;height:28px!important;
-    padding:0 6px!important;font-size:12px!important;letter-spacing:0!important;
+    width:44px!important;min-width:44px!important;height:26px!important;
+    padding:0 5px!important;font-size:12px!important;letter-spacing:0!important;
   }
 }
