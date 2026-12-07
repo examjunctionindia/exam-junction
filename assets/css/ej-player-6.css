@@ -1061,3 +1061,120 @@
   .ejp6-overlay.is-landscape .ejp6-row [data-act="back"],
   .ejp6-overlay.is-landscape .ejp6-row [data-act="forward"]{font-size:13px!important}
 }
+
+
+/* Player 6 — fluid portrait fit by viewport size.
+   Portrait only; Player 6 landscape and zoom styles are excluded. */
+@media (orientation:portrait){
+  .ejp6-overlay:not(.is-zoom) .ejp6-header{
+    box-sizing:border-box!important;
+    width:100vw!important;
+    height:auto!important;min-height:clamp(76px,24vw,104px)!important;max-height:none!important;
+    padding:calc(clamp(7px,2.6vw,12px) + env(safe-area-inset-top,0px)) clamp(8px,3.2vw,16px) clamp(7px,2.6vw,12px)!important;
+    gap:clamp(4px,1.5vw,8px)!important;
+    overflow:visible!important;
+  }
+  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-close,
+  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-brand,
+  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-download,
+  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-headlink{
+    box-sizing:border-box!important;
+    width:clamp(36px,11vw,64px)!important;
+    height:clamp(36px,11vw,64px)!important;
+    min-width:clamp(36px,11vw,64px)!important;
+    flex:0 0 clamp(36px,11vw,64px)!important;
+  }
+  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-close{font-size:clamp(21px,6.5vw,30px)!important}
+  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-brand{font-size:clamp(13px,4.5vw,18px)!important}
+  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-title{
+    min-width:0!important;flex:1 1 0!important;width:auto!important;max-width:none!important;
+    gap:clamp(3px,1vw,5px)!important;overflow:hidden!important;
+  }
+  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-title-main{
+    font-size:clamp(12px,4vw,16px)!important;line-height:1.08!important;
+    min-width:0!important;max-width:100%!important;
+  }
+  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-title-subrow{
+    display:flex!important;align-items:center!important;gap:clamp(3px,1vw,6px)!important;min-width:0!important;
+  }
+  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-title-sub{
+    flex:1 1 auto!important;min-width:0!important;
+    font-size:clamp(10px,3.2vw,13px)!important;line-height:1.08!important;
+  }
+  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-mode{
+    flex:0 0 auto!important;max-width:34vw!important;
+    font-size:clamp(8px,2.7vw,10px)!important;
+    padding:clamp(3px,1vw,5px) clamp(4px,1.5vw,7px)!important;
+  }
+  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-download svg{
+    width:clamp(18px,6vw,28px)!important;height:clamp(18px,6vw,28px)!important;
+  }
+  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-header-menu{
+    top:calc(clamp(76px,24vw,104px) + env(safe-area-inset-top,0px))!important;
+    right:clamp(8px,3.2vw,16px)!important;
+    min-width:min(230px,calc(100vw - 16px))!important;
+    max-width:calc(100vw - 16px)!important;
+  }
+  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-header-menu button{
+    min-height:clamp(42px,13vw,56px)!important;
+    padding:0 clamp(12px,4vw,18px)!important;font-size:clamp(12px,3.6vw,15px)!important;
+  }
+
+  .ejp6-overlay:not(.is-landscape) .ejp6-controls{
+    box-sizing:border-box!important;width:100%!important;
+    padding-left:clamp(10px,3.8vw,18px)!important;
+    padding-right:clamp(10px,3.8vw,18px)!important;
+    padding-bottom:calc(clamp(10px,3vw,14px) + env(safe-area-inset-bottom,0px))!important;
+  }
+  .ejp6-overlay:not(.is-landscape) .ejp6-time{
+    column-gap:clamp(5px,2.2vw,10px)!important;
+    row-gap:clamp(7px,2.5vw,11px)!important;
+    font-size:clamp(12px,3.8vw,15px)!important;
+  }
+  .ejp6-overlay:not(.is-landscape) .ejp6-speed-pill{
+    width:clamp(46px,15vw,62px)!important;min-width:clamp(46px,15vw,62px)!important;
+    height:clamp(32px,10vw,40px)!important;padding:0 clamp(4px,1.6vw,7px)!important;
+    font-size:clamp(12px,3.8vw,15px)!important;border-radius:clamp(9px,3vw,13px)!important;
+  }
+  .ejp6-overlay:not(.is-landscape) .ejp6-seek{height:clamp(3px,1.1vw,5px)!important}
+  .ejp6-overlay:not(.is-landscape) .ejp6-seek::-webkit-slider-thumb{
+    width:clamp(16px,5.5vw,24px)!important;height:clamp(16px,5.5vw,24px)!important;
+  }
+  .ejp6-overlay:not(.is-landscape) .ejp6-seek::-moz-range-thumb{
+    width:clamp(16px,5.5vw,24px)!important;height:clamp(16px,5.5vw,24px)!important;
+  }
+  .ejp6-overlay:not(.is-landscape) .ejp6-row{
+    width:100%!important;gap:clamp(4px,1.8vw,8px)!important;justify-content:space-between!important;
+  }
+  .ejp6-overlay:not(.is-landscape) .ejp6-row button{
+    box-sizing:border-box!important;
+    flex:0 1 clamp(34px,10vw,52px)!important;
+    width:clamp(34px,10vw,52px)!important;min-width:0!important;max-width:clamp(34px,10vw,52px)!important;
+    height:clamp(34px,10vw,52px)!important;min-height:clamp(34px,10vw,52px)!important;
+    padding:0!important;border-radius:clamp(9px,3vw,15px)!important;
+    font-size:clamp(14px,4.4vw,20px)!important;
+  }
+  .ejp6-overlay:not(.is-landscape) .ejp6-row [data-act="back"],
+  .ejp6-overlay:not(.is-landscape) .ejp6-row [data-act="forward"]{
+    font-size:clamp(11px,3.4vw,14px)!important;
+  }
+}
+@media (orientation:portrait) and (max-height:620px){
+  .ejp6-overlay:not(.is-zoom) .ejp6-header{
+    min-height:clamp(68px,20vw,88px)!important;
+    padding-top:calc(5px + env(safe-area-inset-top,0px))!important;
+    padding-bottom:5px!important;
+  }
+  .ejp6-overlay:not(.is-zoom) .ejp6-header .ejp6-header-menu{
+    top:calc(clamp(68px,20vw,88px) + env(safe-area-inset-top,0px))!important;
+  }
+  .ejp6-overlay:not(.is-landscape) .ejp6-controls{
+    padding-top:8px!important;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;
+  }
+  .ejp6-overlay:not(.is-landscape) .ejp6-time{margin-bottom:8px!important;row-gap:7px!important}
+  .ejp6-overlay:not(.is-landscape) .ejp6-row button{
+    flex-basis:clamp(32px,8.5vw,44px)!important;
+    width:clamp(32px,8.5vw,44px)!important;max-width:clamp(32px,8.5vw,44px)!important;
+    height:clamp(32px,8.5vw,44px)!important;min-height:clamp(32px,8.5vw,44px)!important;
+  }
+}
