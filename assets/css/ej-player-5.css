@@ -1035,3 +1035,21 @@
 .ejp5-overlay .ejp5-start-play:active{transform:translate(-50%,-50%) scale(.94)}
 .ejp5-overlay .ejp5-start-play[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.ejp5-overlay .ejp5-start-play{transition:none!important}}
+
+
+/* Opening Play button: keep it above the iframe/shield and show only in portrait mode. */
+.ejp5-overlay .ejp5-stage>.ejp5-start-play{
+  position:absolute!important;z-index:50!important;left:50%!important;top:50%!important;
+  transform:translate(-50%,-50%)!important;pointer-events:auto!important;
+  display:grid!important;place-items:center!important;
+  width:74px!important;height:74px!important;min-width:74px!important;
+  margin:0!important;padding:0!important;border-radius:50%!important;
+  border:1px solid #7792ff!important;
+  background:linear-gradient(145deg,#5a70f4,#3525a4)!important;color:#fff!important;
+  box-shadow:0 8px 28px #0008,0 0 0 8px #6b63ff24,inset 0 1px 0 #ffffff35!important;
+  cursor:pointer!important;touch-action:manipulation!important;
+}
+.ejp5-overlay .ejp5-stage>.ejp5-start-play svg{width:40px!important;height:40px!important;display:block!important;margin-left:4px!important}
+.ejp5-overlay .ejp5-stage>.ejp5-start-play[hidden]{display:none!important}
+@media(orientation:landscape){.ejp5-overlay .ejp5-stage>.ejp5-start-play{display:none!important}}
+@media(prefers-reduced-motion:reduce){.ejp5-overlay .ejp5-stage>.ejp5-start-play{transition:none!important}}
