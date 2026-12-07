@@ -1104,3 +1104,20 @@
   }
   @keyframes ejp4-spin-center{to{transform:rotate(360deg)}}
 }
+
+
+/* The dark disc belongs to the loading indicator itself, so it appears and
+   disappears exactly with the spinner (never as a separate permanent layer). */
+@media (orientation:portrait) and (max-width:600px){
+  .ejp4-overlay:not(.is-zoom) .ejp4-loading[hidden]{
+    display:none!important;
+    visibility:hidden!important;
+    opacity:0!important;
+  }
+  .ejp4-overlay:not(.is-zoom) .ejp4-loading:not([hidden]){
+    background:#101324!important;
+    border-color:#252b40!important;
+    opacity:1!important;
+    visibility:visible!important;
+  }
+}
