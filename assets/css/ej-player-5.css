@@ -56,7 +56,7 @@
 /* Player 5: force the header and thumbnail backdrop above/beyond the video canvas. */
 .ejp5-overlay.is-zoom.is-landscape .ejp5-frame{background:transparent!important}
 .ejp5-overlay.is-zoom.is-landscape .ejp5-backdrop{z-index:0!important;display:block!important;opacity:1!important}
-.ejp5-overlay.is-zoom.is-landscape .ejp5-stage{}
+
 .ejp5-overlay.is-zoom.is-landscape .ejp5-header{position:absolute!important;display:flex!important;visibility:visible!important;opacity:1!important;z-index:20!important;top:0!important;left:0!important;right:0!important;height:58px!important;min-height:58px!important;padding:7px 12px!important;background:linear-gradient(#05070df5,#05070dc9)!important}
 .ejp5-overlay.is-zoom.is-landscape .ejp5-brand{display:grid!important;visibility:visible!important;opacity:1!important;z-index:21!important}
 .ejp5-overlay.is-zoom.is-landscape .ejp5-title{display:flex!important;visibility:visible!important;opacity:1!important;z-index:21!important}
@@ -69,8 +69,7 @@
 .ejp5-overlay.is-zoom.is-landscape .ejp5-header{display:none!important}
 .ejp5-overlay.is-zoom.is-landscape .ejp5-stage{bottom:88px!important;inset:0 0 88px!important}
 .ejp5-overlay.is-zoom.is-landscape .ejp5-frame{background:#000!important}
-.ejp5-overlay.is-zoom.is-landscape .ejp5-media{}
-.ejp5-overlay.is-zoom.is-landscape .ejp5-controls{}
+
 .ejp5-overlay.is-zoom.is-landscape .ejp5-row [data-act="close"]{font-size:21px!important;font-weight:700!important}
 
 /* Player 5 landscape: preserve the source video's 16:9 ratio without stretching or cropping. */
@@ -85,8 +84,6 @@
   height:min(calc(100dvh - 88px),calc(100vw*9/16))!important;
 }
 .ejp5-overlay.is-zoom.is-landscape .ejp5-video,
-.ejp5-overlay.is-zoom.is-landscape .ejp5-video iframe{
-}
 
 /* Player 5: block direct iframe interaction; playback is controlled only by EJ controls. */
 .ejp5-shield{position:absolute;inset:0;z-index:3;background:transparent;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
@@ -106,8 +103,6 @@
   height:min(calc(100dvh - 88px),calc(100vw*16/9))!important;max-height:calc(100dvh - 88px)!important;
 }
 .ejp5-overlay.is-zoom.is-landscape .ejp5-video,
-.ejp5-overlay.is-zoom.is-landscape .ejp5-video iframe{
-}
 
 /* Player 5: use the full landscape viewport height for the centered 9:16 video.
    Bottom EJ controls overlay the video area and auto-hide; they no longer reduce
@@ -117,11 +112,9 @@
   inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
   overflow:hidden!important;background:#000!important;
 }
-.ejp5-overlay.is-zoom.is-landscape .ejp5-media{
-}
+
 .ejp5-overlay.is-zoom.is-landscape .ejp5-video,
-.ejp5-overlay.is-zoom.is-landscape .ejp5-video iframe{
-}
+
 .ejp5-overlay.is-zoom.is-landscape .ejp5-controls{min-height:88px!important;
 }
 
@@ -139,10 +132,6 @@
   aspect-ratio:16/9!important;
 }
 .ejp5-overlay.is-zoom.is-landscape .ejp5-video,
-.ejp5-overlay.is-zoom.is-landscape .ejp5-video iframe{
-}
-.ejp5-overlay.is-zoom.is-landscape .ejp5-controls{
-}
 
 /* Player 5: portrait video stays upright in landscape; blurred thumbnail fills the side space. */
 .ejp5-overlay.is-zoom.is-landscape .ejp5-backdrop{
@@ -163,8 +152,6 @@
 .ejp5-overlay.is-zoom.is-landscape .ejp5-video iframe{
   min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;
 }
-.ejp5-overlay.is-zoom.is-landscape .ejp5-controls{
-}
 
 /* Player 5: crop only the center 38% band vertically.
    Keep portrait 9:16 proportions: 31% is clipped at the top
@@ -177,10 +164,6 @@
   width:147.9888dvh!important;height:263.1579dvh!important;
 }
 .ejp5-overlay.is-zoom.is-landscape .ejp5-video,
-.ejp5-overlay.is-zoom.is-landscape .ejp5-video iframe{
-}
-.ejp5-overlay.is-zoom.is-landscape .ejp5-controls{
-}
 
 /* Player 5 portrait trial: hide 30% of the video view at the top and bottom.
    Keep the existing portrait frame, screen area, sizing, and controls unchanged.
@@ -237,8 +220,7 @@
   display:block!important;
 }
 .ejp5-overlay.is-zoom.is-landscape .ejp5-video,
-.ejp5-overlay.is-zoom.is-landscape .ejp5-video iframe{
-}
+
 .ejp5-overlay.is-zoom.is-landscape .ejp5-controls{
   position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
   z-index:30!important;box-sizing:border-box!important;
@@ -290,8 +272,6 @@
   user-select:none!important;
   -webkit-user-select:none!important;
   -webkit-user-drag:none!important;
-}
-.ejp5-overlay.is-zoom.is-landscape .ejp5-media{
 }
 
 /* Player 5 FINAL LOCK: fixed crop viewport; hidden source edges can never enter view. */
@@ -507,8 +487,7 @@
   .ejp5-overlay:not(.is-zoom) .ejp5-header{padding-left:12px!important;padding-right:12px!important;gap:7px!important}
   .ejp5-overlay:not(.is-zoom) .ejp5-header .ejp5-close{width:40px!important;height:40px!important;min-width:40px!important;flex-basis:40px!important}
   .ejp5-overlay:not(.is-zoom) .ejp5-header .ejp5-brand{width:46px!important;height:46px!important;min-width:46px!important;flex-basis:46px!important}
-  .ejp5-overlay:not(.is-zoom) .ejp5-header .ejp5-title-main{}
-  .ejp5-overlay:not(.is-zoom) .ejp5-header .ejp5-title-sub{}
+
   .ejp5-overlay:not(.is-zoom) .ejp5-header .ejp5-mode{font-size:10px!important;}
   .ejp5-overlay:not(.is-zoom) .ejp5-header .ejp5-headlink{width:44px!important;height:44px!important;min-width:44px!important;flex-basis:44px!important}
   .ejp5-overlay:not(.is-zoom) .ejp5-controls{padding-left:14px!important;padding-right:14px!important}
