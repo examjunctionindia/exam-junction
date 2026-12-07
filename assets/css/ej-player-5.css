@@ -25,8 +25,6 @@
 @media(orientation:landscape){.ejp5-frame{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;aspect-ratio:auto}}
 @media(orientation:portrait){.ejp5-frame{width:min(100vw,56.25dvh);height:min(100dvh,177.7778vw)}}
 
-
-
 /* Player 5 landscape: centered full-canvas video, branded header and thumbnail backdrop. */
 .ejp5-overlay.is-zoom.is-landscape .ejp5-frame{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;aspect-ratio:auto}
 .ejp5-overlay.is-zoom.is-landscape .ejp5-header{top:0;left:0;right:0;height:58px;padding:7px 12px;gap:9px;background:linear-gradient(#05070df5,#05070dc9)}
@@ -75,7 +73,6 @@
 .ejp5-overlay.is-zoom.is-landscape .ejp5-controls{z-index:30!important}
 .ejp5-overlay.is-zoom.is-landscape .ejp5-row [data-act="close"]{font-size:21px!important;font-weight:700!important}
 
-
 /* Player 5 landscape: preserve the source video's 16:9 ratio without stretching or cropping. */
 .ejp5-overlay.is-zoom.is-landscape .ejp5-stage{
   top:0!important;right:0!important;bottom:88px!important;left:0!important;
@@ -97,11 +94,9 @@
   border:0!important;transform:none!important;
 }
 
-
 /* Player 5: block direct iframe interaction; playback is controlled only by EJ controls. */
 .ejp5-shield{position:absolute;inset:0;z-index:3;background:transparent;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none}
 .ejp5-video iframe{pointer-events:none!important}
-
 
 /* Player 5: keep the video portrait (9:16) when the device rotates to landscape.
    Fit the entire portrait frame in the available video stage; leave side bars,
@@ -125,7 +120,6 @@
   min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;
   border:0!important;transform:none!important;
 }
-
 
 /* Player 5: use the full landscape viewport height for the centered 9:16 video.
    Bottom EJ controls overlay the video area and auto-hide; they no longer reduce
@@ -153,7 +147,6 @@
   z-index:30!important;min-height:88px!important;box-sizing:border-box!important;
 }
 
-
 /* Player 5: fit the actual video across the landscape screen.
    Preserve the video aspect ratio; no crop or stretch. Controls overlay
    the bottom edge and continue to auto-hide. */
@@ -179,7 +172,6 @@
   position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;
   z-index:30!important;box-sizing:border-box!important;
 }
-
 
 /* Player 5: portrait video stays upright in landscape; blurred thumbnail fills the side space. */
 .ejp5-overlay.is-zoom.is-landscape .ejp5-backdrop{
@@ -209,7 +201,6 @@
   z-index:30!important;box-sizing:border-box!important;
 }
 
-
 /* Player 5: crop only the center 38% band vertically.
    Keep portrait 9:16 proportions: 31% is clipped at the top
    and 31% at the bottom of the source frame. */
@@ -236,7 +227,6 @@
   z-index:30!important;box-sizing:border-box!important;
 }
 
-
 /* Player 5 portrait trial: hide 30% of the video view at the top and bottom.
    Keep the existing portrait frame, screen area, sizing, and controls unchanged.
    This clips only the video layer; it does not scale or stretch the center band. */
@@ -245,7 +235,6 @@
     clip-path:inset(30% 0 30% 0)!important;
   }
 }
-
 
 /* Portrait crop trial: black fill instead of blurred imagery in the hidden bands. */
 @media (orientation:portrait){
@@ -260,7 +249,6 @@
 .ejp5-speed-option{width:100%;min-height:32px;padding:6px 12px;border:0;border-radius:8px;background:transparent;color:#f8fafc;text-align:left;font-size:13px}
 .ejp5-speed-option.is-active{background:#f27658;color:#160d0a;font-weight:800}
 .ejp5-row [data-act="speed"]{min-width:54px;font-size:12px;white-space:nowrap}
-
 
 /* Player 5: close control fixed at the upper-left; zoom control is icon-only. */
 .ejp5-overlay .ejp5-header{
@@ -278,12 +266,10 @@
 }
 .ejp5-row [data-act="zoom"]{min-width:34px!important;width:34px!important;padding:0!important;font-size:18px!important}
 
-
 /* Player 5: show the full central 50% video band, fitting it without extra crop. */
 .ejp5-overlay.is-zoom.is-landscape .ejp5-media{
   width:112.5dvh!important;height:200dvh!important;
 }
-
 
 /* Player 5: center the source's middle 50% and fit that band to the full
    landscape screen height. The 25% upper/lower source areas stay off-screen;
@@ -312,49 +298,41 @@
   z-index:30!important;box-sizing:border-box!important;
 }
 
-
 /* Player 5: modestly zoom the center video to reduce excess black bands
    above and below; keep the central focus centered and controls unchanged. */
 .ejp5-overlay.is-zoom.is-landscape .ejp5-media{
   width:129.375dvh!important;height:230dvh!important;
 }
 
-
 /* Player 5: small additional zoom to tighten the upper/lower black space. */
 .ejp5-overlay.is-zoom.is-landscape .ejp5-media{
   width:150dvh!important;height:266.6667dvh!important;
 }
-
 
 /* Player 5: requested slight landscape zoom increase to 155dvh. */
 .ejp5-overlay.is-zoom.is-landscape .ejp5-media{
   width:155dvh!important;height:275.5556dvh!important;
 }
 
-
 /* Player 5: requested landscape zoom increase to 158dvh. */
 .ejp5-overlay.is-zoom.is-landscape .ejp5-media{
   width:158dvh!important;height:280.8889dvh!important;
 }
-
 
 /* Player 5: requested landscape zoom increase to 161dvh. */
 .ejp5-overlay.is-zoom.is-landscape .ejp5-media{
   width:161dvh!important;height:286.2222dvh!important;
 }
 
-
 /* Player 5: requested landscape zoom increase to 164dvh. */
 .ejp5-overlay.is-zoom.is-landscape .ejp5-media{
   width:164dvh!important;height:291.5556dvh!important;
 }
 
-
 /* Player 5: requested landscape zoom increase to 165dvh. */
 .ejp5-overlay.is-zoom.is-landscape .ejp5-media{
   width:165dvh!important;height:293.3333dvh!important;
 }
-
 
 /* Player 5: lock the landscape media position and block user drag/pinch gestures. */
 .ejp5-overlay.is-zoom.is-landscape .ejp5-stage,
@@ -371,7 +349,6 @@
   left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;
   margin:0!important;transform:translate(-50%,-50%)!important;
 }
-
 
 /* Player 5 FINAL LOCK: fixed crop viewport; hidden source edges can never enter view. */
 .ejp5-overlay.is-zoom.is-landscape{
@@ -403,7 +380,6 @@
 .ejp5-overlay.is-zoom.is-landscape .ejp5-controls,
 .ejp5-overlay.is-zoom.is-landscape .ejp5-header{touch-action:manipulation!important}
 
-
 /* Player 5 FINAL LOCK: keep portrait and landscape viewports fixed; no user crop/drag/zoom of the media. */
 .ejp5-overlay{
   position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
@@ -434,7 +410,6 @@
   touch-action:manipulation!important;
 }
 
-
 /* Player 5: smoother control transitions and animated loading indicator. */
 .ejp5-overlay .ejp5-controls{will-change:opacity,transform;transition:opacity .28s cubic-bezier(.2,.75,.25,1),transform .28s cubic-bezier(.2,.75,.25,1)!important}
 .ejp5-overlay .ejp5-row button,.ejp5-overlay .ejp5-seek::-webkit-slider-thumb{transition:transform .16s ease,background-color .16s ease,opacity .16s ease}
@@ -446,7 +421,6 @@
 @keyframes ejp5-loading-in{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
 @media(prefers-reduced-motion:reduce){.ejp5-overlay .ejp5-controls,.ejp5-overlay .ejp5-row button,.ejp5-overlay .ejp5-loading{animation:none!important;transition:none!important}.ejp5-overlay .ejp5-loading:not([hidden])::before{animation:none!important;border-top-color:#f27658}}
 
-
 /* Player 5: speed and quality grouped inside the same settings menu. */
 .ejp5-menu-heading{padding:5px 10px 3px;color:#aebbd0;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .ejp5-menu-divider{height:1px;margin:5px 3px;background:#ffffff20}
@@ -456,7 +430,6 @@
 .ejp5-seek::-webkit-slider-thumb{transition:transform .12s ease,box-shadow .12s ease}
 .ejp5-seek:active::-webkit-slider-thumb{transform:scale(1.12)}
 
-
 /* Player 5 progress enhancement: readable floating seek-time preview. */
 .ejp5-time{position:relative!important}
 .ejp5-seek-preview{position:absolute;bottom:calc(100% + 7px);transform:translateX(-50%);min-width:44px;padding:5px 7px;border:1px solid #ffffff35;border-radius:7px;background:#111827ed;color:#fff;text-align:center;font-size:11px;font-variant-numeric:tabular-nums;box-shadow:0 4px 14px #0007;pointer-events:none;z-index:4}
@@ -464,11 +437,9 @@
 .ejp5-seek{touch-action:pan-x!important;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.ejp5-seek-preview{transition:none!important}}
 
-
 /* Player 5 touch seek: keep the range interaction isolated from browser gestures. */
 .ejp5-overlay .ejp5-seek{touch-action:none!important;user-select:none!important;-webkit-user-select:none!important;-webkit-tap-highlight-color:transparent}
 .ejp5-overlay .ejp5-seek-preview{user-select:none!important;-webkit-user-select:none!important}
-
 
 /* Player 5 controls polish: gentle settings-menu entrance and crisp focus/tap feedback.
    CSS-only; keeps control placement, timing, seek behavior, and locked video framing unchanged. */
@@ -495,7 +466,6 @@
   .ejp5-overlay .ejp5-speed-option{animation:none!important;transition:none!important}
 }
 
-
 /* Player 5 portrait branded header restored to the screenshot layout. */
 .ejp5-overlay .ejp5-header{box-sizing:border-box!important;min-height:82px!important;height:auto!important;padding:12px 14px!important;gap:8px!important;display:flex!important;align-items:center!important;visibility:visible!important;opacity:1!important;background:linear-gradient(#05070df5,#05070dca 78%,transparent)!important}
 .ejp5-overlay .ejp5-close{width:44px!important;height:44px!important;flex:0 0 44px!important;display:grid!important;place-items:center!important;font-size:25px!important;font-weight:500!important}
@@ -508,7 +478,6 @@
 .ejp5-overlay .ejp5-header-menu{position:absolute!important;top:70px!important;right:14px!important;z-index:40!important;padding:7px!important;border:1px solid #ffffff30!important;border-radius:12px!important;background:#111827!important;box-shadow:0 10px 28px #0008!important}
 .ejp5-overlay .ejp5-header-menu button{min-height:40px!important;padding:0 14px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#fff!important;font-size:13px!important;font-weight:700!important;white-space:nowrap!important}
 @media(max-width:380px){.ejp5-overlay .ejp5-header{gap:6px!important;padding-left:10px!important;padding-right:10px!important}.ejp5-overlay .ejp5-close{width:40px!important;height:40px!important;flex-basis:40px!important}.ejp5-overlay .ejp5-brand{width:44px!important;height:44px!important;flex-basis:44px!important}.ejp5-overlay .ejp5-title-main{font-size:13px!important}.ejp5-overlay .ejp5-title-sub{font-size:10px!important}.ejp5-overlay .ejp5-mode{font-size:9px!important;padding:4px 6px!important}.ejp5-overlay .ejp5-headlink{width:42px!important;height:42px!important;flex-basis:42px!important}}
-
 
 /* Player 5 portrait reference layout only.
    Landscape/zoom rules are intentionally left untouched. */
@@ -612,7 +581,6 @@
   .ejp5-overlay:not(.is-zoom) .ejp5-row [data-act="forward"]{font-size:15px!important}
 }
 
-
 /* Final portrait-only match to the user's reference screenshot.
    Do not alter landscape/zoom layout or video framing. */
 @media (orientation:portrait){
@@ -683,7 +651,6 @@
   .ejp5-overlay:not(.is-zoom) .ejp5-row button{flex-basis:64px!important;width:64px!important;height:64px!important;min-width:64px!important}
 }
 
-
 /* Match the compact 11:33:29 PM portrait playback controls.
    Landscape mode is excluded. */
 @media (orientation:portrait){
@@ -722,7 +689,6 @@
   }
 }
 
-
 /* Compact portrait header to match the 11:33:29 PM reference.
    Keep landscape and zoom header unchanged. */
 @media (orientation:portrait){
@@ -760,7 +726,6 @@
   .ejp5-overlay:not(.is-zoom) .ejp5-header .ejp5-brand{width:60px!important;height:60px!important;min-width:60px!important;flex-basis:60px!important}
   .ejp5-overlay:not(.is-zoom) .ejp5-header .ejp5-headlink{width:58px!important;height:58px!important;min-width:58px!important;flex-basis:58px!important}
 }
-
 
 /* Screenshot-matched portrait header: stacked lecture / site label, AUTO badge,
    download icon and overflow menu. Landscape stays untouched. */
@@ -837,7 +802,6 @@
   .ejp5-overlay:not(.is-zoom) .ejp5-header .ejp5-headlink{width:52px!important;height:52px!important;min-width:52px!important;flex-basis:52px!important;font-size:27px!important}
 }
 
-
 /* Final compact portrait header: preserve room for lecture + site name.
    Download button is rendered only when lecture permissions provide a valid URL. */
 @media (orientation:portrait) and (max-width:420px){
@@ -875,7 +839,6 @@
   border-radius:9px;background:#203c82;border:1px solid #6688ed;color:#fff;font-size:11px;font-weight:800;
 }
 
-
 /* Landscape Player 5: no header or reserved header space.
    Portrait header layout remains unchanged. */
 @media (orientation:landscape){
@@ -883,7 +846,6 @@
     display:none!important;
   }
 }
-
 
 /* Compact, bold elapsed/total time labels in portrait only. */
 @media (orientation:portrait){
@@ -894,14 +856,12 @@
   }
 }
 
-
 /* Portrait: compact playback-speed (1x) pill text. */
 @media (orientation:portrait){
   .ejp5-overlay:not(.is-zoom) .ejp5-speed-pill{
     font-size:13px!important;
   }
 }
-
 
 /* Portrait reference layout (mobile): compact header, time/speed row,
    separate seek row, and evenly sized bottom controls. Landscape is untouched. */
@@ -976,7 +936,6 @@
   .ejp5-overlay:not(.is-zoom) .ejp5-row [data-act="forward"]{font-size:13px!important}
 }
 
-
 /* Tap-to-cycle playback speed pill: one small size reduction. */
 @media (orientation:portrait) and (max-width:600px){
   .ejp5-overlay:not(.is-zoom) .ejp5-speed-pill{
@@ -984,7 +943,6 @@
     padding:0 4px!important;font-size:11px!important;letter-spacing:0!important;
   }
 }
-
 
 /* Portrait Player 5 controls: circular buttons and purple seek rail
    based on the supplied mobile reference. Landscape controls are untouched. */
