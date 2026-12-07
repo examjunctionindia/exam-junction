@@ -965,8 +965,6 @@
     grid-column:1/-1!important;grid-row:2!important;display:block!important;width:100%!important;min-width:0!important;flex:none!important;
     height:4px!important;margin:0!important;
   }
-  .ejp5-overlay:not(.is-zoom) .ejp5-seek::-webkit-slider-thumb{width:12px!important;height:12px!important}
-  .ejp5-overlay:not(.is-zoom) .ejp5-seek::-moz-range-thumb{width:12px!important;height:12px!important}
   .ejp5-overlay:not(.is-zoom) .ejp5-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important}
   .ejp5-overlay:not(.is-zoom) .ejp5-row button{
     box-sizing:border-box!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;max-width:40px!important;
@@ -1012,7 +1010,7 @@
   .ejp5-overlay:not(.is-zoom) .ejp5-seek::-webkit-slider-thumb{
     -webkit-appearance:none!important;width:10px!important;height:10px!important;
     border-radius:50%!important;background:#fff!important;border:0!important;
-    box-shadow:0 0 0 2px #6b63ff,0 0 0 4px #6b63ff24!important;
+    box-shadow:0 0 0 2px #6b63ff!important;
   }
   .ejp5-overlay:not(.is-zoom) .ejp5-seek::-moz-range-thumb{
     width:10px!important;height:10px!important;border-radius:50%!important;
@@ -1055,17 +1053,3 @@
 @media(prefers-reduced-motion:reduce){.ejp5-overlay .ejp5-stage>.ejp5-start-play{transition:none!important}}
 
 
-/* Final mobile portrait seek thumb sizing override. */
-@media (orientation:portrait) and (max-width:600px){
-  .ejp5-overlay:not(.is-zoom) input.ejp5-seek::-webkit-slider-thumb{
-    -webkit-appearance:none!important;appearance:none!important;
-    width:10px!important;height:10px!important;box-sizing:border-box!important;
-    border:0!important;border-radius:50%!important;background:#fff!important;
-    box-shadow:0 0 0 2px #6b63ff!important;
-  }
-  .ejp5-overlay:not(.is-zoom) input.ejp5-seek::-moz-range-thumb{
-    width:10px!important;height:10px!important;box-sizing:border-box!important;
-    border:0!important;border-radius:50%!important;background:#fff!important;
-    box-shadow:0 0 0 2px #6b63ff!important;
-  }
-}
