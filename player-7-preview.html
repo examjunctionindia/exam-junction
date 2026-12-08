@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b55">
+<title>Player 7 Preview | EXAM JUNCTION</title>
+<link rel="stylesheet" href="assets/css/ej-player-7.css?v=player7-copy-pre-8pm-1">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f5f7fb;color:#17243a;font:16px Arial,sans-serif;display:grid;place-items:center;padding:20px}
+main{width:min(100%,480px);background:#fff;border:1px solid #e6ebf2;border-radius:18px;padding:24px}
+h1{margin:0 0 8px;color:#173b73}p{color:#718096;line-height:1.55}
+label{display:block;margin:18px 0 7px;font-weight:700}
+input{width:100%;padding:13px;border:1px solid #d8e2f0;border-radius:10px;font:inherit}
+button,a{display:inline-flex;align-items:center;justify-content:center;margin-top:14px;padding:13px 18px;border:0;border-radius:11px;background:#173b73;color:#fff;text-decoration:none;font-weight:700;cursor:pointer}
+.note{font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Player 7 Preview</h1>
+<p>Player 7 is an isolated copy of Player 5 as it existed before 8:00 PM IST on 7 December 2026. Player 5 and Players 1–6 remain unchanged.</p>
+<form id="p7form">
+<label for="p7video">YouTube Video ID</label>
+<input id="p7video" name="video" inputmode="text" autocomplete="off" maxlength="11" pattern="[A-Za-z0-9_-]{11}" placeholder="Enter 11-character video ID" required>
+<button type="submit">▶ Test Player 7</button>
+</form>
+<p class="note">To test a lecture from the website, open a batch lecture and select “Player 7 · Preview”.</p>
+</main>
+<script src="assets/js/ej-player-7.js?v=player7-copy-pre-8pm-1"></script>
+<script>
+document.getElementById("p7form").addEventListener("submit",function(e){e.preventDefault();const videoId=document.getElementById("p7video").value.trim();if(!/^[\w-]{11}$/.test(videoId)){alert("Valid 11-character YouTube video ID enter karein.");return;}if(window.EJPlayer7){window.EJPlayer7.open({videoId,title:"Player 7 Preview",subtitle:"EXAM JUNCTION",triggerElement:this.querySelector("button")});}else alert("Player 7 load nahi hua. Page refresh karke dobara try karein.");});
+</script>
+</body>
+</html>
