@@ -1,0 +1,391 @@
+if(isYouTube&&youtubeVideoId){const watch7=document.createElement("button");watch7.className="btn";watch7.type="button";watch7.textContent="▶ Player 7 · Preview";watch7.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();if(window.EJPlayer7){const p7DownloadAllowed=getDownloadAllowed(lecture);const p7DownloadUrl=safeUrl(lecture.download_url)||(directVideo?raw:"");window.EJPlayer7.open({videoId:youtubeVideoId,title:lecture.title||"Video Lecture",subtitle:lecture.teacher_name||batch.platform_name||"EXAM JUNCTION",triggerElement:watch7,downloadAllowed:p7DownloadAllowed&&!!p7DownloadUrl,downloadUrl:p7DownloadUrl});}else{alert("Player 7 load nahi hua. Page refresh karke dobara try karein.");}});actions.append(watch7);}<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b55"><title>Batch | EXAM JUNCTION</title><link rel="stylesheet" href="assets/css/style.css"><link rel="stylesheet" href="assets/css/ej-custom-player.css?v=20261204-1030pm"><link rel="stylesheet" href="assets/css/ej-secure-player-2.css?v=20261205-royal-progress-fullscreen-8"><link rel="stylesheet" href="assets/css/ej-player-3.css?v=20261206-auto-rotate-bottom-controls-1"><link rel="stylesheet" href="assets/css/ej-player-4.css?v=player4-smooth-progress-seek-1">
+<link rel="stylesheet" href="assets/css/ej-player-5.css?v=player5-copy-before-8am-1">
+<link rel="stylesheet" href="assets/css/ej-player-7.css?v=player7-copy-pre-8pm-1"><link rel="stylesheet" href="assets/css/ej-player-6.css?v=player6-preview-batch-1"><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#17243a;font-family:Arial,sans-serif}.app{max-width:760px;min-height:100vh;margin:auto;padding-bottom:35px}header{padding:16px;background:white;border-bottom:1px solid #e6ebf2;display:flex;justify-content:space-between;align-items:center;gap:12px}.header-left{display:flex;align-items:center;gap:12px;min-width:0}.brand{font-weight:900;color:#173b73;text-decoration:none}.batch-notifications-link{position:relative;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid #e6ebf2;border-radius:14px;background-color:#eab308;color:#173b73;text-decoration:none;font-size:25px;flex-shrink:0;transition:background-color .15s ease}.batch-notifications-link.is-new{background-color:#e53935!important;border-color:#e53935!important;color:#fff!important}.batch-notifications-link.is-old{background-color:#16a34a!important;border-color:#16a34a!important;color:#fff!important}.batch-notifications-link.is-empty{background-color:#eab308!important;border-color:#eab308!important;color:#173b73!important}.notification-dot{display:none!important}.back{padding:10px 12px;border:1px solid #e6ebf2;border-radius:10px;background:white}main{padding:20px 16px}h1,h2,h3{color:#10274c}.muted{color:#718096;line-height:1.65;font-size:14px}.panel,.chapter,.notice{background:white;border:1px solid #e6ebf2;border-radius:15px;padding:16px;margin:14px 0}.btn{display:inline-block;border:0;border-radius:10px;padding:12px 15px;background:#173b73;color:white;font-weight:bold;text-decoration:none;cursor:pointer}.lecture,.note{padding:12px 0;border-top:1px solid #edf0f5}.viewer{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#101b35}.pdf{width:100%;height:70vh;border:0;background:#eee}.lesson{background:#f4faf9;border:1px solid #dbeeea;border-radius:14px;padding:14px;margin:12px 0}.lesson-title{font-size:17px;margin:4px 0 10px}.lecture-accordion{padding:0;overflow:hidden}.lecture-accordion>summary{list-style:none;cursor:pointer;padding:14px;margin:0;font-weight:800;display:flex;justify-content:space-between;gap:10px}.lecture-accordion>summary::-webkit-details-marker{display:none}.lecture-accordion>summary:after{content:"＋";color:#376bc0}.lecture-accordion[open]>summary:after{content:"−"}.lecture-content{padding:0 14px 14px}.chapter{padding:0;overflow:hidden}.chapter summary{cursor:pointer;list-style:none;padding:16px;font-weight:800;color:#10274c;display:flex;align-items:center;justify-content:space-between;gap:12px}.chapter summary::-webkit-details-marker{display:none}.chapter summary:after{content:"＋";font-size:20px;color:#376bc0}.chapter[open] summary:after{content:"−"}.chapter .chapter-inner{padding:0 16px 16px}.chapter h2{margin-top:0}.chapter-notes{background:#f8fbff;border-radius:12px;padding:12px;margin-top:12px}.simple-search{width:100%;padding:12px 14px;border:1px solid #d8e2f0;border-radius:10px;font-size:15px;margin:8px 0 12px}.announcement{background:#fff;border:1px solid #e6ebf2;border-radius:12px;padding:13px;margin:10px 0}.announcement-date{font-size:12px;color:#718096;margin-top:8px}.chapter[hidden]{display:none!important}.fallback-box{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px;margin:10px 0}.pdf-fullscreen:fullscreen .pdf{height:calc(100vh - 65px)}.media-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.media-actions button{border:0;border-radius:10px;padding:11px 14px;background:#173b73;color:white;font-weight:700}.media-actions a{display:inline-block}.media-fullscreen:fullscreen,.media-fullscreen:-webkit-full-screen{position:fixed!important;inset:0!important;z-index:2147483647!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#000!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;overflow:hidden!important}.media-fullscreen:fullscreen .viewer,.media-fullscreen:-webkit-full-screen .viewer{display:block!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-height:none!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important;object-fit:contain!important;flex:1 1 auto!important}.media-fullscreen:fullscreen .media-loading,.media-fullscreen:fullscreen .fallback-box,.media-fullscreen:-webkit-full-screen .media-loading,.media-fullscreen:-webkit-full-screen .fallback-box{position:absolute;left:12px;right:12px;bottom:12px;z-index:2}.media-fullscreen:fullscreen .media-actions,.media-fullscreen:-webkit-full-screen .media-actions{display:none!important}.pdf-fullscreen:fullscreen{background:#101b35;padding:8px}.pdf-fullscreen:fullscreen .pdf{height:calc(100vh - 65px)}.hidden{display:none!important}
+</style></head><body><div class="app"><header><div class="header-left"><a class="brand" href="index.html">← EXAM JUNCTION</a><a class="batch-notifications-link" id="batchNotificationsLink" href="notifications.html" aria-label="Batch notifications" title="Batch notifications">🔔<span class="notification-dot is-empty" id="batchNotificationDot" title="No batch notifications" aria-label="No batch notifications"></span></a></div><a href="login.html">Login</a></header><main><div id="status" class="notice">Batch load ho raha hai…</div><section id="content" class="hidden"><div class="panel"><img id="batchThumbnail" class="hidden" alt="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#f2f6fc;border-radius:12px;margin:0 0 14px"><h1 id="title"></h1><p id="description" class="muted hidden"></p><div id="meta" class="muted"></div></div><div id="access-panel" class="panel hidden"></div><div id="chapters"></div></section></main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/config.js"></script><script src="assets/js/common.js"></script><script src="assets/js/ej-custom-player.js?v=20261204-1030pm"></script><script src="assets/js/ej-secure-player-2.js?v=20261205-royal-progress-fullscreen-8"></script><script src="assets/js/ej-player-3.js?v=20261206-tap-controls-auto-hide-4"></script><script src="assets/js/ej-player-4.js?v=player4-time-format-hours-1"></script>
+<script src="assets/js/ej-player-5.js?v=player5-bg-pause-2026-12-07"></script>
+<script src="assets/js/ej-player-7.js?v=player7-copy-pre-8pm-1"></script><script src="assets/js/ej-player-6.js?v=player6-preview-batch-1"></script><script>
+(async()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const status=$("status"),content=$("content");
+const clientReady=await window.EXAM_JUNCTION.init();
+if(!clientReady){status.textContent="Connection unavailable. Internet check karke refresh karein.";return}
+const db=window.EXAM_JUNCTION.supabase;
+const id=new URLSearchParams(location.search).get("id");
+if(!id){status.textContent="Batch ID nahi mila. Home se batch open karein.";return}
+$("batchNotificationsLink").href="notifications.html?batch_id="+encodeURIComponent(id);
+const safeUrl=value=>{try{const u=new URL(String(value||""));return u.protocol==="https:"&&u.hostname&&!["localhost","127.0.0.1"].includes(u.hostname.toLowerCase())?u.href:null}catch(_){return null}};
+const getDownloadAllowed=item=>{
+  const mode=item.download_permission_mode||(item.download_allowed===true?"allow":"inherit");
+  if(mode==="allow")return true;
+  if(mode==="deny")return false;
+  return batch.default_download_allowed===true;
+};
+const canShowOriginal=item=>batch.access_type!=="restricted" || (batch.restricted_original_link_allowed===true && item.original_link_allowed===true);
+function googlePdfUrls(raw){
+  let view=safeUrl(raw),original=view,download=view;
+  if(!view)return {view:null,original:null,download:null};
+  try{
+    const u=new URL(view);
+    if(u.hostname==="drive.google.com"){
+      let m=u.pathname.match(/\/file\/d\/([^/]+)/);
+      if(!m&&u.pathname==="/open"&&u.searchParams.get("id"))m=[null,u.searchParams.get("id")];
+      if(m&&m[1]){view="https://drive.google.com/file/d/"+encodeURIComponent(m[1])+"/preview";original="https://drive.google.com/file/d/"+encodeURIComponent(m[1])+"/view";download="https://drive.google.com/uc?export=download&id="+encodeURIComponent(m[1]);}
+    }else if(u.hostname==="docs.google.com"){
+      original=u.origin+u.pathname.replace(/\/edit.*$/,"/edit");
+      view=u.origin+u.pathname.replace(/\/edit.*$/,"/preview");
+      download=u.origin+u.pathname.replace(/\/edit.*$/,"/export?format=pdf");
+    }
+  }catch(_){}
+  return {view,original,download};
+}
+async function resolveNoteUrl(note,{download=false,original=false}={}){
+  if(note.storage_bucket==="ej-private-content"&&note.storage_path){
+    const options=download?{download:(note.title||"notes")+".pdf"}:undefined;
+    const {data,error}=await db.storage.from("ej-private-content").createSignedUrl(note.storage_path,300,options);
+    if(error||!data?.signedUrl)throw error||new Error("Secure PDF link nahi mila.");
+    return data.signedUrl;
+  }
+  const raw=safeUrl(note.storage_path||"");
+  if(!raw)throw new Error("Valid HTTPS PDF link available nahi hai.");
+  const urls=googlePdfUrls(raw);
+  if(download)return safeUrl(note.download_url||"")||urls.download||raw;
+  return original?(urls.original||raw):(urls.view||raw);
+}
+function makeNoteRow(note){
+  const row=document.createElement("div");row.className="note";row.dataset.noteId=note.id;row.dataset.noteSearch=(note.title||"").toLowerCase();
+  const title=document.createElement("div");title.style.fontWeight="700";title.textContent=note.title||"Notes";row.append(title);
+  const isPrivate=note.storage_bucket==="ej-private-content"&&!!note.storage_path;
+  const raw=safeUrl(note.storage_path||"");
+  if(!isPrivate&&!raw){const p=document.createElement("p");p.className="muted";p.textContent="PDF link available nahi hai. Admin se contact karein.";row.append(p);return row}
+  const actions=document.createElement("div");actions.className="media-actions";
+  const view=document.createElement("button");view.className="btn";view.type="button";view.textContent="📖 View PDF";actions.append(view);
+  const wrap=document.createElement("div");wrap.className="pdf-fullscreen hidden";
+  const frame=document.createElement("iframe");frame.className="pdf";frame.title=note.title||"Notes PDF";frame.loading="lazy";frame.allow="fullscreen";wrap.append(frame);
+  // Keep recovery actions available: cross-origin PDF viewers can fire iframe load on provider error pages.
+  const fallback=document.createElement("div");fallback.className="fallback-box";fallback.append(document.createTextNode("PDF nahi khul raha? Retry karein ya allowed original link kholein. "));
+  const retry=document.createElement("button");retry.className="btn";retry.type="button";retry.textContent="↻ Retry";
+  retry.addEventListener("click",async()=>{try{frame.src=await resolveNoteUrl(note)}catch(e){console.error("PDF retry error",e)}});
+  fallback.append(retry);
+  if(canShowOriginal(note)){
+    const original=document.createElement("button");original.className="btn";original.type="button";original.textContent="↗ Open Original Link";
+    original.addEventListener("click",async()=>{try{const url=await resolveNoteUrl(note,{original:true});window.open(url,"_blank","noopener,noreferrer")}catch(e){alert("Original link available nahi hai.");console.error("Original notes link error",e)}});
+    fallback.append(original);
+  }
+  wrap.append(fallback);
+  view.addEventListener("click",async()=>{wrap.classList.remove("hidden");wrap.scrollIntoView({behavior:"smooth",block:"nearest"});try{frame.src=await resolveNoteUrl(note)}catch(e){console.error("PDF open error",e)}});
+  const downloadAllowed=getDownloadAllowed(note);
+  if(downloadAllowed&&(note.download_url||isPrivate||raw)){
+    const dl=document.createElement("button");dl.className="btn";dl.type="button";dl.textContent="⬇ Download";
+    dl.addEventListener("click",async()=>{try{const url=await resolveNoteUrl(note,{download:true});window.open(url,"_blank","noopener,noreferrer")}catch(e){alert("Download available nahi hai.");console.error("Notes download error",e)}});
+    actions.append(dl);
+  }
+  row.append(actions,wrap);return row;
+}
+const [batchResult,userResult]=await Promise.all([
+  db.from("batches").select("id,title,description,show_description,platform_name,access_type,is_published,thumbnail_url,show_content_counts,chapter_search_enabled,announcement_search_enabled,default_download_allowed,restricted_original_link_allowed,published_at").eq("id",id).eq("is_published",true).maybeSingle(),
+  db.auth.getUser()
+]);
+if(batchResult.error){status.textContent="Batch load nahi ho paya. Dobara refresh karein.";console.error("Batch load error",batchResult.error);return}
+const batch=batchResult.data;
+if(!batch){status.textContent="Batch nahi mila ya abhi publish nahi hai.";return}
+$("title").textContent=batch.title||"Maths Batch";
+$("description").textContent=batch.description||"";
+$("description").hidden=!(batch.show_description===true&&batch.description);
+$("meta").textContent=(batch.platform_name?"Teacher: "+batch.platform_name+" • ":"")+(batch.access_type==="free"?"Free batch":"Selected students only");
+const thumbnail=safeUrl(batch.thumbnail_url||"");if(thumbnail){$("batchThumbnail").src=thumbnail;$("batchThumbnail").alt=(batch.title||"Batch")+" thumbnail";$("batchThumbnail").classList.remove("hidden");$("batchThumbnail").onerror=()=>{$("batchThumbnail").classList.add("hidden")}}
+content.classList.remove("hidden");status.classList.add("hidden");
+const user=userResult?.data?.user||null;
+let allowed=batch.access_type==="free";
+if(batch.access_type==="restricted"&&user){
+ const {data:grant,error}=await db.from("batch_access").select("id").eq("batch_id",id).eq("student_id",user.id).maybeSingle();
+ if(error)console.warn("Access check failed",error);allowed=!!grant;
+}
+if(!allowed){
+ const panel=$("access-panel");panel.classList.remove("hidden");
+ panel.innerHTML='<h2>🔒 Access required</h2><p class="muted">'+(user?'Is batch ke liye access request bhejein. Admin approve karega.':'Restricted batch ke liye login karke request bhejna zaroori hai.')+'</p>'+(user?'<label for="requestReason">Request reason (optional)</label><textarea id="requestReason" maxlength="300" rows="3" placeholder="Agar chahein to chhota sa reason likhein"></textarea>':'')+'<button class="btn" id="request">'+(user?'Request Access':'Login to Access')+'</button>';
+ $("request").onclick=async()=>{
+  if(!user){location.href="login.html?next="+encodeURIComponent("batch-detail.html?id="+id);return}
+  const button=$("request");button.disabled=true;
+  try{
+   const {data:existing,error:ee}=await db.from("batch_join_requests").select("id,status").eq("batch_id",id).eq("student_id",user.id).maybeSingle();
+   if(ee)throw ee;
+   const reason=String($("requestReason")?.value||"").trim().slice(0,300);
+   if(existing){
+    if(existing.status==="pending"){alert("Aapki request pehle se pending hai. Admin approval ka wait karein.");button.textContent="Request Pending";return}
+    const {data:grant,error:grantError}=await db.from("batch_access").select("id").eq("batch_id",id).eq("student_id",user.id).maybeSingle();
+    if(grantError)throw grantError;
+    if(grant){alert("Aapko is batch ka access pehle se mila hua hai.");button.textContent="Access Granted";return}
+    const {error:updateError}=await db.from("batch_join_requests").update({status:"pending",request_reason:reason||null,created_at:new Date().toISOString()}).eq("id",existing.id).eq("status",existing.status);
+    if(updateError)throw updateError;
+   }else{
+    const {error:insertError}=await db.from("batch_join_requests").insert({batch_id:id,student_id:user.id,status:"pending",request_reason:reason||null});
+    if(insertError)throw insertError;
+   }
+   alert(existing?"Access revoke ho chuka tha. Nayi request bhej di gayi; admin approval ka wait karein.":"Request bhej di gayi. Admin approval ka wait karein.");button.textContent="Request Pending";
+  }catch(error){alert("Request nahi bhej paaye. Internet ya permission check karke retry karein.");console.error("Batch request failed",error);button.disabled=false}
+ };
+ return;
+}
+const dotQuery=db.from("notifications").select("id,published_at,created_at,expires_at").eq("batch_id",id).eq("is_published",true).order("published_at",{ascending:false}).limit(100);
+if(user)dotQuery.or("recipient_id.is.null,recipient_id.eq."+user.id);else dotQuery.is("recipient_id",null);
+const {data:dotRows,error:dotError}=await dotQuery;
+if(dotError)console.warn("Batch notification indicator unavailable",dotError);
+const activeDotRows=(dotRows||[]).filter(n=>!n.expires_at||Date.parse(n.expires_at)>Date.now());
+const icon=$("batchNotificationsLink");
+const dot=$("batchNotificationDot");
+icon.classList.remove("is-new","is-old","is-empty");
+dot.classList.remove("is-new","is-old","is-empty");
+if(activeDotRows.length){
+ const cutoff=Date.now()-24*60*60*1000;
+ const hasNew=activeDotRows.some(n=>{const t=Date.parse(n.published_at||n.created_at||"");return Number.isFinite(t)&&t>=cutoff});
+ const state=hasNew?"is-new":"is-old";
+ icon.classList.add(state);
+ icon.title=hasNew?"New batch notifications":"Older batch notifications";
+ icon.setAttribute("aria-label",hasNew?"New batch notifications":"Older batch notifications");
+}else{
+ icon.classList.add("is-empty");
+ icon.title="No batch notifications";
+ icon.setAttribute("aria-label","No batch notifications");
+}
+dot.hidden=true;
+const chaptersRoot=$("chapters");
+async function fetchAllRows(makeQuery,pageSize=500){
+ const rows=[];
+ for(let from=0;;from+=pageSize){
+  const {data,error}=await makeQuery().range(from,from+pageSize-1);
+  if(error)throw error;
+  const page=data||[];rows.push(...page);
+  if(page.length<pageSize)break;
+ }
+ return rows;
+}
+
+
+/* Batch announcements are shown only in this batch's Notifications page,
+   opened from the bell above; do not duplicate them on the batch details page. */
+const chapterSearch=batch.chapter_search_enabled===true?document.createElement("input"):null;
+if(chapterSearch){chapterSearch.type="search";chapterSearch.className="simple-search";chapterSearch.placeholder="Search chapters or lectures";chapterSearch.setAttribute("aria-label","Search chapters or lectures");chaptersRoot.before(chapterSearch)}
+let chapters;
+try{
+ chapters=await fetchAllRows(()=>db.from("chapters").select("id,title,position,created_at,is_published").eq("batch_id",id).eq("is_published",true).order("position",{ascending:true}).order("created_at",{ascending:true}).order("id",{ascending:true}));
+}catch(error){const p=document.createElement("p");p.className="notice";p.textContent="Chapters load nahi ho paaye. Dobara refresh karein.";chaptersRoot.append(p);console.error("Chapter pagination error",error);return}
+// Show actual published counts only after the batch access check above has succeeded.
+if(batch.show_content_counts===true){
+ let lectureCount=0,countAvailable=true;
+ if(chapters.length){
+  try{
+   for(let i=0;i<chapters.length;i+=100){
+    const ids=chapters.slice(i,i+100).map(ch=>ch.id);
+    const {count,error}=await db.from("lectures").select("id",{count:"exact",head:true}).in("chapter_id",ids).eq("is_published",true);
+    if(error)throw error;
+    lectureCount+=Number(count||0);
+   }
+  }catch(error){countAvailable=false;console.warn("Published lecture count unavailable",error);}
+ }
+ if(countAvailable){
+  const countText=document.createElement("span");countText.className="batch-content-counts";
+  countText.textContent=" · "+chapters.length+" Chapters · "+lectureCount+" Lectures";
+  $("meta").append(countText);
+ }
+}
+if(!chapters.length){const p=document.createElement("p");p.className="notice";p.textContent="Abhi published chapters available nahi hain.";chaptersRoot.append(p);return}
+// Lazy-load chapter lectures and notes only when a chapter is opened.
+const allLectures=[],chapterElements=new Map(),chapterLoadState=new Map();
+for(let chapterIndex=0;chapterIndex<chapters.length;chapterIndex++){
+ const chapter=chapters[chapterIndex],chapterNumber=String(chapterIndex+1).padStart(2,"0");
+ const section=document.createElement("details");section.className="chapter";section.dataset.chapterId=chapter.id;section.dataset.chapterSearch=("chapter "+chapterNumber+" "+(chapter.title||"")).toLowerCase();section.open=chapterIndex===0;
+ const heading=document.createElement("summary");heading.textContent="Chapter "+chapterNumber+" — "+(chapter.title||"Chapter");section.append(heading);
+ const inner=document.createElement("div");inner.className="chapter-inner";section.append(inner);chaptersRoot.append(section);chapterElements.set(chapter.id,section);
+ section.addEventListener("toggle",()=>{if(section.open)loadChapterContent(chapterIndex)});
+}
+function sortContentRows(rows){return rows.sort((a,b)=>(Number(a.position)||0)-(Number(b.position)||0)||String(a.created_at||"").localeCompare(String(b.created_at||""))||String(a.id).localeCompare(String(b.id)))}
+function rebuildLectureNavigation(){
+ allLectures.sort((a,b)=>a.chapterIndex-b.chapterIndex||a.lectureIndex-b.lectureIndex);
+ allLectures.forEach((item,index)=>{const body=item.row.querySelector(".lecture-content");body.querySelectorAll(".lecture-navigation").forEach(el=>el.remove());const nav=document.createElement("div");nav.className="media-actions lecture-navigation";
+ if(index>0){const prev=document.createElement("button");prev.className="btn";prev.type="button";prev.textContent="← Previous Lecture";prev.addEventListener("click",()=>{if(index>0)focusLecture(index-1)});nav.append(prev)}
+ if(index<allLectures.length-1){const next=document.createElement("button");next.className="btn";next.type="button";next.textContent=allLectures[index+1].chapterId!==item.chapterId?"Next Chapter →":"Next Lecture →";next.addEventListener("click",()=>focusLecture(index+1));nav.append(next)}
+ else if(item.chapterIndex<chapters.length-1){const next=document.createElement("button");next.className="btn";next.type="button";next.textContent="Next Chapter →";next.addEventListener("click",async()=>{await loadChapterContent(item.chapterIndex+1);const first=allLectures.findIndex(x=>x.chapterIndex===item.chapterIndex+1);if(first>=0)focusLecture(first)});nav.append(next)}
+ if(item.lectureIndex===0&&item.chapterIndex>0){const prev=document.createElement("button");prev.className="btn";prev.type="button";prev.textContent="← Previous Chapter";prev.addEventListener("click",async()=>{await loadChapterContent(item.chapterIndex-1);const previous=allLectures.reduce((found,x,i)=>x.chapterIndex===item.chapterIndex-1?i:found,-1);if(previous>=0)focusLecture(previous)});nav.prepend(prev)}
+ if(nav.childElementCount)body.append(nav)});
+}
+async function loadChapterContent(chapterIndex){
+ const chapter=chapters[chapterIndex];if(!chapter)return;
+ const state=chapterLoadState.get(chapter.id);if(state==="loaded")return;if(state&&typeof state.then==="function")return state;
+ const section=chapterElements.get(chapter.id),inner=section.querySelector(".chapter-inner"),heading=section.querySelector("summary"),chapterNumber=String(chapterIndex+1).padStart(2,"0");
+ const task=(async()=>{inner.replaceChildren();const loading=document.createElement("p");loading.className="muted";loading.textContent="Lectures aur notes load ho rahe hain…";inner.append(loading);
+ try{
+  const [lectures,notes]=await Promise.all([
+   fetchAllRows(()=>db.from("lectures").select("id,chapter_id,title,youtube_url,position,teacher_name,download_url,download_allowed,download_permission_mode,original_link_allowed,is_published,published_at,created_at").eq("chapter_id",chapter.id).eq("is_published",true).order("position",{ascending:true}).order("created_at",{ascending:true}).order("id",{ascending:true})),
+   fetchAllRows(()=>db.from("chapter_notes").select("id,chapter_id,lecture_id,title,storage_path,storage_bucket,download_url,download_allowed,download_permission_mode,original_link_allowed,position,is_published,created_at").eq("chapter_id",chapter.id).eq("is_published",true).order("position",{ascending:true}).order("created_at",{ascending:true}).order("id",{ascending:true}))
+  ]);
+  sortContentRows(lectures);sortContentRows(notes);inner.replaceChildren();
+ const chapterNotes=notes.filter(n=>!n.lecture_id);
+ heading.textContent="Chapter "+chapterNumber+" — "+(chapter.title||"Chapter")+(chapterNotes.length?" · Notes available":"")+(batch.show_content_counts===true?" ("+lectures.length+" lectures)":"");
+ if(!lectures.length){const p=document.createElement("p");p.className="muted";p.textContent="Abhi published lectures available nahi hain.";inner.append(p)}
+ for(let lectureIndex=0;lectureIndex<lectures.length;lectureIndex++){
+  const lecture=lectures[lectureIndex];const lectureNumber=String(lectureIndex+1).padStart(2,"0");
+  const row=document.createElement("details");row.className="lecture lesson lecture-accordion";row.dataset.lectureId=lecture.id;row.dataset.chapterId=chapter.id;row.dataset.lectureSearch=("lecture "+lectureNumber+" "+(lecture.title||"Lecture")).toLowerCase();
+  const h=document.createElement("summary");h.className="lesson-title";h.textContent="Lecture "+lectureNumber+" — "+(lecture.title||"Lecture");row.append(h);
+  const body=document.createElement("div");body.className="lecture-content";row.append(body);
+  const raw=safeUrl(lecture.youtube_url||"");
+  let embedSrc=null,directVideo=false,hlsVideo=false,isYouTube=false,youtubeVideoId=null,youtubeController=null;
+  if(raw){
+   const u=new URL(raw);let m=u.href.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+   if(m){youtubeVideoId=m[1];isYouTube=true;embedSrc="https://www.youtube-nocookie.com/embed/"+m[1]+"?controls=0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin="+encodeURIComponent(location.origin);}
+   else if(u.hostname==="drive.google.com"){let g=u.pathname.match(/\/file\/d\/([^/]+)/);if(!g&&u.pathname==="/open"&&u.searchParams.get("id"))g=[null,u.searchParams.get("id")];if(g&&g[1])embedSrc="https://drive.google.com/file/d/"+encodeURIComponent(g[1])+"/preview"}
+   else if(u.hostname==="vimeo.com"||u.hostname==="www.vimeo.com"){const vm=u.pathname.match(/\/(\d+)(?:$|\/)/);if(vm)embedSrc="https://player.vimeo.com/video/"+vm[1]}
+   else if(/\.(mp4|webm|ogg)$/i.test(u.pathname))directVideo=true;
+   else if(/\.m3u8$/i.test(u.pathname)){directVideo=true;hlsVideo=true;}
+  }
+  const originalAllowed=canShowOriginal(lecture);
+  const actions=document.createElement("div");actions.className="media-actions";
+  let wrap=null,player=null,fallback=null,timer=null,alternateFrame=null,hlsInstance=null,fallbackStarted=false;
+  const playbackDiagnostics=[];
+  let isAdminViewer=false;
+  const adminCheck=(window.__ejAdminCheckPromise||(window.__ejAdminCheckPromise=db.rpc("ej_is_admin").then(({data,error})=>!error&&data===true).catch(()=>false))).then(value=>{isAdminViewer=value===true});
+  if(embedSrc||directVideo){
+   wrap=document.createElement("div");wrap.className="media-fullscreen hidden";
+   const loading=document.createElement("p");loading.className="muted media-loading";loading.textContent="Video load ho raha hai...";wrap.append(loading);
+   if(directVideo){player=document.createElement("video");player.className="viewer";player.controls=true;player.playsInline=true;player.preload="metadata";player.referrerPolicy="strict-origin-when-cross-origin";player.dataset.src=raw;player.style.height="auto";player.style.maxHeight="70vh"}
+   else{player=document.createElement("iframe");player.className="viewer";player.dataset.src=embedSrc;player.title=lecture.title||"Lecture";player.loading="lazy";player.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";player.allowFullscreen=true;player.referrerPolicy="strict-origin-when-cross-origin";player.addEventListener("load",()=>{loading.classList.add("hidden")})}
+   wrap.append(player);
+   if(window.EJCustomPlayer&&player.tagName==="IFRAME"){if(isYouTube&&window.EJCustomPlayer.mountYouTube){youtubeController=window.EJCustomPlayer.mountYouTube(player,{videoId:youtubeVideoId,title:lecture.title||"Lecture",subtitle:lecture.teacher_name||batch.platform_name||"EXAM JUNCTION",source:"YT",videoUrl:"https://www.youtube.com/watch?v="+youtubeVideoId});}else{window.EJCustomPlayer.mountEmbed(player,{title:lecture.title||"Lecture",subtitle:lecture.teacher_name||batch.platform_name||"EXAM JUNCTION",source:raw&&/drive.google/i.test(raw)?"DRIVE":raw&&/vimeo/i.test(raw)?"VIMEO":raw&&/youtu/i.test(raw)?"YT":"EMBED",videoUrl:raw||embedSrc,reloadUrl:embedSrc});}}
+   fallback=document.createElement("div");fallback.className="fallback-box hidden";
+   const studentFailure=document.createElement("p");studentFailure.className="muted";studentFailure.textContent="Video abhi nahi chal pa raha hai. Kripya thodi der baad dobara koshish karein.";fallback.append(studentFailure);if(originalAllowed&&raw){const openOriginal=document.createElement("a");openOriginal.className="btn";openOriginal.href=raw;openOriginal.target="_blank";openOriginal.rel="noopener noreferrer";openOriginal.textContent="▶ Open Original Link";fallback.append(openOriginal)}
+   const adminDetails=document.createElement("details");adminDetails.className="admin-playback-diagnostics hidden";
+   const adminSummary=document.createElement("summary");adminSummary.textContent="Admin: Video error details";adminDetails.append(adminSummary);
+   const adminLog=document.createElement("pre");adminLog.style.cssText="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;";adminDetails.append(adminLog);fallback.append(adminDetails);
+   function notePlaybackIssue(stage,detail){let readable=detail;if(detail&&typeof detail==="object"){try{readable=JSON.stringify(detail)}catch(_){readable=String(detail)}}playbackDiagnostics.push({time:new Date().toISOString(),stage,detail:String(readable||"").slice(0,600)});console.warn("[EXAM JUNCTION video]",stage,detail)}
+   function stopPrimaryPlayback(){if(player&&player.tagName==="VIDEO"){try{player.pause()}catch(_){}try{player.removeAttribute("src");player.querySelectorAll("source").forEach(s=>s.remove());player.load()}catch(_){}}if(hlsInstance){try{hlsInstance.destroy()}catch(_){}hlsInstance=null}}
+   async function showPlaybackError(){if(timer){clearTimeout(timer);timer=null}stopPrimaryPlayback();if(player&&player.tagName==="IFRAME"){try{player.src="about:blank"}catch(_){}}if(alternateFrame){try{alternateFrame.src="about:blank"}catch(_){}alternateFrame.remove();alternateFrame=null}if(player){player.style.display="none"}loading.classList.add("hidden");fallback.classList.remove("hidden");await adminCheck;if(isAdminViewer){adminDetails.classList.remove("hidden");adminLog.textContent=JSON.stringify({lectureId:lecture.id,lectureTitle:lecture.title||"Lecture",sourceType:hlsVideo?"HLS/M3U8":directVideo?"direct video":"embedded provider",sourceHost:(()=>{try{return new URL(raw).hostname}catch(_){return "invalid URL"}})(),playerReadyState:player?.readyState??null,networkState:player?.networkState??null,issues:playbackDiagnostics},null,2)}}
+   function tryAlternatePlayer(){
+    if(fallbackStarted)return;
+    fallbackStarted=true;
+    notePlaybackIssue("primary-failed","Trying alternate player");
+    if(!directVideo||alternateFrame){showPlaybackError();return}
+    if(timer){clearTimeout(timer);timer=null}
+    stopPrimaryPlayback();
+    loading.classList.remove("hidden");
+    // Remove the empty custom shell first: leaving it in place stacked a
+    // second native video player underneath (the reported 0:00 + video issue).
+    const failedShell=wrap.querySelector(".ejvp-shell");
+    if(failedShell)failedShell.remove();
+    if(player&&player.isConnected)player.remove();
+    alternateFrame=document.createElement("iframe");alternateFrame.className="viewer";alternateFrame.title=lecture.title||"Lecture";alternateFrame.allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";alternateFrame.allowFullscreen=true;alternateFrame.referrerPolicy="strict-origin-when-cross-origin";
+    alternateFrame.addEventListener("load",()=>{if(timer){clearTimeout(timer);timer=null}loading.classList.add("hidden");fallback.classList.add("hidden");notePlaybackIssue("alternate-frame-load","Native source player loaded; cross-origin playback state cannot be inspected")});
+    alternateFrame.addEventListener("error",()=>{notePlaybackIssue("alternate-frame-error","Alternate iframe error event");showPlaybackError()});
+    wrap.insertBefore(alternateFrame,fallback);
+    let embeddedController=null;
+    if(window.EJCustomPlayer&&window.EJCustomPlayer.mountEmbed){
+      embeddedController=window.EJCustomPlayer.mountEmbed(alternateFrame,{title:lecture.title||"Lecture",subtitle:lecture.teacher_name||batch.platform_name||"EXAM JUNCTION",source:hlsVideo?"HLS":"MP4",videoUrl:raw,reloadUrl:raw,nativeSource:true,downloadAllowed:getDownloadAllowed(lecture)&&!!(safeUrl(lecture.download_url)||raw),downloadUrl:safeUrl(lecture.download_url)||raw});
+    }
+    if(embeddedController&&embeddedController.directMedia&&embeddedController.video){
+      const v=embeddedController.video;
+      const ready=()=>{if(timer){clearTimeout(timer);timer=null}loading.classList.add("hidden");fallback.classList.add("hidden");notePlaybackIssue("custom-fallback-ready","MP4 is playing inside the custom EJ controls")};
+      v.addEventListener("loadedmetadata",ready,{once:true});v.addEventListener("canplay",ready,{once:true});
+      v.addEventListener("error",()=>{notePlaybackIssue("custom-fallback-error",{code:v.error?.code||null,message:v.error?.message||null});showPlaybackError()},{once:true});
+      timer=setTimeout(()=>{if(!v.readyState)showPlaybackError()},15000);
+      return;
+    }
+    alternateFrame.src=raw;
+    timer=setTimeout(()=>{timer=null;notePlaybackIssue("alternate-timeout","No iframe load event yet; keeping the native MP4 frame mounted");loading.classList.add("hidden");fallback.classList.remove("hidden")},25000);
+   }
+   wrap.append(fallback);body.append(wrap);
+   if(directVideo){
+    const startLoadTimeout=()=>{
+     if(timer)clearTimeout(timer);
+     timer=setTimeout(tryAlternatePlayer,15000);
+    };
+    player.addEventListener("loadstart",()=>{loading.classList.remove("hidden");startLoadTimeout()});
+    if(hlsVideo){
+     if(player.canPlayType("application/vnd.apple.mpegurl")){player.src=raw;}
+     else{
+      const loadHls=()=>{
+       if(window.Hls&&window.Hls.isSupported()){
+        hlsInstance=new window.Hls();hlsInstance.loadSource(raw);hlsInstance.attachMedia(player);
+        hlsInstance.on(window.Hls.Events.MANIFEST_PARSED,()=>{notePlaybackIssue("hls-manifest-parsed","Playlist loaded; waiting for video data/playback")});
+        hlsInstance.on(window.Hls.Events.ERROR,(_event,data)=>{if(data&&data.fatal){stopPrimaryPlayback();tryAlternatePlayer()}});
+       }else{tryAlternatePlayer()}
+      };
+      if(window.Hls)loadHls();else{
+       const script=document.createElement("script");script.src="https://cdn.jsdelivr.net/npm/hls.js@1.6.13/dist/hls.min.js";script.onload=loadHls;script.onerror=()=>{notePlaybackIssue("hls-library-load-error","Hls.js CDN failed to load; trying alternate player");tryAlternatePlayer()};document.head.append(script);
+      }
+     }
+    }
+    player.addEventListener("waiting",()=>{loading.classList.remove("hidden");startLoadTimeout()});
+    player.addEventListener("error",()=>{const mediaError=player.error;notePlaybackIssue("primary-error",{code:mediaError?.code??null,message:mediaError?.message||null,networkState:player.networkState,readyState:player.readyState,currentSrc:player.currentSrc||player.dataset.src||raw});tryAlternatePlayer()});
+    player.addEventListener("stalled",()=>{notePlaybackIssue("primary-stalled","Video stream stalled");startLoadTimeout()});
+    player.addEventListener("canplay",()=>{
+     if(timer){clearTimeout(timer);timer=null}
+     loading.classList.add("hidden");
+     fallback.classList.add("hidden");
+     player.style.display="";
+    });
+    player.addEventListener("playing",()=>{
+     if(timer){clearTimeout(timer);timer=null}
+     loading.classList.add("hidden");
+     fallback.classList.add("hidden");
+    });
+    const allowedDownload=getDownloadAllowed(lecture);
+    const playerDownload=safeUrl(lecture.download_url)||(directVideo?raw:null);
+    if(window.EJCustomPlayer&&player.tagName==="VIDEO"){
+     const sourceLabel=hlsVideo?"HLS":(raw&&/youtube/i.test(raw)?"YT":raw&&/drive.google/i.test(raw)?"DRIVE":"MP4");
+     window.EJCustomPlayer.mount(player,{
+      title:lecture.title||"Lecture",
+      subtitle:lecture.teacher_name||batch.platform_name||"EXAM JUNCTION",
+      source:sourceLabel,
+      downloadAllowed:allowedDownload&&!!playerDownload,
+      downloadUrl:playerDownload||"",
+      getHls:()=>hlsInstance
+     });
+    }
+   }
+   
+   const watch=document.createElement("button");watch.className="btn";watch.type="button";watch.textContent="▶ Watch";watch.addEventListener("click",async(event)=>{event.preventDefault();event.stopPropagation();watch.hidden=false;fallback.classList.add("hidden");fallbackStarted=false;playbackDiagnostics.length=0;document.querySelectorAll(".media-fullscreen").forEach(other=>{if(other===wrap)return;other.classList.add("hidden");const v=other.querySelector("video");if(v){try{v.pause()}catch(_){} }other.querySelectorAll("iframe").forEach(f=>{try{f.src="about:blank"}catch(_){}});});if(alternateFrame){try{alternateFrame.src="about:blank"}catch(_){}alternateFrame.remove();alternateFrame=null}if(player){player.style.display="";if(player.tagName==="IFRAME"&&player.dataset.src&&player.getAttribute("src")!==player.dataset.src)player.src=player.dataset.src||embedSrc||raw;if(player.tagName==="VIDEO"&&player.dataset.src&&player.getAttribute("src")!==player.dataset.src){player.src=player.dataset.src;player.load()}}wrap.classList.remove("hidden");wrap.classList.add("ej-player-overlay");loading.classList.remove("hidden");if(directVideo&&player&&!player.readyState){if(timer)clearTimeout(timer);timer=setTimeout(()=>{if(!alternateFrame&&!player.readyState){tryAlternatePlayer()}},15000)}try{await wrap.requestFullscreen()}catch(_){wrap.scrollIntoView({behavior:"smooth",block:"nearest"})}});actions.append(watch);
+   if(isYouTube&&youtubeVideoId){const watch2=document.createElement("button");watch2.className="btn";watch2.type="button";watch2.textContent="▶ Player 2 · Portrait";watch2.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();if(window.EJSecurePlayer2){window.EJSecurePlayer2.open({videoId:youtubeVideoId,title:lecture.title||"Video Lecture",subtitle:lecture.teacher_name||batch.platform_name||"EXAM JUNCTION"});}else{alert("Player 2 load nahi hua. Page refresh karke dobara try karein.");}});actions.append(watch2);}
+   if(isYouTube&&youtubeVideoId){const watch4=document.createElement("button");watch4.className="btn";watch4.type="button";watch4.textContent="▶ Player 4 · Initial Preview";watch4.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();if(window.EJPlayer4){const p4DownloadAllowed=getDownloadAllowed(lecture);const p4DownloadUrl=safeUrl(lecture.download_url)||(directVideo?raw:"");window.EJPlayer4.open({videoId:youtubeVideoId,title:lecture.title||"Video Lecture",subtitle:lecture.teacher_name||batch.platform_name||"EXAM JUNCTION",triggerElement:watch4,downloadAllowed:p4DownloadAllowed&&!!p4DownloadUrl,downloadUrl:p4DownloadUrl});}else{alert("Player 4 load nahi hua. Page refresh karke dobara try karein.");}});actions.append(watch4);}
+if(isYouTube&&youtubeVideoId){const watch5=document.createElement("button");watch5.className="btn";watch5.type="button";watch5.textContent="▶ Player 5 · Before 8 AM Copy";watch5.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();if(window.EJPlayer5){const p5DownloadAllowed=getDownloadAllowed(lecture);const p5DownloadUrl=safeUrl(lecture.download_url)||(directVideo?raw:"");window.EJPlayer5.open({videoId:youtubeVideoId,title:lecture.title||"Video Lecture",subtitle:lecture.teacher_name||batch.platform_name||"EXAM JUNCTION",triggerElement:watch5,downloadAllowed:p5DownloadAllowed&&!!p5DownloadUrl,downloadUrl:p5DownloadUrl});}else{alert("Player 5 load nahi hua. Page refresh karke dobara try karein.");}});actions.append(watch5);}
+if(isYouTube&&youtubeVideoId){const watch6=document.createElement("button");watch6.className="btn";watch6.type="button";watch6.textContent="▶ Player 6 · Preview";watch6.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();if(window.EJPlayer6){const p6DownloadAllowed=getDownloadAllowed(lecture);const p6DownloadUrl=safeUrl(lecture.download_url)||(directVideo?raw:"");window.EJPlayer6.open({videoId:youtubeVideoId,title:lecture.title||"Video Lecture",subtitle:lecture.teacher_name||batch.platform_name||"EXAM JUNCTION",triggerElement:watch6,downloadAllowed:p6DownloadAllowed&&!!p6DownloadUrl,downloadUrl:p6DownloadUrl});}else{alert("Player 6 load nahi hua. Page refresh karke dobara try karein.");}});actions.append(watch6);}
+if(isYouTube&&youtubeVideoId){const watch3=document.createElement("button");watch3.className="btn";watch3.type="button";watch3.textContent="▶ Player 3 · Auto Rotate";watch3.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();if(window.EJPlayer3){window.EJPlayer3.open({videoId:youtubeVideoId,title:lecture.title||"Video Lecture",subtitle:lecture.teacher_name||batch.platform_name||"EXAM JUNCTION"});}else{alert("Player 3 load nahi hua. Page refresh karke dobara try karein.");}});actions.append(watch3);}
+   const full=document.createElement("button");full.className="btn";full.type="button";full.textContent="⛶ Fullscreen";full.addEventListener("click",async()=>{wrap.classList.remove("hidden");try{if(document.fullscreenElement){await document.exitFullscreen();return}if(directVideo&&player&&typeof player.webkitEnterFullscreen==="function"){player.webkitEnterFullscreen();return}if(player&&typeof player.requestFullscreen==="function"){await player.requestFullscreen()}else if(typeof wrap.requestFullscreen==="function"){await wrap.requestFullscreen()}else throw new Error("Fullscreen unsupported");if(screen.orientation&&typeof screen.orientation.lock==="function"){try{await screen.orientation.lock("landscape")}catch(_){}}}catch(error){console.warn("Fullscreen request failed",error);wrap.scrollIntoView({behavior:"smooth",block:"nearest"})}});actions.append(full);
+  }else{
+   const message=document.createElement("p");message.className="muted";message.textContent="Is video source ko website ke player mein nahi khola ja sakta.";body.append(message);
+   if(originalAllowed&&raw){const open=document.createElement("a");open.className="btn";open.href=raw;open.target="_blank";open.rel="noopener noreferrer";open.textContent="▶ Watch / Open Original Link";actions.append(open)}
+  }
+  const lectureDownloadUrl=safeUrl(lecture.download_url)||(directVideo?raw:null);if(getDownloadAllowed(lecture)&&lectureDownloadUrl){const dl=document.createElement("a");dl.className="btn";dl.href=lectureDownloadUrl;dl.target="_blank";dl.rel="noopener noreferrer";dl.textContent="⬇ Download";actions.append(dl)}
+  if(actions.childElementCount)body.append(actions);
+  if(lecture.teacher_name){const teacher=document.createElement("p");teacher.className="muted";teacher.textContent="Teacher: "+lecture.teacher_name;body.append(teacher)}
+  const lectureNotes=notes.filter(n=>n.lecture_id===lecture.id);
+  if(lectureNotes.length){const ln=document.createElement("div");ln.className="chapter-notes";const lh=document.createElement("h4");lh.textContent="Lecture Notes";ln.append(lh);lectureNotes.forEach(n=>ln.append(makeNoteRow(n)));body.append(ln)}
+  inner.append(row);allLectures.push({row,chapterSection:section,chapterId:chapter.id,chapterIndex,lectureIndex,chapterTitle:chapter.title||"Chapter",title:lecture.title||"Lecture"});
+ }
+ if(chapterNotes.length){const noteBox=document.createElement("div");noteBox.className="chapter-notes";const nh=document.createElement("h3");nh.textContent="Chapter Notes";noteBox.append(nh);chapterNotes.forEach(n=>noteBox.append(makeNoteRow(n)));inner.append(noteBox)}
+  chapterLoadState.set(chapter.id,"loaded");rebuildLectureNavigation();applyChapterSearch();
+ }catch(error){chapterLoadState.delete(chapter.id);inner.replaceChildren();const p=document.createElement("p");p.className="notice";p.textContent="Lectures aur notes load nahi ho paaye.";const retry=document.createElement("button");retry.className="btn";retry.type="button";retry.textContent="↻ Retry";retry.addEventListener("click",()=>loadChapterContent(chapterIndex));inner.append(p,retry);console.error("Lazy chapter content load failed",chapter.id,error)}
+ })();chapterLoadState.set(chapter.id,task);return task;
+}
+function focusLecture(index){
+ const target=allLectures[index];if(!target)return;
+ if(chapterLoadState.get(target.chapterId)!=="loaded"){const targetIndex=chapters.findIndex(ch=>ch.id===target.chapterId);loadChapterContent(targetIndex).then(()=>focusLecture(index));return}
+ allLectures.forEach((item,i)=>{if(i!==index)item.row.open=false});target.chapterSection.open=true;target.row.open=true;target.row.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function applyChapterSearch(){
+ if(!chapterSearch)return;const q=chapterSearch.value.trim().toLowerCase();
+ Array.from(chaptersRoot.querySelectorAll(":scope > .chapter")).forEach(section=>{
+  const chapterMatch=!q||section.dataset.chapterSearch.includes(q),chapterNoteBox=section.querySelector(":scope > .chapter-inner > .chapter-notes");
+  const chapterNoteMatch=!!chapterNoteBox&&Array.from(chapterNoteBox.querySelectorAll("[data-note-search]")).some(note=>note.dataset.noteSearch.includes(q));
+  const lectureRows=Array.from(section.querySelectorAll(".lecture-accordion")),matchingLectures=lectureRows.filter(row=>!q||row.dataset.lectureSearch.includes(q)||Array.from(row.querySelectorAll("[data-note-search]")).some(note=>note.dataset.noteSearch.includes(q)));
+  section.hidden=!!q&&!chapterMatch&&!chapterNoteMatch&&matchingLectures.length===0;
+  lectureRows.forEach(row=>{const match=!q||chapterMatch||row.dataset.lectureSearch.includes(q)||Array.from(row.querySelectorAll("[data-note-search]")).some(note=>note.dataset.noteSearch.includes(q));row.hidden=!match});
+  if(chapterNoteBox)chapterNoteBox.hidden=!!q&&!chapterMatch&&!chapterNoteMatch;
+ });
+}
+if(chapterSearch)chapterSearch.addEventListener("input",async()=>{const q=chapterSearch.value.trim();if(q){for(let i=0;i<chapters.length;i++)await loadChapterContent(i)}applyChapterSearch()});
+if(chapters.length)loadChapterContent(0);
+})();
+</script>
+</body></html>
